@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orlland9.github.io/COSMOVA/sitemap.xml
