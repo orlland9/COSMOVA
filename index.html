@@ -172,9 +172,18 @@ $('video').addEventListener('click',async()=>{
   const base=await makeImage();if(!base){alert('Impossible de préparer la carte.');return}
   const image=new Image();image.src=URL.createObjectURL(base);await new Promise((ok,fail)=>{image.onload=ok;image.onerror=fail});
   const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1250;const ctx=canvas.getContext('2d');
-  const stream=canvas.captureStream(24);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';if(!MediaRecorder.isTypeSupported(mime)){URL.revokeObjectURL(image.src);alert('Ce navigateur ne permet pas l’export vidéo WebM.');return}
+  const stream=canvas.captureStream(24);
+  // Original synthesized bell soundtrack embedded in the WebM export
+  const videoAudioContext=new(window.AudioContext||window.webkitAudioContext)();
+  await videoAudioContext.resume();
+  const audioDestination=videoAudioContext.createMediaStreamDestination();
+  stream.addTrack(audioDestination.stream.getAudioTracks()[0]);
+  const bellNotes=[659.25,783.99,987.77,783.99,587.33,659.25];let bellIndex=0;
+  const ringVideoBell=()=>{const osc=videoAudioContext.createOscillator(),gain=videoAudioContext.createGain();osc.type='sine';osc.frequency.value=bellNotes[bellIndex++%bellNotes.length];gain.gain.setValueAtTime(.0001,videoAudioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.035,videoAudioContext.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,videoAudioContext.currentTime+.8);osc.connect(gain);gain.connect(audioDestination);osc.start();osc.stop(videoAudioContext.currentTime+.85)};
+  const videoBellTimer=setInterval(ringVideoBell,1050);ringVideoBell();
+  let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';if(!MediaRecorder.isTypeSupported(mime)){URL.revokeObjectURL(image.src);alert('Ce navigateur ne permet pas l’export vidéo WebM.');return}
   const recorder=new MediaRecorder(stream,{mimeType:mime});const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cosmova-carte-animee.webm';a.click();setTimeout(()=>{URL.revokeObjectURL(url);URL.revokeObjectURL(image.src)},3000);stream.getTracks().forEach(t=>t.stop())};
+  recorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cosmova-carte-animee.webm';a.click();setTimeout(()=>{URL.revokeObjectURL(url);URL.revokeObjectURL(image.src)},3000);stream.getTracks().forEach(t=>t.stop());clearInterval(videoBellTimer);videoAudioContext.close()};
   recorder.start();const start=performance.now();function frame(now){
     ctx.drawImage(image,0,0);const t=(now-start)/1000;
     if(template==='nativity'){
