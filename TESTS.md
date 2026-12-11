@@ -1,31 +1,44 @@
-# COSMOVA — contrôle du prototype
+# COSMOVA — état des contrôles
 
-## Vérifications réalisées automatiquement
-- Le fichier HTML est présent dans la branche `cosmova-prototype`.
-- Le bloc JavaScript a été extrait et compilé sans erreur de syntaxe.
-- Les chaînes de l'interface française et anglaise sont présentes.
-- Les trois variantes visuelles sont présentes.
-- L'export PNG utilise un canvas et `toBlob`.
-- Le partage natif utilise `navigator.share` avec une solution de repli.
+Dernière mise à jour : 11 décembre 2026.
 
-## Vérifications restant à effectuer dans un vrai navigateur mobile
-1. Ouvrir la page sur Android Chrome.
-2. Tester les trois modèles et les deux langues.
-3. Vérifier que le texte saisi apparaît dans l'aperçu.
-4. Télécharger une image PNG et l'ouvrir dans la galerie.
-5. Tester le partage vers WhatsApp ou une autre application.
-6. Vérifier l'affichage sur petit écran et en mode paysage.
+## Vérifications statiques effectuées
 
-## Publication
-Le prototype n'est pas encore publié sur une URL de site. Le dépôt de profil existant n'est pas un dépôt de site GitHub Pages dédié. Aucun réglage du dépôt principal n'a été modifié.
+- Dépôt et branche de publication identifiés : `orlland9/COSMOVA`, branche `main`.
+- Workflow GitHub Pages présent : `.github/workflows/pages.yml`.
+- Interface FR/EN et trois modèles présents dans `index.html`.
+- Champs destinataire, expéditeur et message présents.
+- Export PNG via Canvas et `toBlob` présent.
+- Partage natif avec solution de repli présent.
+- Export WebM via `MediaRecorder` et `captureStream` présent lorsque pris en charge.
+- Lecture vocale via `speechSynthesis` présente.
+- Ambiance sonore Web Audio présente.
+- Manifeste PWA ajouté : `manifest.webmanifest`.
+- Service worker ajouté : `sw.js`.
+- Page 404, `robots.txt` et `sitemap.xml` ajoutés.
+- Enregistrement du service worker ajouté à la page.
 
+## Limites techniques connues
 
-## Vérifications complémentaires — 11 décembre 2026
+- L'animation WebM est un mouvement de composition et d'effets ; ce n'est pas une animation 3D de personnages.
+- La synthèse vocale n'est pas enregistrée dans la piste audio du WebM.
+- La scène de la Nativité affichée actuellement reste une illustration SVG animée.
+- Le cache hors ligne ne met pas en cache les images distantes d'Unsplash.
+- Un contrôle statique ne garantit pas que chaque navigateur mobile gère les exports de la même façon.
 
-- Contrôle de syntaxe JavaScript : réussi.
-- Références aux éléments HTML : aucune référence manquante détectée.
-- Identifiants HTML dupliqués : aucun détecté.
-- Présence des deux langues et des trois modèles : vérifiée dans le code.
-- Export PNG et partage natif : fonctions présentes dans le code.
-- Dépendances externes : aucune feuille de style ou bibliothèque distante requise.
-- Les essais réels sur Android (affichage, téléchargement et partage) restent à effectuer dans un navigateur. Ces contrôles statiques ne remplacent pas un test sur appareil.
+## Tests manuels à effectuer avant validation finale
+
+1. Ouvrir https://orlland9.github.io/COSMOVA/ sur Android Chrome.
+2. Vérifier l'affichage sur 360 px, 390 px, tablette et ordinateur.
+3. Tester le passage français / anglais.
+4. Tester les trois modèles et les champs personnalisés.
+5. Télécharger le PNG et l'ouvrir dans la galerie.
+6. Tester le partage vers WhatsApp ou une autre application.
+7. Tester l'export WebM et vérifier la lecture du fichier obtenu.
+8. Tester la lecture vocale et l'ambiance sonore séparément.
+9. Installer COSMOVA depuis le menu du navigateur, puis vérifier l'ouverture hors ligne après une première visite.
+10. Tester le site dans un navigateur iPhone si disponible.
+
+## Déploiement
+
+Le workflow GitHub Actions publie le contenu de la branche `main` sur GitHub Pages. Vérifier la dernière exécution dans l'onglet Actions avant d'annoncer une publication réussie. Les essais réels sur appareils doivent être confirmés séparément.
