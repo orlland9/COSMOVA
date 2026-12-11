@@ -149,6 +149,12 @@ function drawFestiveArt(ctx,w,h){
   ctx.shadowColor='#ffd96d';ctx.shadowBlur=24;ctx.fillStyle='#ffe38b';ctx.font='66px Georgia';ctx.textAlign='center';ctx.fillText('★',cx,top-15);ctx.restore();
   [[cx-65,top+165,'#d7ae55'],[cx+70,top+230,'#d94d43'],[cx-120,top+345,'#d94d43'],[cx+120,top+390,'#e5c779'],[cx,top+435,'#d94d43']].forEach(([x,y,c])=>{ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(x,y,14,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0});
   [{x:cx-130,y:top+540,w:90,h:65,c:'#b83c3b'},{x:cx+40,y:top+550,w:100,h:58,c:'#1c7655'}].forEach(g=>{ctx.fillStyle=g.c;ctx.fillRect(g.x,g.y,g.w,g.h);ctx.fillStyle='#f3d27d';ctx.fillRect(g.x+g.w*.43,g.y,10,g.h);ctx.fillRect(g.x,g.y+12,g.w,7)});
+  // Moonlit village and Christmas characters in exported PNG
+  ctx.save();ctx.shadowColor='#ffe9a8';ctx.shadowBlur=34;ctx.fillStyle='#fff0bd';ctx.beginPath();ctx.arc(815,155,48,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;ctx.fillStyle='#203b61';ctx.beginPath();ctx.arc(837,139,47,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#6e4034';ctx.fillRect(55,690,205,145);ctx.fillStyle='#8c5140';ctx.beginPath();ctx.moveTo(35,700);ctx.lineTo(160,590);ctx.lineTo(280,700);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffd27b';ctx.shadowColor='#ffcf73';ctx.shadowBlur=25;ctx.fillRect(145,735,45,100);ctx.shadowBlur=0;
+  ctx.font='76px serif';ctx.fillText('🦌',95,910);ctx.fillText('🐑',790,920);ctx.font='45px serif';ctx.fillText('🕊️',700,600);ctx.fillText('🛷',730,360);ctx.restore();
   ctx.fillStyle='#fff9e9';for(let i=0;i<65;i++){const x=(i*127+31)%w,y=(i*193+17)%h;ctx.globalAlpha=.3+(i%4)*.12;ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
  }else if(template==='newyear'){
   [[145,220,100],[855,270,118],[500,105,62],[170,850,55],[830,860,65]].forEach(([x,y,r])=>{for(let i=0;i<32;i++){const a=i*Math.PI*2/32,inner=r*.18,outer=r*(.65+(i%4)*.12);ctx.strokeStyle=i%3===0?'#fff3c0':i%3===1?'#e5c779':'#b8d9ff';ctx.lineWidth=i%4===0?5:3;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=10;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*inner,y+Math.sin(a)*inner);ctx.lineTo(x+Math.cos(a)*outer,y+Math.sin(a)*outer);ctx.stroke()}});
@@ -172,6 +178,12 @@ $('video').addEventListener('click',async()=>{
   recorder.start();const start=performance.now();function frame(now){
     ctx.drawImage(image,0,0);const t=(now-start)/1000;
     if(template==='nativity'){
+      // Animated sleigh and gently moving reindeer in exported video
+      ctx.save();ctx.font='54px serif';ctx.shadowColor='#ffe8a0';ctx.shadowBlur=22;
+      const sleighX=((t*145+1000)%1450)-220;ctx.fillText('🦌 🛷',sleighX,285);
+      ctx.font='64px serif';ctx.fillText('🦌',90+Math.sin(t*1.4)*25,950);
+      ctx.font='58px serif';ctx.fillText('🐑',800+Math.sin(t*1.1)*12,955);
+      ctx.restore();
       for(let i=0;i<95;i++){const x=(i*127+Math.sin(t*1.4+i)*24+1000)%1000;const y=(i*193+t*(35+(i%5)*13))%1250;ctx.globalAlpha=.35+.55*(.5+.5*Math.sin(t*2+i));ctx.fillStyle=i%4===0?'#ffe7a0':'#fffdf3';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,1.8+(i%3),0,Math.PI*2);ctx.fill()}
       ctx.shadowBlur=0;
       [[370,430],[565,515],[430,650],[650,720],[500,790],[345,590]].forEach(([x,y],i)=>{ctx.globalAlpha=.5+.5*Math.sin(t*4+i*1.7);ctx.fillStyle=i%2?'#ff827b':'#fff0a1';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=18;ctx.beginPath();ctx.arc(x,y,7+2*Math.sin(t*3+i),0,Math.PI*2);ctx.fill()});
