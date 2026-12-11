@@ -17,6 +17,9 @@ Dernière mise à jour : 11 décembre 2026.
 - Service worker ajouté : `sw.js`.
 - Page 404, `robots.txt` et `sitemap.xml` ajoutés.
 - Enregistrement du service worker ajouté à la page.
+- Boutons de modèles avec état `aria-pressed` et type explicite.
+- Langue HTML synchronisée avec le sélecteur FR/EN.
+- Annonce accessible des mises à jour du message et des retours audio.
 
 ## Limites techniques connues
 
