@@ -142,6 +142,35 @@ label{display:block;font-weight:650;font-size:14px;margin:13px 0 5px}input,texta
 @keyframes photoStar{50%{transform:translateX(-50%) scale(1.25);filter:drop-shadow(0 0 34px #fff5c6)}}
 @keyframes holidayGlow{to{opacity:.45;filter:brightness(1.5)}}
 @media(prefers-reduced-motion:reduce){.photo-scene img,.photo-scene .photo-flare,.nativity-photo-star,.holiday-glow,.photo-fireworks{animation:none!important}}
+
+/* COSMOVA NATIVITY — animated story scene */
+.card.nativity{background:#10223c;}
+.card.nativity .photo-scene{display:none}
+.card.nativity .nativity-movie-scene{position:absolute;inset:0;z-index:0;overflow:hidden;background:#10223c}
+.nativity-movie-scene svg{width:100%;height:100%;display:block;object-fit:cover}
+.nativity-movie-scene .star-core{transform-box:fill-box;transform-origin:center;animation:starPulse 2.4s ease-in-out infinite}
+.nativity-movie-scene .angel-float{transform-box:fill-box;transform-origin:center;animation:angelFloat 4.8s ease-in-out infinite}
+.nativity-movie-scene .angel-second{animation-delay:1.1s}
+.nativity-movie-scene .mary-rock{transform-box:fill-box;transform-origin:50% 90%;animation:maryRock 4.2s ease-in-out infinite}
+.nativity-movie-scene .joseph-breathe{transform-box:fill-box;transform-origin:50% 90%;animation:josephBreathe 3.6s ease-in-out infinite}
+.nativity-movie-scene .baby-rock{transform-box:fill-box;transform-origin:center;animation:babyRock 3.1s ease-in-out infinite}
+.nativity-movie-scene .sheep-head{transform-box:fill-box;transform-origin:80% 80%;animation:sheepLook 4s ease-in-out infinite}
+.nativity-movie-scene .lantern-glow{animation:lanternPulse 2.2s ease-in-out infinite alternate}
+.nativity-movie-scene .cloud-drift{animation:cloudDrift 24s linear infinite alternate}
+.nativity-movie-scene .floating-spark{animation:sparkRise 5s ease-in-out infinite}
+.nativity-movie-scene .spark-two{animation-delay:1.7s}.nativity-movie-scene .spark-three{animation-delay:3s}
+@keyframes starPulse{0%,100%{transform:scale(.92);opacity:.82}50%{transform:scale(1.14);opacity:1}}
+@keyframes angelFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-17px) rotate(3deg)}}
+@keyframes maryRock{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.2deg)}}
+@keyframes josephBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes babyRock{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes sheepLook{0%,70%,100%{transform:rotate(0)}82%{transform:rotate(-9deg)}}
+@keyframes lanternPulse{to{opacity:.65;filter:blur(3px)}}
+@keyframes cloudDrift{to{transform:translateX(45px)}}
+@keyframes sparkRise{0%,100%{transform:translateY(8px);opacity:.1}50%{transform:translateY(-28px);opacity:1}}
+.card.nativity .eyebrow{margin-top:46%;color:#fff2c4}
+@media(prefers-reduced-motion:reduce){.nativity-movie-scene *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -180,7 +209,78 @@ function nativityScene(){return `<svg class="nativity-art" viewBox="0 0 600 760"
 <circle cx="300" cy="520" r="48" fill="#f3bf91" stroke="#fff0b3" stroke-width="7"/><path d="M254 515Q260 465 302 474Q342 475 347 518Q310 490 254 515Z" fill="#a16d4d"/><path d="M255 560Q300 585 345 560L380 635H220Z" fill="#fff4df"/><path d="M205 625H395L370 680H230Z" fill="#a66a40" stroke="#f4cb7a" stroke-width="8"/>
 <g fill="#fff5cf"><path d="M95 245l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/><path d="M490 300l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M300 665l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
 </svg>`;}
-function photoScene(){const photos={holiday:'https://images.unsplash.com/photo-1794208043321-1610bf358ecb?auto=format&fit=crop&w=1400&q=85',nativity:'https://images.unsplash.com/photo-1765470383207-c4396a7a8b35?auto=format&fit=crop&w=1400&q=85',newyear:'https://images.unsplash.com/photo-1768054483800-52d76206e9b8?auto=format&fit=crop&w=1400&q=85'};const extra=template==='nativity'?'<span class="nativity-photo-star"></span>':template==='holiday'?'<span class="holiday-glow"></span>':'<span class="photo-fireworks"></span>';return '<div class="photo-scene"><img crossorigin="anonymous" src="'+photos[template]+'" alt="Photographie réaliste pour '+(template==='nativity'?'la Nativité':template==='newyear'?'le Nouvel An':'une célébration')+'"><span class="photo-flare"></span></div>'+extra+(template==='newyear'?'<i class="firework f1"></i><i class="firework f2"></i><i class="firework f3"></i><i class="confetti c1"></i><i class="confetti c2"></i><i class="confetti c3"></i>':'');}
+function nativitySceneSVG(){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Scène animée de la Nativité"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07152e"/><stop offset=".58" stop-color="#193b61"/><stop offset="1" stop-color="#754c4b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fff6c5" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd978" stop-opacity=".36"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#9c6945"/><stop offset="1" stop-color="#3d2b2b"/></linearGradient>
+<linearGradient id="blueCloth" x2="1" y2="1"><stop stop-color="#8ec4e6"/><stop offset=".5" stop-color="#326c9d"/><stop offset="1" stop-color="#163d68"/></linearGradient>
+<linearGradient id="earthCloth" x2="1" y2="1"><stop stop-color="#d7ad78"/><stop offset=".55" stop-color="#8b6047"/><stop offset="1" stop-color="#523b36"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#fff7b5"/><stop offset=".35" stop-color="#ffcb62" stop-opacity=".8"/><stop offset="1" stop-color="#ffb34b" stop-opacity="0"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1000" height="1250" fill="url(#sky)"/>
+<g fill="#fff6d1" opacity=".85"><circle cx="85" cy="130" r="3"/><circle cx="190" cy="78" r="2"/><circle cx="335" cy="160" r="3"/><circle cx="710" cy="90" r="2"/><circle cx="850" cy="175" r="3"/><circle cx="930" cy="75" r="2"/><circle cx="610" cy="210" r="2"/><circle cx="440" cy="65" r="2"/></g>
+<g class="cloud-drift" fill="#9ab3d0" opacity=".12"><path d="M-30 290q75-70 155 0t170 0q70-65 145 0v75H-30z"/></g>
+<ellipse cx="500" cy="270" rx="300" ry="280" fill="url(#halo)"/>
+<g class="star-core"><path d="M500 65l20 75 75 20-75 20-20 75-20-75-75-20 75-20z" fill="#fff6c8"/><circle cx="500" cy="160" r="105" fill="url(#halo)" opacity=".7"/></g>
+<g fill="#d9bd91" opacity=".75"><path d="M0 650V490l75-95 75 95v160z"/><path d="M120 650V520l90-105 90 105v130z"/><path d="M760 650V510l85-110 85 110v140z"/><path d="M875 650V540l65-80 65 80v110z"/></g>
+<g fill="#ffcf76" opacity=".8"><rect x="45" y="535" width="17" height="34" rx="5"/><rect x="180" y="555" width="17" height="34" rx="5"/><rect x="820" y="550" width="17" height="34" rx="5"/><rect x="925" y="570" width="17" height="34" rx="5"/></g>
+<path d="M0 720Q180 640 340 710T680 700T1000 680V1250H0Z" fill="#24384a"/>
+<path d="M0 830Q230 760 430 830T1000 800V1250H0Z" fill="#182c3a"/>
+<!-- stable roof and timber -->
+<path d="M95 610L500 270 910 610 850 650 500 390 150 650Z" fill="#302c38" stroke="#b8875b" stroke-width="16"/>
+<path d="M120 625L500 355 880 625" fill="none" stroke="#d2a16a" stroke-width="22" stroke-linecap="round"/>
+<path d="M185 630V1070M815 630V1070" stroke="url(#wood)" stroke-width="34"/>
+<path d="M130 1080Q500 1010 870 1080V1250H130Z" fill="#49352f"/>
+<path d="M180 1110Q500 1050 820 1110" fill="none" stroke="#c58b54" stroke-width="16"/>
+<!-- Mary -->
+<g class="mary-rock">
+<path d="M245 1025Q190 850 245 710Q300 620 410 720Q470 840 455 1050Z" fill="url(#blueCloth)" stroke="#b6d8e8" stroke-width="8"/>
+<path d="M250 765Q250 620 345 610Q435 625 450 760L420 820Q350 755 270 835Z" fill="#e8d6b7"/>
+<path d="M265 770Q300 675 360 680Q415 690 438 775Q385 835 290 825Z" fill="#d6c3a4"/>
+<ellipse cx="354" cy="710" rx="72" ry="86" fill="#b87554"/>
+<path d="M285 704Q300 610 365 625Q435 640 430 720Q390 665 335 676Q310 700 285 704Z" fill="#342b2a"/>
+<path d="M303 725q18-18 36 0M370 725q18-18 36 0" fill="none" stroke="#382b2a" stroke-width="7" stroke-linecap="round"/>
+<path d="M333 765q24 22 48 0" fill="none" stroke="#7e3d37" stroke-width="7" stroke-linecap="round"/>
+<path d="M285 830Q355 790 440 845" fill="none" stroke="#f1d8b5" stroke-width="20" stroke-linecap="round"/>
+</g>
+<!-- Joseph -->
+<g class="joseph-breathe">
+<path d="M565 1040Q540 850 600 690Q680 610 780 720Q830 880 790 1050Z" fill="url(#earthCloth)" stroke="#d3a678" stroke-width="8"/>
+<path d="M590 715Q600 610 690 600Q780 610 790 720L755 790Q680 740 610 790Z" fill="#8a6a54"/>
+<ellipse cx="685" cy="700" rx="76" ry="88" fill="#a96849"/>
+<path d="M610 690Q615 590 695 590Q775 600 765 710Q730 660 680 675Q650 700 610 690Z" fill="#382a28"/>
+<path d="M630 725q18-15 36 0M700 725q18-15 36 0" fill="none" stroke="#302526" stroke-width="7" stroke-linecap="round"/>
+<path d="M650 775q35 28 70 0" fill="none" stroke="#4b2925" stroke-width="8" stroke-linecap="round"/>
+<path d="M610 800Q685 850 760 800" fill="none" stroke="#d6ad83" stroke-width="24" stroke-linecap="round"/>
+</g>
+<!-- Manger -->
+<ellipse cx="500" cy="1055" rx="240" ry="42" fill="#0c1822" opacity=".55" filter="url(#shadow)"/>
+<path d="M315 1000L685 1000 630 1125H370Z" fill="#805437" stroke="#d6a56b" stroke-width="12"/>
+<path d="M345 1010Q500 970 655 1010" fill="none" stroke="#f3d59b" stroke-width="26" stroke-linecap="round"/>
+<g class="baby-rock">
+<ellipse cx="500" cy="965" rx="82" ry="55" fill="#eac49a"/>
+<path d="M420 975Q500 900 580 975L620 1035H380Z" fill="#f2e4c9" stroke="#d5bd9b" stroke-width="7"/>
+<ellipse cx="500" cy="936" rx="43" ry="40" fill="#d99470"/>
+<path d="M463 927q37-39 74 0" fill="none" stroke="#f8d9b8" stroke-width="12" stroke-linecap="round"/>
+<path d="M482 943q8 7 16 0M510 943q8 7 16 0" stroke="#69463c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M487 959q13 10 26 0" stroke="#a75b50" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<!-- sheep and donkey -->
+<g><ellipse cx="160" cy="1045" rx="90" ry="65" fill="#eee6d7"/><circle cx="105" cy="1000" r="42" fill="#f8eee0"/><path d="M80 970l-10-55 30 40M120 970l20-50 5 58" fill="#8a6555"/><circle cx="95" cy="997" r="6" fill="#3b2a28"/><g class="sheep-head"><path d="M65 1015q-30 10-20 40" fill="none" stroke="#b38b73" stroke-width="12" stroke-linecap="round"/></g></g>
+<g><path d="M815 1040q-10-95 55-115 60 5 80 110l-25 50h-95z" fill="#8b6a53"/><path d="M845 945l-5-100 38 76M900 945l42-85-10 110" fill="#765640"/><ellipse cx="880" cy="980" rx="52" ry="43" fill="#b78d6c"/><circle cx="862" cy="975" r="6" fill="#2c2421"/><circle cx="900" cy="975" r="6" fill="#2c2421"/></g>
+<!-- angels -->
+<g class="angel-float" transform="translate(130 260)"><ellipse cx="0" cy="35" rx="65" ry="28" fill="#fff5d7" opacity=".28"/><path d="M-12 20Q-110-70-95 10Q-65 70-10 45M12 20Q110-70 95 10Q65 70 10 45" fill="#fff5d7" stroke="#e5cda5" stroke-width="7"/><circle cy="-5" r="34" fill="#d99b75"/><path d="M-32-15q32-48 64 0" fill="#8a563e"/><path d="M-14-5h5m16 0h5" stroke="#4a3028" stroke-width="5" stroke-linecap="round"/><path d="M-14 10q14 12 28 0" stroke="#9d4f48" stroke-width="4" fill="none"/></g>
+<g class="angel-float angel-second" transform="translate(840 315) scale(.72)"><path d="M-12 20Q-110-70-95 10Q-65 70-10 45M12 20Q110-70 95 10Q65 70 10 45" fill="#fff5d7" stroke="#e5cda5" stroke-width="7"/><circle cy="-5" r="34" fill="#d99b75"/><path d="M-32-15q32-48 64 0" fill="#8a563e"/><path d="M-14-5h5m16 0h5" stroke="#4a3028" stroke-width="5" stroke-linecap="round"/><path d="M-14 10q14 12 28 0" stroke="#9d4f48" stroke-width="4" fill="none"/></g>
+<!-- lanterns -->
+<g><circle class="lantern-glow" cx="145" cy="760" r="105" fill="url(#lamp)"/><rect x="125" y="735" width="38" height="76" rx="8" fill="#5c4032" stroke="#e5bd7b" stroke-width="7"/><path d="M120 735q24-38 48 0" fill="none" stroke="#e5bd7b" stroke-width="7"/><circle cx="144" cy="772" r="17" fill="#ffd77d"/></g>
+<g><circle class="lantern-glow" cx="860" cy="755" r="105" fill="url(#lamp)"/><rect x="840" y="730" width="38" height="76" rx="8" fill="#5c4032" stroke="#e5bd7b" stroke-width="7"/><circle cx="859" cy="768" r="17" fill="#ffd77d"/></g>
+<!-- floating light particles -->
+<g fill="#fff0b7"><circle class="floating-spark" cx="260" cy="900" r="7"/><circle class="floating-spark spark-two" cx="730" cy="880" r="6"/><circle class="floating-spark spark-three" cx="500" cy="600" r="5"/><circle cx="370" cy="490" r="4"/><circle cx="670" cy="500" r="4"/></g>
+<rect y="0" width="1000" height="1250" fill="url(#halo)" opacity=".08"/>
+</svg>`;}
+function photoScene(){if(template==='nativity')return '<div class="nativity-movie-scene">'+nativitySceneSVG()+'</div>';const photos={holiday:'https://images.unsplash.com/photo-1794208043321-1610bf358ecb?auto=format&fit=crop&w=1400&q=85',newyear:'https://images.unsplash.com/photo-1768054483800-52d76206e9b8?auto=format&fit=crop&w=1400&q=85'};const extra=template==='holiday'?'<span class="holiday-glow"></span>':'<span class="photo-fireworks"></span>';return '<div class="photo-scene"><img crossorigin="anonymous" src="'+photos[template]+'" alt="Photographie réaliste pour '+(template==='newyear'?'le Nouvel An':'une célébration')+'"><span class="photo-flare"></span></div>'+extra+(template==='newyear'?'<i class="firework f1"></i><i class="firework f2"></i><i class="firework f3"></i><i class="confetti c1"></i><i class="confetti c2"></i><i class="confetti c3"></i>':'');}
 function render(){const c=copy[$('language').value];$('tagline').textContent=c.tag;$('heading').textContent=c.heading;$('subheading').textContent=c.sub;$('languageLabel').textContent=c.language;$('templateLabel').textContent=c.choose;$('holidayChoice').textContent=c.holiday;$('nativityChoice').textContent=c.nativity;$('newyearChoice').textContent=c.newyear;$('toLabel').textContent=c.to;$('fromLabel').textContent=c.from;$('messageLabel').textContent=c.message;$('download').textContent=c.download;$('share').textContent=c.share;$('video').textContent=c.video;$('voice').textContent='🔊 '+c.voice;$('sound').textContent='🎵 '+c.sound;$('hint').textContent=c.hint;$('to').placeholder=c.placeholder;$('from').placeholder=c.fromPlaceholder;$('eyebrow').textContent=$('to').value?c.for+' '+$('to').value:c.eyebrow;$('greeting').textContent=c.greetings[template];$('previewMessage').textContent=$('message').value||c.default;$('previewFrom').textContent=$('from').value||c.sign;$('card').className='card '+(template==='nativity'?'nativity':template==='newyear'?'newyear':'holiday');$('scene').innerHTML=photoScene();}
 ['to','from','message','language'].forEach(id=>$(id).addEventListener('input',render));$('language').addEventListener('change',render);
 document.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>{template=b.dataset.template;document.querySelectorAll('[data-template]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render()}));
@@ -204,7 +304,7 @@ function drawFestiveArt(ctx,w,h){
  }
 }
 
-async function makeImage(){const canvas=document.createElement('canvas'),w=1000,h=1250;canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');const photos={holiday:'https://images.unsplash.com/photo-1794208043321-1610bf358ecb?auto=format&fit=crop&w=1400&q=85',nativity:'https://images.unsplash.com/photo-1765470383207-c4396a7a8b35?auto=format&fit=crop&w=1400&q=85',newyear:'https://images.unsplash.com/photo-1768054483800-52d76206e9b8?auto=format&fit=crop&w=1400&q=85'};const img=new Image();img.crossOrigin='anonymous';img.src=photos[template];try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});const scale=Math.max(w/img.width,h/img.height),iw=img.width*scale,ih=img.height*scale;ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih)}catch(e){const fallback=ctx.createLinearGradient(0,0,w,h);fallback.addColorStop(0,'#604c7c');fallback.addColorStop(1,'#162b45');ctx.fillStyle=fallback;ctx.fillRect(0,0,w,h)}
+async function makeImage(){const canvas=document.createElement('canvas'),w=1000,h=1250;canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');const photos={holiday:'https://images.unsplash.com/photo-1794208043321-1610bf358ecb?auto=format&fit=crop&w=1400&q=85',nativity:'https://images.unsplash.com/photo-1765470383207-c4396a7a8b35?auto=format&fit=crop&w=1400&q=85',newyear:'https://images.unsplash.com/photo-1768054483800-52d76206e9b8?auto=format&fit=crop&w=1400&q=85'};const img=new Image();img.crossOrigin='anonymous';if(template==='nativity'){const svgBlob=new Blob([nativitySceneSVG()],{type:'image/svg+xml'});img.src=URL.createObjectURL(svgBlob)}else img.src=photos[template];try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});const scale=Math.max(w/img.width,h/img.height),iw=img.width*scale,ih=img.height*scale;ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih);if(template==='nativity')URL.revokeObjectURL(img.src)}catch(e){const fallback=ctx.createLinearGradient(0,0,w,h);fallback.addColorStop(0,'#604c7c');fallback.addColorStop(1,'#162b45');ctx.fillStyle=fallback;ctx.fillRect(0,0,w,h)}
 const shade=ctx.createLinearGradient(0,0,0,h);shade.addColorStop(0,'rgba(15,20,44,.05)');shade.addColorStop(.42,'rgba(15,20,44,.16)');shade.addColorStop(1,'rgba(10,16,35,.78)');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
 const glow=ctx.createRadialGradient(w/2,300,10,w/2,300,540);glow.addColorStop(0,'rgba(255,224,153,.22)');glow.addColorStop(1,'rgba(255,224,153,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
 for(let i=0;i<85;i++){const x=(i*173+31)%w,y=(i*239+23)%h;ctx.globalAlpha=.25+.45*(.5+.5*Math.sin(i*1.8));ctx.fillStyle=i%3===0?'#fff0b3':'#fff';ctx.beginPath();ctx.arc(x,y,1.5+(i%3),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
