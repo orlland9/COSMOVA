@@ -25,7 +25,7 @@ Dernière mise à jour : 11 décembre 2026.
 
 - L'animation WebM est un mouvement de composition et d'effets ; ce n'est pas une animation 3D de personnages.
 - La synthèse vocale n'est pas enregistrée dans la piste audio du WebM.
-- La scène de la Nativité utilise une image fixe issue de la séquence visuelle approuvée ; vérifier son affichage et son export PNG sur mobile.
+- La scène de la Nativité utilise l’illustration de la dernière séquence ChatGPT, avec mouvement cinématique CSS dans l’aperçu et effets animés dans l’export WebM ; les personnages ne sont pas animés indépendamment. Vérifier l’affichage, le respect de la réduction des mouvements et l’export PNG sur mobile.
 - Le visuel local de la Nativité est ajouté au cache hors ligne ; les photographies distantes d'Unsplash restent dépendantes du réseau.
 - Un contrôle statique ne garantit pas que chaque navigateur mobile gère les exports de la même façon.
 
