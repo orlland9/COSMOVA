@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">COSMOVA</title><desc id="desc">Étoile dorée et orbite sur fond bleu nuit.</desc>
+<rect width="256" height="256" rx="52" fill="#101b35"/>
+<circle cx="128" cy="128" r="74" fill="none" stroke="#e5c779" stroke-width="3" opacity=".9" transform="rotate(-28 128 128)"/>
+<ellipse cx="128" cy="128" rx="100" ry="38" fill="none" stroke="#e5c779" stroke-width="3" transform="rotate(-28 128 128)"/>
+<path d="M128 61l12 45 45 22-45 12-12 45-12-45-45-12 45-22z" fill="#e5c779"/>
+<circle cx="205" cy="91" r="8" fill="#f8f5ee"/>
+</svg>
