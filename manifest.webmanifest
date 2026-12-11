@@ -1,0 +1,16 @@
+{
+  "name": "COSMOVA — Le monde célèbre. Nous partageons.",
+  "short_name": "COSMOVA",
+  "description": "Créez gratuitement des cartes de vœux personnalisées et partagez-les.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f5ee",
+  "theme_color": "#101b35",
+  "categories": [
+    "lifestyle",
+    "social"
+  ]
+}
