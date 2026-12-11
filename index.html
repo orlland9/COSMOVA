@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#101b35">
 <meta name="description" content="COSMOVA — créez gratuitement des cartes de vœux personnalisées et partagez-les.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COSMOVA — Le monde célèbre. Nous partageons.">
+<meta property="og:description" content="Créez gratuitement des cartes de vœux personnalisées et partagez-les.">
 <title>COSMOVA — Le monde célèbre. Nous partageons.</title>
 <style>
 :root{--navy:#101b35;--gold:#e5c779;--ivory:#f8f5ee;--mist:#d9e8e8;--ink:#1c2942}
@@ -368,5 +374,10 @@ $('sound').addEventListener('click',async()=>{try{if(!ambienceOn){audioCtx=audio
 $('voice').addEventListener('click',()=>{if(!('speechSynthesis'in window)){$('audioStatus').textContent='La lecture vocale n’est pas disponible sur ce navigateur.';return}window.speechSynthesis.cancel();const fr=$('language').value==='fr',recipient=$('to').value.trim(),sender=$('from').value.trim(),message=$('message').value.trim();const parts=[recipient?(fr?'Pour ':'For ')+recipient:'',message,sender?(fr?'De la part de ':'From ')+sender:''].filter(Boolean);const utterance=new SpeechSynthesisUtterance(parts.join('. '));utterance.lang=fr?'fr-FR':'en-US';utterance.rate=.88;utterance.pitch=1.02;window.speechSynthesis.speak(utterance);$('audioStatus').textContent='Lecture des prénoms, noms et du message…'});
 
 render();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script>
 </body></html>
