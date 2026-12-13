@@ -20,7 +20,8 @@ COSMOVA est un studio web gratuit de création de cartes de vœux personnalisée
 - Aperçu animé et export WebM de cinq secondes lorsque le navigateur le permet.
 - Petite sonnerie originale synthétisée localement.
 - Bibliothèque SVG originale téléchargeable et éléments inclus dans le cache hors ligne.
-- Accès à des catalogues externes de chants et partitions ouverts, avec vérification des licences par fichier.
+- Lecteur musical intégré avec mélodies traditionnelles du domaine public et création originale, générées localement sans quitter le site.
+- Bibliothèque graphique SVG affichée dans le studio, éléments prêts à ajouter et fonds de carte intégrés.
 - Aperçu actualisé pendant la saisie.
 - Export de carte PNG.
 - Partage natif lorsque le navigateur le permet, avec téléchargement de secours.
@@ -40,7 +41,7 @@ COSMOVA est un studio web gratuit de création de cartes de vœux personnalisée
 ## Limites connues — à ne pas confondre avec des fonctions terminées
 
 - La bibliothèque intégrée contient des éléments décoratifs vectoriels originaux. Elle n'est pas encore un éditeur vectoriel complet avec calques persistants, historique d'annulation ou sauvegarde de projets.
-- Les liens de musique ouvrent des catalogues externes ; aucun enregistrement tiers n'est embarqué sans contrôle de sa licence individuelle.
+- Les mélodies sont rendues par synthèse audio locale ; elles ne constituent pas des enregistrements vocaux ou orchestraux professionnels.
 - La sonnerie intégrée est une courte composition synthétisée, pas un chant de Noël.
 
 - L'animation WebM actuelle anime une composition de carte ; ce n'est pas un film 3D de personnages.

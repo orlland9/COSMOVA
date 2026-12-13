@@ -86,6 +86,15 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
 #greeting-canvas{touch-action:none;cursor:grab}#greeting-canvas.dragging{cursor:grabbing}
 @media(max-width:700px){.asset-buttons button,.layer-buttons button{flex:1 1 auto}}
 
+
+#background-theme{width:100%}
+.music-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.music-actions .check-line{margin:0!important}
+.asset-gallery{border:1px solid rgba(232,199,127,.2);padding:14px;margin-top:12px;background:rgba(17,28,48,.65)}
+.asset-gallery p{font-size:12px;color:#aeb8c8;margin:0 0 10px}
+.asset-sheet{display:block;width:100%;height:auto;background:#101a2d;border:1px solid rgba(255,255,255,.08);margin:10px 0}
+.asset-gallery a{display:inline-block;color:#ead5a6;font-size:12px;margin:8px 0;text-decoration:underline}
+
 </style>
 </head>
 <body>
@@ -138,6 +147,7 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
     <div class="studio-controls">
       <label for="card-choice">Votre création</label>
       <select id="card-choice"><option value="noel">La Nativité · Noël</option><option value="2027">Bonne année 2027</option></select>
+      <label for="background-theme">Fond de la carte</label><select id="background-theme"><option value="original">Visuel original</option><option value="midnight">Bleu nuit étoilé</option><option value="snow">Hiver enneigé</option><option value="gold">Or et lumière</option></select>
       <label for="photo-upload">Votre propre image <span>(facultatif)</span></label>
       <input id="photo-upload" type="file" accept="image/*">
       <label for="photo-zoom">Ajuster le cadrage <span id="zoom-value">100 %</span></label>
@@ -151,10 +161,15 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
       <label for="overlay-text">Ajouter un texte indépendant</label><input id="overlay-text" type="text" maxlength="70" placeholder="Écrivez un texte à placer sur la carte"><button type="button" id="add-overlay-text" class="secondary-action">Ajouter le texte</button>
       <div class="layer-tools"><div class="library-title">Élément sélectionné · glissez-le sur la carte</div><div class="layer-buttons">
       <button type="button" id="layer-smaller">− Taille</button><button type="button" id="layer-larger">+ Taille</button><button type="button" id="layer-rotate">↻ Rotation</button><button type="button" id="layer-front">Premier plan</button><button type="button" id="layer-delete">Supprimer</button></div><p class="studio-hint" id="layer-status">Choisissez un élément, puis déplacez-le directement sur l’aperçu.</p></div>
-      <div class="animation-tools"><label class="check-line"><input type="checkbox" id="animate-preview"> Animer l’aperçu (étoiles et flocons)</label><button type="button" id="export-animation" class="secondary-action">Créer une animation WebM (5 s)</button><button type="button" id="play-chime" class="secondary-action">♫ Écouter une petite sonnerie originale</button></div>
-      <div class="music-library"><div class="library-title">Chants et partitions à licence ouverte</div><p>Vérifiez la licence de chaque enregistrement séparément : la licence d’une mélodie ne couvre pas automatiquement tous ses enregistrements.</p>
-      <a href="https://commons.wikimedia.org/wiki/Category:Audio_files_of_Christmas_carols" target="_blank" rel="noopener">Chants de Noël audio · Wikimedia Commons</a><a href="https://www.mutopiaproject.org/" target="_blank" rel="noopener">Partitions et fichiers MIDI modifiables · Mutopia Project</a>
-      <a href="assets/cosmova-studio-elements.svg" download="COSMOVA-elements-vectoriels.svg">Télécharger la bibliothèque vectorielle SVG originale</a></div>
+      <div class="animation-tools"><label class="check-line"><input type="checkbox" id="animate-preview"> Animer l’aperçu (étoiles et flocons)</label><button type="button" id="export-animation" class="secondary-action">Créer une animation WebM (5 s)</button><button type="button" id="play-chime" class="secondary-action">♫ Écouter la sonnerie originale COSMOVA</button></div>
+      <div class="music-library" id="cosmova-music"><div class="library-title">Studio musical intégré · sans quitter COSMOVA</div>
+      <p>Écoutez directement ici des mélodies traditionnelles du domaine public, jouées par un arrangement synthétisé localement. Aucun fichier audio externe n’est chargé.</p>
+      <label for="carol-choice">Choisir une mélodie</label><select id="carol-choice"><option value="silent">Douce nuit · mélodie traditionnelle</option><option value="joy">Joie au monde · mélodie traditionnelle</option><option value="adeste">Adeste Fideles · mélodie traditionnelle</option><option value="cosmova">Clochettes d’hiver · création originale COSMOVA</option></select>
+      <div class="music-actions"><button type="button" id="music-play" class="primary-action">▶ Écouter</button><button type="button" id="music-stop" class="secondary-action">■ Arrêter</button><label class="check-line"><input type="checkbox" id="music-loop"> Répéter</label></div>
+      <p class="studio-hint" id="music-status" aria-live="polite">Prêt à écouter. Le son est généré sur votre appareil.</p></div>
+      <div class="asset-gallery"><div class="library-title">Bibliothèque graphique intégrée</div><p>Tous ces éléments sont déjà disponibles dans l’éditeur : ajoutez-les, puis déplacez-les directement sur la carte.</p>
+      <img class="asset-sheet" src="assets/cosmova-studio-elements.svg" alt="Planche de décorations vectorielles COSMOVA : étoiles, flocons, cœurs, bougies, ornements, cadre et ruban" loading="lazy">
+      <a href="assets/cosmova-studio-elements.svg" download="COSMOVA-elements-vectoriels.svg">Enregistrer les éléments SVG pour les modifier dans un éditeur graphique</a></div>
       <label for="sender-name">Votre prénom <span>(facultatif)</span></label>
       <input id="sender-name" type="text" maxlength="32" placeholder="Ex. : Rolland">
       <label for="greeting-message">Votre message</label>
@@ -194,9 +209,18 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
  function wrap(text,max){const words=text.split(/\s+/),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
  function draw(){
   const x=choice.value;ctx.clearRect(0,0,1080,1350);
-  const background=uploadedImage||(x==='noel'&&nativity.complete&&nativity.naturalWidth?nativity:null);
+  const theme=document.getElementById('background-theme').value;
+  const background=uploadedImage||(theme==='original'&&x==='noel'&&nativity.complete&&nativity.naturalWidth?nativity:null);
   if(background){const scale=Math.max(1080/background.width,1350/background.height)*Number(zoom.value||1),w=background.width*scale,h=background.height*scale;ctx.drawImage(background,(1080-w)/2,(1350-h)/2,w,h);ctx.fillStyle='rgba(8,14,25,.42)';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.28)';ctx.fillRect(0,760,1080,590)}
-  else {const g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#253653');g.addColorStop(.52,'#101c33');g.addColorStop(1,'#080f1e');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(220,193,137,.10)';for(let i=0;i<70;i++){const a=(i*137.5)%1080,b=(i*239.7)%1350;ctx.beginPath();ctx.arc(a,b,(i%3)+1,0,Math.PI*2);ctx.fill()}}
+  else {const g=ctx.createLinearGradient(0,0,1080,1350);
+   if(theme==='snow'){g.addColorStop(0,'#dce8f2');g.addColorStop(.55,'#7892aa');g.addColorStop(1,'#1b2c43')}
+   else if(theme==='gold'){g.addColorStop(0,'#59452c');g.addColorStop(.5,'#1e2430');g.addColorStop(1,'#080f1e')}
+   else if(theme==='midnight'){g.addColorStop(0,'#253653');g.addColorStop(.52,'#101c33');g.addColorStop(1,'#080f1e')}
+   else {g.addColorStop(0,'#253653');g.addColorStop(.52,'#101c33');g.addColorStop(1,'#080f1e')}
+   ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
+   if(theme==='snow'){ctx.fillStyle='rgba(255,255,255,.65)';for(let i=0;i<110;i++){const a=(i*137.5)%1080,b=(i*239.7)%1350;ctx.beginPath();ctx.arc(a,b,(i%3)+1,0,Math.PI*2);ctx.fill()}}
+   else {ctx.fillStyle='rgba(220,193,137,.20)';for(let i=0;i<85;i++){const a=(i*137.5)%1080,b=(i*239.7)%1350;ctx.beginPath();ctx.arc(a,b,(i%3)+1,0,Math.PI*2);ctx.fill()}}
+  }
   ctx.textAlign='center';ctx.fillStyle='#ead5a6';ctx.font='600 28px Arial';ctx.fillText('C O S M O V A',540,140);
   if(x==='2027'){ctx.fillStyle='#e8d3a8';ctx.font='28px Arial';ctx.fillText('UNE NOUVELLE LUMIÈRE',540,380);ctx.fillStyle='#fff0cf';ctx.font='bold 190px Georgia';ctx.fillText('2027',540,620)}
   else {ctx.fillStyle='#fff0d4';ctx.font='44px Georgia';ctx.fillText('La lumière est née',540,940)}
@@ -224,6 +248,26 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
 
  choice.addEventListener('change',()=>{message.value=defaults[choice.value];draw()});name.addEventListener('input',draw);message.addEventListener('input',draw);textColor.addEventListener('change',draw);
  zoom.addEventListener('input',()=>{zoomValue.textContent=Math.round(Number(zoom.value)*100)+' %';draw()});
+
+ document.getElementById('background-theme').addEventListener('change',()=>{if(document.getElementById('background-theme').value!=='original'&&uploadedImage){uploadedImage=null;upload.value=''}draw()});
+ // Mélodies traditionnelles du domaine public : arrangement et rendu audio générés localement.
+ const carols={
+ silent:[[74,1],[74,1],[71,2],[67,2],[71,2],[69,2],[69,2],[67,3],[74,1],[74,1],[71,2],[67,2],[71,2],[69,2],[69,2],[67,3],[69,2],[69,2],[72,2],[69,2],[66,2],[67,2],[69,2],[67,2],[74,2],[71,2],[67,3]],
+ joy:[[72,1],[71,1],[69,1],[67,1],[65,1],[64,1],[62,1],[60,2],[67,1],[69,1],[71,2],[71,1],[72,2],[72,2],[72,1],[72,1],[74,1],[76,2],[76,1],[77,1],[77,2],[76,1],[74,1],[74,1],[72,1],[71,1],[69,1],[67,2]],
+ adeste:[[67,1],[72,1],[72,2],[74,1],[72,1],[71,2],[69,1],[67,1],[69,1],[71,1],[72,2],[67,1],[69,1],[67,1],[65,1],[64,2],[62,1],[64,1],[65,2],[67,2]],
+ cosmova:[[72,1],[76,1],[79,2],[76,1],[72,1],[74,2],[77,1],[81,1],[79,2],[76,1],[74,1],[72,3],[67,1],[72,1],[76,2],[79,1],[76,1],[72,3]]
+ };
+ let audioContext=null,musicTimer=null,musicIndex=0,musicActive=false;
+ function stopMusic(){musicActive=false;if(musicTimer){clearTimeout(musicTimer);musicTimer=null}musicIndex=0;document.getElementById('music-status').textContent='Lecture arrêtée.'}
+ function noteTone(midi,when,duration,frequencyFactor=1,volume=.08,type='sine'){const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(midi-69)/12)*frequencyFactor;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(volume,when+.035);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(audioContext.destination);o.start(when);o.stop(when+duration+.03)}
+ function playMusic(){stopMusic();const A=window.AudioContext||window.webkitAudioContext;if(!A){document.getElementById('music-status').textContent='Audio non pris en charge par ce navigateur.';return}try{audioContext=audioContext||new A();audioContext.resume();const key=document.getElementById('carol-choice').value,notes=carols[key];musicActive=true;document.getElementById('music-status').textContent='Lecture : '+document.getElementById('carol-choice').selectedOptions[0].text;const beat=60/96;
+ const step=()=>{if(!musicActive)return;if(musicIndex>=notes.length){if(document.getElementById('music-loop').checked)musicIndex=0;else{musicActive=false;musicTimer=null;document.getElementById('music-status').textContent='Mélodie terminée.';return}}
+ const [m,d]=notes[musicIndex++],now=audioContext.currentTime;noteTone(m,now,d*beat*.88,1,.075,'sine');if(m%12===0||musicIndex%4===0)noteTone(m-12,now,d*beat*.8,1,.025,'triangle');musicTimer=setTimeout(step,d*beat*1000)}
+ musicIndex=0;step()}catch(e){document.getElementById('music-status').textContent='Lecture audio indisponible.'}}
+ document.getElementById('music-play').addEventListener('click',playMusic);
+ document.getElementById('music-stop').addEventListener('click',stopMusic);
+ document.getElementById('carol-choice').addEventListener('change',()=>{if(musicActive)playMusic()});
+
  upload.addEventListener('change',()=>{const file=upload.files&&upload.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Choisissez un fichier image valide.';upload.value='';return}if(file.size>12*1024*1024){status.textContent='Cette image dépasse 12 Mo. Choisissez une image plus légère.';upload.value='';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{uploadedImage=img;zoom.value='1';zoomValue.textContent='100 %';draw();status.textContent='Votre image est ajoutée. Ajustez son cadrage puis téléchargez votre carte.'};img.onerror=()=>{status.textContent='Impossible de lire cette image.'};img.src=reader.result};reader.onerror=()=>{status.textContent='La lecture de cette image a échoué.'};reader.readAsDataURL(file)});
  resetPhoto.addEventListener('click',()=>{uploadedImage=null;upload.value='';zoom.value='1';zoomValue.textContent='100 %';draw();status.textContent='Image personnelle retirée.'});
  document.querySelectorAll('[data-card]').forEach(a=>a.addEventListener('click',()=>{choice.value=a.dataset.card;message.value=defaults[choice.value];draw()}));
