@@ -19,8 +19,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}
-.hero{min-height:76svh;display:grid;align-items:end;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(7,12,25,.06) 12%,rgba(7,12,25,.3) 46%,#0a1020 100%),url("assets/cosmova-nativity-cover.webp") center 42%/cover no-repeat}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,19,.62),transparent 78%);pointer-events:none}
+.hero{min-height:76svh;display:grid;align-items:end;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(7,12,25,.20) 0%,rgba(7,12,25,.42) 42%,#0a1020 100%),url("assets/cosmova-nativity-cover.webp") center 42%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,19,.48),rgba(5,9,19,.10) 78%),linear-gradient(0deg,rgba(7,12,25,.18),transparent 55%);pointer-events:none}
 .hero-inner{position:relative;z-index:1;width:min(1120px,100%);margin:0 auto;padding:72px 7vw 68px}
 .brand{font-size:13px;letter-spacing:.38em;font-weight:700;color:#f4d99b}
 .kicker{margin:54px 0 14px;color:#f1d69b;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
@@ -35,16 +35,16 @@ h2{font:500 clamp(30px,4vw,46px)/1.08 var(--serif);margin:9px 0 0}
 .catalogue{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .card{min-width:0;background:#121d32;overflow:hidden}
 .card-image{position:relative;aspect-ratio:4/5;overflow:hidden;background:#101a2d}
-.card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
-.card:hover .card-image img{transform:scale(1.025)}
+.card-image img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.86) saturate(.72) contrast(.96);transition:transform .7s ease,filter .7s ease}.card-image:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,16,28,.03),rgba(11,16,28,.12));}
+.card:hover .card-image img{transform:scale(1.015);filter:brightness(.90) saturate(.78) contrast(.97)}
 .card-copy{padding:22px 24px 25px}
 .card-index{font-size:10px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
 .card h3{font:500 clamp(25px,3vw,34px)/1.1 var(--serif);margin:9px 0 8px}
 .card p{color:#bfc5cf;margin:0;max-width:390px;font-size:14px}
-.newyear-art{height:100%;min-height:390px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:30px;background:radial-gradient(ellipse at 50% 25%,rgba(84,111,158,.5),transparent 46%),linear-gradient(155deg,#18294a 0%,#0b1428 58%,#090f1d 100%)}
+.newyear-art{height:100%;min-height:390px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:30px;background:radial-gradient(ellipse at 50% 25%,rgba(84,111,158,.22),transparent 46%),linear-gradient(155deg,#17233d 0%,#0b1428 58%,#090f1d 100%)}
 .newyear-art:before,.newyear-art:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
 .newyear-art:before{width:5px;height:5px;background:#f8df9f;top:18%;left:20%;box-shadow:70px 38px 0 1px #e9c77c,145px -14px 0 0 #fff0c6,230px 66px 0 1px #e9c77c,300px -4px 0 #fff0c6,-18px 170px 0 #e9c77c,260px 210px 0 1px #f8df9f}
-.newyear-art:after{width:220px;height:220px;border:1px solid rgba(236,204,137,.2);top:8%;left:50%;transform:translateX(-50%);box-shadow:0 0 70px rgba(224,190,117,.08),0 0 0 28px rgba(236,204,137,.035),0 0 0 58px rgba(236,204,137,.025)}
+.newyear-art:after{width:220px;height:220px;border:1px solid rgba(236,204,137,.2);top:8%;left:50%;transform:translateX(-50%);box-shadow:0 0 35px rgba(224,190,117,.045),0 0 0 28px rgba(236,204,137,.018)}
 .year-small{position:relative;z-index:1;font-size:10px;letter-spacing:.42em;color:#efd69f;text-transform:uppercase}
 .year{position:relative;z-index:1;font:500 clamp(76px,12vw,132px)/.95 var(--serif);letter-spacing:-.075em;color:#f8e6bc;text-shadow:0 8px 38px rgba(237,199,123,.16);margin:16px 0}
 .year-message{position:relative;z-index:1;font:500 clamp(19px,2.5vw,27px)/1.25 var(--serif);color:#fff8eb;max-width:270px}
