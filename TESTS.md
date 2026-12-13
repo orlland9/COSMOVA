@@ -6,7 +6,7 @@ Dernière mise à jour : 13 décembre 2026.
 
 - Dépôt et branche de publication identifiés : `orlland9/COSMOVA`, branche `main`.
 - Workflow GitHub Pages présent : `.github/workflows/pages.yml`.
-- Interface FR/EN et trois modèles présents dans `index.html`.
+- Six modèles présents dans `index.html` : Noël, Nouvel An 2027, Kids, Anniversaire, Afrique et Nature. Interface française uniquement ; pas de sélecteur FR/EN actif.
 - Champs destinataire, expéditeur et message présents.
 - Export PNG via `toBlob`, URL temporaire et solution de repli `toDataURL` présent.
 - Partage natif avec solution de repli présent.
@@ -25,7 +25,7 @@ Dernière mise à jour : 13 décembre 2026.
 - Sonnerie synthétisée localement via Web Audio.
 - Liens de catalogues de chants et partitions ; licences individuelles à vérifier.
 - Cache hors ligne mis à jour en v10.
-- Langue HTML synchronisée avec le sélecteur FR/EN.
+- Langue du document déclarée en français ; traduction anglaise non intégrée.
 - Annonce accessible des mises à jour du message et des retours audio.
 
 ## Limites techniques connues
@@ -40,8 +40,8 @@ Dernière mise à jour : 13 décembre 2026.
 
 1. Ouvrir https://orlland9.github.io/COSMOVA/ sur Android Chrome.
 2. Vérifier l'affichage sur 360 px, 390 px, tablette et ordinateur.
-3. Tester le passage français / anglais.
-4. Tester les trois modèles et les champs personnalisés.
+3. Vérifier les textes et libellés français sur toutes les sections.
+4. Tester les six modèles et les champs personnalisés.
 5. Télécharger le PNG et l'ouvrir dans la galerie.
 6. Tester le partage vers WhatsApp ou une autre application.
 7. Tester l'export WebM et vérifier la lecture du fichier obtenu.
@@ -84,3 +84,12 @@ Le workflow GitHub Actions publie le contenu de la branche `main` sur GitHub Pag
 - Export/import d'un fichier projet JSON, incluant les éléments, les textes, les réglages et l'image personnelle intégrée (si la taille le permet).
 - Limite : la sauvegarde locale est propre au navigateur et à l'appareil ; exporter le fichier JSON pour transférer ou archiver un projet.
 - Vérifier manuellement l'import/export avec et sans photo, annuler/rétablir après déplacement, puis recharger la page pour confirmer la restauration locale.
+
+
+## Contrôle de cohérence documentaire — 13 décembre 2026
+
+- README corrigé : ne plus annoncer une interface bilingue qui n'existe pas encore.
+- Nombre de modèles corrigé à six dans les documents.
+- Les arrangements audio sont décrits comme synthèse locale, et non comme des enregistrements.
+- Les limites de sauvegarde locale, d'absence de comptes/synchronisation cloud et de validation sur appareils sont explicites.
+- La validation finale des parcours sur Android/iOS reste un contrôle manuel à effectuer sur les appareils concernés.

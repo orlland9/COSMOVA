@@ -11,8 +11,8 @@ COSMOVA est un studio web gratuit de création de cartes de vœux personnalisée
 
 ## Fonctions présentes dans la version actuelle
 
-- Interface française et anglaise.
-- Modèles Fêtes, Noël et Nouvel An 2027.
+- Interface actuellement en français (la traduction anglaise et un sélecteur de langue ne sont pas encore intégrés).
+- Six modèles : Noël, Nouvel An 2027, COSMOVA Kids, Anniversaire, COSMOVA Afrique et COSMOVA Nature.
 - Personnalisation du destinataire, de l'expéditeur et du message.
 - Import local d'une photo personnelle, cadrage et couleur du texte.
 - Éléments graphiques originaux superposables, déplaçables, redimensionnables et rotatifs.
@@ -20,7 +20,7 @@ COSMOVA est un studio web gratuit de création de cartes de vœux personnalisée
 - Aperçu animé et export WebM de cinq secondes lorsque le navigateur le permet.
 - Petite sonnerie originale synthétisée localement.
 - Bibliothèque SVG originale téléchargeable et éléments inclus dans le cache hors ligne.
-- Lecteur musical intégré avec mélodies traditionnelles du domaine public et création originale, générées localement sans quitter le site.
+- Lecteur musical intégré avec arrangements synthétisés localement dans le navigateur ; les sons ne sont pas des enregistrements professionnels.
 - Bibliothèque graphique SVG affichée dans le studio, éléments prêts à ajouter et fonds de carte intégrés.
 - Aperçu actualisé pendant la saisie.
 - Export de carte PNG.
@@ -47,7 +47,7 @@ COSMOVA est un studio web gratuit de création de cartes de vœux personnalisée
 - L'animation WebM actuelle anime une composition de carte ; ce n'est pas un film 3D de personnages.
 - La voix du navigateur est lue séparément et n'est pas intégrée à l'export vidéo actuel.
 - Le cache hors ligne conserve la coque de l'application et ses fichiers locaux ; les photographies externes et les fonctions de partage peuvent nécessiter une connexion.
-- La carte de Noël reprend l’illustration issue de la dernière séquence de Nativité générée dans ChatGPT. L’aperçu lui applique un mouvement cinématique doux (zoom, halo et balayage lumineux) ; l’export WebM ajoute des étoiles et particules animées. Les personnages de l’image source ne sont pas animés indépendamment : ce n’est pas un film 3D.
+- La carte de Noël utilise une illustration fixe avec effets de présentation ; les personnages ne sont pas animés indépendamment.
 - Les essais réels sur Android et iPhone restent indispensables avant de déclarer tous les parcours validés.
 - Les fonctions communautaires, comptes, studio de création avancé, bibliothèque média et publication de vidéos ne sont pas encore développées.
 
