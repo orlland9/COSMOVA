@@ -56,6 +56,23 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
 
 .studio{width:min(1120px,100%);margin:0 auto;padding:10px 7vw 100px}.studio-head{max-width:650px;margin-bottom:30px}.studio-head p{color:#bfc5cf;max-width:540px}.studio-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(300px,1fr);gap:34px;align-items:start}.studio-controls{display:grid;gap:10px}.studio-controls label{font-size:12px;color:#e8d4aa;letter-spacing:.04em;margin-top:8px}.studio-controls label span{color:#909bad}.studio-controls input,.studio-controls textarea,.studio-controls select{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:2px;background:#111c30;color:#fff8eb;padding:13px 14px;font:inherit;outline:none}.studio-controls input:focus,.studio-controls textarea:focus,.studio-controls select:focus{border-color:#d9bd82}.studio-controls textarea{resize:vertical;min-height:116px}.studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.studio-actions button{border:0;padding:13px 17px;font:600 12px system-ui;letter-spacing:.04em;cursor:pointer}.primary-action{background:#e7d1a1;color:#172033}.secondary-action{background:#25334b;color:#fff8eb;border:1px solid rgba(255,255,255,.18)!important}.studio-hint{font-size:12px;color:#9da9ba;min-height:38px}.preview-wrap{background:#101a2d;padding:14px}.preview-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#c9b27f;margin:3px 4px 12px}.preview-wrap canvas{width:100%;height:auto;display:block;background:#0c1424}.card-action{display:inline-block;margin-top:17px;padding:10px 14px;background:#d8c18e;color:#142039;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.04em}.card-action:hover,.studio-actions button:hover{filter:brightness(1.06)}@media(max-width:700px){.studio{padding:0 6vw 70px}.studio-grid{grid-template-columns:1fr;gap:22px}}
 
+
+/* Ambiance animée discrète : lumière, étoiles et mouvement lent */
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:0;inset:-8%;pointer-events:none;background:radial-gradient(ellipse at 22% 38%,rgba(236,205,145,.16),transparent 28%),radial-gradient(ellipse at 78% 24%,rgba(177,197,230,.10),transparent 30%);animation:cosmova-atmosphere 18s ease-in-out infinite alternate}
+.hero-inner{animation:cosmova-intro 1.4s ease both}
+.card-image img{animation:cosmova-image-breathe 22s ease-in-out infinite alternate;transform-origin:center}
+.newyear-art:before{animation:cosmova-twinkle 4.5s ease-in-out infinite alternate}
+.newyear-art:after{animation:cosmova-orbit 16s ease-in-out infinite alternate}
+.card{transition:transform .6s ease,box-shadow .6s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 45px rgba(0,0,0,.18)}
+@keyframes cosmova-atmosphere{0%{transform:translate3d(-1.5%,0,0) scale(1);opacity:.55}100%{transform:translate3d(1.5%,1%,0) scale(1.06);opacity:1}}
+@keyframes cosmova-intro{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cosmova-image-breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes cosmova-twinkle{0%{opacity:.45;filter:blur(1px)}100%{opacity:1;filter:blur(0)}}
+@keyframes cosmova-orbit{from{transform:translateX(-50%) scale(.96);opacity:.55}to{transform:translateX(-50%) scale(1.06);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero-inner,.card-image img,.newyear-art:before,.newyear-art:after{animation:none!important}.card{transition:none}}
+
 </style>
 </head>
 <body>
