@@ -75,3 +75,12 @@ Le workflow GitHub Actions publie le contenu de la branche `main` sur GitHub Pag
 - Messages par défaut adaptés à chaque modèle.
 - Cache PWA renouvelé en v14.
 - Essais réels Android/iOS, exports PNG, partage et animation à confirmer sur appareils.
+
+
+## Atelier créatif — sauvegarde et historique — 13 décembre 2026
+
+- Historique local avec annuler/rétablir pour les changements de composition et les opérations sur les éléments.
+- Sauvegarde locale du projet dans le navigateur, sans compte.
+- Export/import d'un fichier projet JSON, incluant les éléments, les textes, les réglages et l'image personnelle intégrée (si la taille le permet).
+- Limite : la sauvegarde locale est propre au navigateur et à l'appareil ; exporter le fichier JSON pour transférer ou archiver un projet.
+- Vérifier manuellement l'import/export avec et sans photo, annuler/rétablir après déplacement, puis recharger la page pour confirmer la restauration locale.

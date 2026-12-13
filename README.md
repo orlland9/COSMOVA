@@ -40,7 +40,7 @@ COSMOVA est un studio web gratuit de création de cartes de vœux personnalisée
 
 ## Limites connues — à ne pas confondre avec des fonctions terminées
 
-- La bibliothèque intégrée contient des éléments décoratifs vectoriels originaux. Elle n'est pas encore un éditeur vectoriel complet avec calques persistants, historique d'annulation ou sauvegarde de projets.
+- La bibliothèque intégrée contient des éléments décoratifs vectoriels originaux. Le studio propose désormais un historique annuler/rétablir et la sauvegarde locale/export-import des projets ; ce n'est pas encore un éditeur vectoriel complet avec comptes ou synchronisation cloud.
 - Les mélodies sont rendues par synthèse audio locale ; elles ne constituent pas des enregistrements vocaux ou orchestraux professionnels.
 - La sonnerie intégrée est une courte composition synthétisée, pas un chant de Noël.
 
@@ -61,3 +61,8 @@ Le fichier `TESTS.md` décrit les contrôles techniques et les essais appareil r
 ## Univers enrichis — décembre 2026
 
 La vitrine propose six modèles : Noël, Nouvel An, COSMOVA Kids, Anniversaire, COSMOVA Afrique et COSMOVA Nature. Les quatre nouveaux univers disposent de visuels originaux dessinés directement dans la page et dans le studio, sans images distantes obligatoires. Chaque modèle est personnalisable et exportable en PNG via le studio.
+
+
+## Sauvegarde des créations
+
+Le studio permet d'annuler/rétablir les modifications, de sauvegarder un projet dans le navigateur et d'exporter/importer un fichier JSON pour le conserver ou le transférer. La sauvegarde locale est limitée à l'appareil et au navigateur utilisés ; aucun compte ni serveur n'est nécessaire.
