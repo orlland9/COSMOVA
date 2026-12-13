@@ -1,5 +1,5 @@
-const CACHE_NAME = "cosmova-shell-v9";
-const CORE_ASSETS = ["./", "./index.html", "./logo.svg", "./manifest.webmanifest", "./assets/cosmova-nativity-cover.webp"];
+const CACHE_NAME = "cosmova-shell-v10";
+const CORE_ASSETS = ["./", "./index.html", "./logo.svg", "./manifest.webmanifest", "./assets/cosmova-nativity-cover.webp", "./assets/cosmova-studio-elements.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
