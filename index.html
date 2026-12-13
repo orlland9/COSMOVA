@@ -125,6 +125,13 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
     <div class="studio-controls">
       <label for="card-choice">Votre création</label>
       <select id="card-choice"><option value="noel">La Nativité · Noël</option><option value="2027">Bonne année 2027</option></select>
+      <label for="photo-upload">Votre propre image <span>(facultatif)</span></label>
+      <input id="photo-upload" type="file" accept="image/*">
+      <label for="photo-zoom">Ajuster le cadrage <span id="zoom-value">100 %</span></label>
+      <input id="photo-zoom" type="range" min="1" max="2.2" value="1" step="0.05">
+      <label for="text-color">Couleur du texte</label>
+      <select id="text-color"><option value="#fff9ed">Blanc ivoire</option><option value="#f0d69f">Or doux</option><option value="#182238">Bleu nuit</option></select>
+      <button type="button" id="reset-photo" class="secondary-action">Retirer mon image</button>
       <label for="sender-name">Votre prénom <span>(facultatif)</span></label>
       <input id="sender-name" type="text" maxlength="32" placeholder="Ex. : Rolland">
       <label for="greeting-message">Votre message</label>
@@ -141,22 +148,28 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
 <script>
 (()=> {
  const choice=document.getElementById('card-choice'), name=document.getElementById('sender-name'), message=document.getElementById('greeting-message'), canvas=document.getElementById('greeting-canvas'), ctx=canvas.getContext('2d'), status=document.getElementById('studio-status');
+ const upload=document.getElementById('photo-upload'), zoom=document.getElementById('photo-zoom'), zoomValue=document.getElementById('zoom-value'), textColor=document.getElementById('text-color'), resetPhoto=document.getElementById('reset-photo');
  if(!ctx)return;
  const nativity=new Image();nativity.src='assets/cosmova-nativity-cover.webp';
+ let uploadedImage=null;
  const defaults={noel:'Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.', '2027':'Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.'};
  function wrap(text,max){const words=text.split(/\s+/),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
  function draw(){
   const x=choice.value;ctx.clearRect(0,0,1080,1350);
-  if(x==='noel'&&nativity.complete&&nativity.naturalWidth){ctx.drawImage(nativity,0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.42)';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.30)';ctx.fillRect(0,760,1080,590)}
+  const background=uploadedImage||(x==='noel'&&nativity.complete&&nativity.naturalWidth?nativity:null);
+  if(background){const scale=Math.max(1080/background.width,1350/background.height)*Number(zoom.value||1),w=background.width*scale,h=background.height*scale;ctx.drawImage(background,(1080-w)/2,(1350-h)/2,w,h);ctx.fillStyle='rgba(8,14,25,.42)';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.28)';ctx.fillRect(0,760,1080,590)}
   else {const g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#253653');g.addColorStop(.52,'#101c33');g.addColorStop(1,'#080f1e');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(220,193,137,.10)';for(let i=0;i<70;i++){const a=(i*137.5)%1080,b=(i*239.7)%1350;ctx.beginPath();ctx.arc(a,b,(i%3)+1,0,Math.PI*2);ctx.fill()}}
   ctx.textAlign='center';ctx.fillStyle='#ead5a6';ctx.font='600 28px Arial';ctx.fillText('C O S M O V A',540,140);
   if(x==='2027'){ctx.fillStyle='#e8d3a8';ctx.font='28px Arial';ctx.fillText('UNE NOUVELLE LUMIÈRE',540,380);ctx.fillStyle='#fff0cf';ctx.font='bold 190px Georgia';ctx.fillText('2027',540,620)}
   else {ctx.fillStyle='#fff0d4';ctx.font='44px Georgia';ctx.fillText('La lumière est née',540,940)}
-  ctx.fillStyle='#fff9ed';ctx.font='48px Georgia';const lines=wrap(message.value||defaults[x],900);let y=x==='2027'?760:1040;lines.slice(0,4).forEach(line=>{ctx.fillText(line,540,y);y+=64});
+  ctx.fillStyle=textColor.value;ctx.font='48px Georgia';const lines=wrap(message.value||defaults[x],900);let y=x==='2027'?760:1040;lines.slice(0,4).forEach(line=>{ctx.fillText(line,540,y);y+=64});
   if(name.value.trim()){ctx.fillStyle='#e9d6ad';ctx.font='30px Arial';ctx.fillText('Avec affection, '+name.value.trim(),540,Math.min(1260,y+45))}
   ctx.fillStyle='rgba(239,218,177,.82)';ctx.font='20px Arial';ctx.fillText('LE MONDE CÉLÈBRE. NOUS PARTAGEONS.',540,1310);
  }
- choice.addEventListener('change',()=>{message.value=defaults[choice.value];draw()});name.addEventListener('input',draw);message.addEventListener('input',draw);
+ choice.addEventListener('change',()=>{message.value=defaults[choice.value];draw()});name.addEventListener('input',draw);message.addEventListener('input',draw);textColor.addEventListener('change',draw);
+ zoom.addEventListener('input',()=>{zoomValue.textContent=Math.round(Number(zoom.value)*100)+' %';draw()});
+ upload.addEventListener('change',()=>{const file=upload.files&&upload.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Choisissez un fichier image valide.';upload.value='';return}if(file.size>12*1024*1024){status.textContent='Cette image dépasse 12 Mo. Choisissez une image plus légère.';upload.value='';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{uploadedImage=img;zoom.value='1';zoomValue.textContent='100 %';draw();status.textContent='Votre image est ajoutée. Ajustez son cadrage puis téléchargez votre carte.'};img.onerror=()=>{status.textContent='Impossible de lire cette image.'};img.src=reader.result};reader.onerror=()=>{status.textContent='La lecture de cette image a échoué.'};reader.readAsDataURL(file)});
+ resetPhoto.addEventListener('click',()=>{uploadedImage=null;upload.value='';zoom.value='1';zoomValue.textContent='100 %';draw();status.textContent='Image personnelle retirée.'});
  document.querySelectorAll('[data-card]').forEach(a=>a.addEventListener('click',()=>{choice.value=a.dataset.card;message.value=defaults[choice.value];draw()}));
  nativity.onload=draw;draw();
  document.getElementById('download-card').addEventListener('click',()=>{const a=document.createElement('a');a.download='COSMOVA-carte-'+choice.value+'.png';a.href=canvas.toDataURL('image/png');a.click();status.textContent='Votre carte PNG a été préparée.'});
