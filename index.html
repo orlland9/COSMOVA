@@ -83,7 +83,7 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
 .check-line input{width:auto!important;accent-color:#e8c77f}
 .music-library p{font-size:12px;color:#aeb8c8;margin:0 0 10px}
 .music-library a{display:block;color:#ead5a6;font-size:12px;margin:8px 0;text-decoration:underline}
-#greeting-canvas{touch-action:pan-y;cursor:grab}#greeting-canvas.dragging{cursor:grabbing}
+#greeting-canvas{touch-action:none;cursor:grab}#greeting-canvas.dragging{cursor:grabbing}
 @media(max-width:700px){.asset-buttons button,.layer-buttons button{flex:1 1 auto}}
 
 </style>
@@ -228,8 +228,8 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
  resetPhoto.addEventListener('click',()=>{uploadedImage=null;upload.value='';zoom.value='1';zoomValue.textContent='100 %';draw();status.textContent='Image personnelle retirée.'});
  document.querySelectorAll('[data-card]').forEach(a=>a.addEventListener('click',()=>{choice.value=a.dataset.card;message.value=defaults[choice.value];draw()}));
  nativity.onload=draw;draw();
- document.getElementById('download-card').addEventListener('click',()=>{const a=document.createElement('a');a.download='COSMOVA-carte-'+choice.value+'.png';a.href=canvas.toDataURL('image/png');a.click();status.textContent='Votre carte PNG a été préparée.'});
- document.getElementById('share-card').addEventListener('click',async()=>{canvas.toBlob(async blob=>{if(!blob){status.textContent='Le partage n’est pas disponible sur cet appareil. Téléchargez la carte.';return}const file=new File([blob],'COSMOVA-carte-'+choice.value+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ma carte COSMOVA',text:'Un vœu à partager.'});status.textContent='Partage ouvert.'}else if(navigator.share){await navigator.share({title:'Ma carte COSMOVA',text:message.value+' — '+name.value})}else{status.textContent='Le partage direct n’est pas pris en charge. Téléchargez la carte PNG.'}}catch(e){if(e.name!=='AbortError')status.textContent='Partage indisponible. Vous pouvez télécharger la carte.'}},'image/png')});
+ document.getElementById('download-card').addEventListener('click',()=>{const keep=selectedLayer;selectedLayer=-1;draw();const a=document.createElement('a');a.download='COSMOVA-carte-'+choice.value+'.png';a.href=canvas.toDataURL('image/png');selectedLayer=keep;draw();a.click();status.textContent='Votre carte PNG a été préparée.'});
+ document.getElementById('share-card').addEventListener('click',async()=>{const keep=selectedLayer;selectedLayer=-1;draw();canvas.toBlob(async blob=>{selectedLayer=keep;draw();if(!blob){status.textContent='Le partage n’est pas disponible sur cet appareil. Téléchargez la carte.';return}const file=new File([blob],'COSMOVA-carte-'+choice.value+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ma carte COSMOVA',text:'Un vœu à partager.'});status.textContent='Partage ouvert.'}else if(navigator.share){await navigator.share({title:'Ma carte COSMOVA',text:message.value+' — '+name.value})}else{status.textContent='Le partage direct n’est pas pris en charge. Téléchargez la carte PNG.'}}catch(e){if(e.name!=='AbortError')status.textContent='Partage indisponible. Vous pouvez télécharger la carte.'}},'image/png')});
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
