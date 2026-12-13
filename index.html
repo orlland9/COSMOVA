@@ -53,6 +53,9 @@ h2{font:500 clamp(30px,4vw,46px)/1.08 var(--serif);margin:9px 0 0}
 footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-align:center;color:#8f9aab;font-size:11px;letter-spacing:.18em}
 @media(max-width:700px){.hero{min-height:72svh;background-position:52% center}.hero-inner{padding:54px 7vw 48px}.kicker{margin-top:42px}.section-top{display:block}.section-note{margin-top:13px}.catalogue{grid-template-columns:1fr;gap:18px}.collection{padding:58px 6vw 70px}.card-image{aspect-ratio:4/4.6}.newyear-art{min-height:430px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-image img{transition:none}}
+
+.studio{width:min(1120px,100%);margin:0 auto;padding:10px 7vw 100px}.studio-head{max-width:650px;margin-bottom:30px}.studio-head p{color:#bfc5cf;max-width:540px}.studio-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(300px,1fr);gap:34px;align-items:start}.studio-controls{display:grid;gap:10px}.studio-controls label{font-size:12px;color:#e8d4aa;letter-spacing:.04em;margin-top:8px}.studio-controls label span{color:#909bad}.studio-controls input,.studio-controls textarea,.studio-controls select{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:2px;background:#111c30;color:#fff8eb;padding:13px 14px;font:inherit;outline:none}.studio-controls input:focus,.studio-controls textarea:focus,.studio-controls select:focus{border-color:#d9bd82}.studio-controls textarea{resize:vertical;min-height:116px}.studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.studio-actions button{border:0;padding:13px 17px;font:600 12px system-ui;letter-spacing:.04em;cursor:pointer}.primary-action{background:#e7d1a1;color:#172033}.secondary-action{background:#25334b;color:#fff8eb;border:1px solid rgba(255,255,255,.18)!important}.studio-hint{font-size:12px;color:#9da9ba;min-height:38px}.preview-wrap{background:#101a2d;padding:14px}.preview-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#c9b27f;margin:3px 4px 12px}.preview-wrap canvas{width:100%;height:auto;display:block;background:#0c1424}.card-action{display:inline-block;margin-top:17px;padding:10px 14px;background:#d8c18e;color:#142039;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.04em}.card-action:hover,.studio-actions button:hover{filter:brightness(1.06)}@media(max-width:700px){.studio{padding:0 6vw 70px}.studio-grid{grid-template-columns:1fr;gap:22px}}
+
 </style>
 </head>
 <body>
@@ -77,7 +80,7 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
       </div>
       <div class="card-copy">
         <div class="card-index">01 · Noël</div>
-        <h3>La lumière est née.</h3>
+        <h3>La lumière est née.</h3><a class="card-action" href="#studio" data-card="noel">Personnaliser cette carte</a>
         <p>Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.</p>
       </div>
     </article>
@@ -93,12 +96,55 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
       </div>
       <div class="card-copy">
         <div class="card-index">02 · Nouvel An</div>
-        <h3>Une année à faire briller.</h3>
+        <h3>Une année à faire briller.</h3><a class="card-action" href="#studio" data-card="2027">Personnaliser cette carte</a>
         <p>Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.</p>
       </div>
     </article>
   </section>
+
+<section class="studio" id="studio" aria-labelledby="studio-title">
+  <div class="studio-head"><div class="eyebrow">Votre carte, vos mots</div><h2 id="studio-title">Personnalisez et partagez.</h2><p>Choisissez une création, ajoutez votre message et préparez une carte à envoyer à vos proches.</p></div>
+  <div class="studio-grid">
+    <div class="studio-controls">
+      <label for="card-choice">Votre création</label>
+      <select id="card-choice"><option value="noel">La Nativité · Noël</option><option value="2027">Bonne année 2027</option></select>
+      <label for="sender-name">Votre prénom <span>(facultatif)</span></label>
+      <input id="sender-name" type="text" maxlength="32" placeholder="Ex. : Rolland">
+      <label for="greeting-message">Votre message</label>
+      <textarea id="greeting-message" rows="4" maxlength="180">Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.</textarea>
+      <div class="studio-actions"><button type="button" id="download-card" class="primary-action">Télécharger ma carte</button><button type="button" id="share-card" class="secondary-action">Partager</button></div>
+      <p class="studio-hint" id="studio-status" aria-live="polite">Votre carte est préparée sur cet appareil. Aucun compte n’est nécessaire.</p>
+    </div>
+    <div class="preview-wrap"><div class="preview-label">Aperçu de votre carte</div><canvas id="greeting-canvas" width="1080" height="1350" aria-label="Aperçu de la carte personnalisée"></canvas></div>
+  </div>
+</section>
 </main>
 <footer>COSMOVA · LE MONDE CÉLÈBRE. NOUS PARTAGEONS.</footer>
+
+<script>
+(()=> {
+ const choice=document.getElementById('card-choice'), name=document.getElementById('sender-name'), message=document.getElementById('greeting-message'), canvas=document.getElementById('greeting-canvas'), ctx=canvas.getContext('2d'), status=document.getElementById('studio-status');
+ if(!ctx)return;
+ const nativity=new Image();nativity.src='assets/cosmova-nativity-cover.webp';
+ const defaults={noel:'Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.', '2027':'Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.'};
+ function wrap(text,max){const words=text.split(/\s+/),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
+ function draw(){
+  const x=choice.value;ctx.clearRect(0,0,1080,1350);
+  if(x==='noel'&&nativity.complete&&nativity.naturalWidth){ctx.drawImage(nativity,0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.42)';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.30)';ctx.fillRect(0,760,1080,590)}
+  else {const g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#253653');g.addColorStop(.52,'#101c33');g.addColorStop(1,'#080f1e');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(220,193,137,.10)';for(let i=0;i<70;i++){const a=(i*137.5)%1080,b=(i*239.7)%1350;ctx.beginPath();ctx.arc(a,b,(i%3)+1,0,Math.PI*2);ctx.fill()}}
+  ctx.textAlign='center';ctx.fillStyle='#ead5a6';ctx.font='600 28px Arial';ctx.fillText('C O S M O V A',540,140);
+  if(x==='2027'){ctx.fillStyle='#e8d3a8';ctx.font='28px Arial';ctx.fillText('UNE NOUVELLE LUMIÈRE',540,380);ctx.fillStyle='#fff0cf';ctx.font='bold 190px Georgia';ctx.fillText('2027',540,620)}
+  else {ctx.fillStyle='#fff0d4';ctx.font='44px Georgia';ctx.fillText('La lumière est née',540,940)}
+  ctx.fillStyle='#fff9ed';ctx.font='48px Georgia';const lines=wrap(message.value||defaults[x],900);let y=x==='2027'?760:1040;lines.slice(0,4).forEach(line=>{ctx.fillText(line,540,y);y+=64});
+  if(name.value.trim()){ctx.fillStyle='#e9d6ad';ctx.font='30px Arial';ctx.fillText('Avec affection, '+name.value.trim(),540,Math.min(1260,y+45))}
+  ctx.fillStyle='rgba(239,218,177,.82)';ctx.font='20px Arial';ctx.fillText('LE MONDE CÉLÈBRE. NOUS PARTAGEONS.',540,1310);
+ }
+ choice.addEventListener('change',()=>{message.value=defaults[choice.value];draw()});name.addEventListener('input',draw);message.addEventListener('input',draw);
+ document.querySelectorAll('[data-card]').forEach(a=>a.addEventListener('click',()=>{choice.value=a.dataset.card;message.value=defaults[choice.value];draw()}));
+ nativity.onload=draw;draw();
+ document.getElementById('download-card').addEventListener('click',()=>{const a=document.createElement('a');a.download='COSMOVA-carte-'+choice.value+'.png';a.href=canvas.toDataURL('image/png');a.click();status.textContent='Votre carte PNG a été préparée.'});
+ document.getElementById('share-card').addEventListener('click',async()=>{canvas.toBlob(async blob=>{if(!blob){status.textContent='Le partage n’est pas disponible sur cet appareil. Téléchargez la carte.';return}const file=new File([blob],'COSMOVA-carte-'+choice.value+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ma carte COSMOVA',text:'Un vœu à partager.'});status.textContent='Partage ouvert.'}else if(navigator.share){await navigator.share({title:'Ma carte COSMOVA',text:message.value+' — '+name.value})}else{status.textContent='Le partage direct n’est pas pris en charge. Téléchargez la carte PNG.'}}catch(e){if(e.name!=='AbortError')status.textContent='Partage indisponible. Vous pouvez télécharger la carte.'}},'image/png')});
+})();
+</script>
 </body>
 </html>
