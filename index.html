@@ -140,22 +140,29 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
 }
 @media(max-width:380px){.music-controls{grid-template-columns:1fr}.hero-inner{padding-left:6vw;padding-right:6vw}}
 
+
+.hero{min-height:88svh;background-position:center 38%}.hero-inner{padding-bottom:76px}.hero-cta{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:14px 21px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:800;color:#17213b;background:linear-gradient(110deg,#ffe39d,#ffb6cb 58%,#9debf0);box-shadow:0 12px 34px rgba(0,0,0,.24)}
+.catalogue{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}.world-card .card-image{display:none}.world-card .world-art{min-height:380px}.world-art{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:34px;border-radius:18px}.world-art:before{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.3);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.06),0 0 0 52px rgba(255,255,255,.035)}.art-kids{background:radial-gradient(circle at 18% 20%,#fff4a6,transparent 23%),linear-gradient(135deg,#f17aa8,#9267d9 56%,#4b6ed1);color:white}.art-birthday{background:radial-gradient(circle at 80% 18%,#ffe7a0,transparent 25%),linear-gradient(140deg,#f27d75,#db72a8 55%,#7459bd);color:white}.art-africa{background:radial-gradient(circle at 50% 45%,rgba(247,189,85,.28),transparent 32%),linear-gradient(135deg,#123e3a,#26745e 55%,#b36b3e);color:#fff3d5}.art-nature{background:radial-gradient(circle at 75% 18%,#fff4cb,transparent 26%),linear-gradient(140deg,#d4e8c6,#79a98c 52%,#315d61);color:white}.art-emoji{position:relative;z-index:1;font-size:clamp(60px,9vw,100px);filter:drop-shadow(0 10px 14px rgba(0,0,0,.16));animation:world-float 4s ease-in-out infinite}.art-emoji.second{font-size:68px;position:absolute;right:14%;bottom:17%;animation-delay:-1.3s}.art-caption{position:relative;z-index:1;font-size:11px;letter-spacing:.25em;font-weight:900}.world-art b{position:relative;z-index:1;font:500 clamp(28px,4vw,45px)/1.05 Georgia,serif;text-shadow:0 4px 22px rgba(0,0,0,.2)}.art-spark{position:absolute;top:13%;left:15%;font-size:42px;color:#fff4a5}.pattern-dots{position:absolute;bottom:13%;font-size:22px;letter-spacing:.5em;color:#f1c06c}.card-copy{min-height:200px}.studio-head p{font-size:15px;line-height:1.8}.studio-controls select,.studio-controls input,.studio-controls textarea{font-size:16px;min-height:48px}.studio-controls input[type=range]{min-height:20px}
+@keyframes world-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@media(max-width:700px){.hero{min-height:76svh}.catalogue{grid-template-columns:1fr;gap:18px}.world-art{min-height:300px!important}.world-art .art-emoji{font-size:76px}.card-copy{min-height:0}.hero-cta{min-height:48px}.studio-controls{gap:12px}}
+@media(prefers-reduced-motion:reduce){.art-emoji{animation:none!important}}
+
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-inner">
     <div class="brand">COSMOVA</div>
-    <div class="kicker">La première collection · Noël & Nouvel An</div>
-    <h1>Les moments précieux méritent de beaux vœux.</h1>
-    <p class="hero-copy">Des images qui touchent, des mots qui restent. Découvrez une première sélection pensée pour être offerte et partagée.</p>
-    <span class="hero-note">FRANÇAIS · ENGLISH</span>
+    <div class="kicker">Des cartes pour toutes les belles occasions</div>
+    <h1>Fais briller les petits et les grands moments.</h1>
+    <p class="hero-copy">Des cartes lumineuses, des couleurs joyeuses et des créations à personnaliser en quelques instants. Pour les enfants, la famille et tous ceux qui comptent.</p>
+    <span class="hero-note">GRATUIT · CRÉATION SUR PLACE · À PARTAGER</span>
   </div>
 </header>
 <main class="collection">
   <div class="section-top">
-    <div><div class="eyebrow">Collection inaugurale</div><h2>À partager avec ceux qu’on aime.</h2></div>
-    <p class="section-note">Deux créations, une même intention : transmettre la lumière et souhaiter le meilleur.</p>
+    <div><div class="eyebrow">Le plaisir d’offrir</div><h2>Une carte pour chaque émotion.</h2></div>
+    <p class="section-note">Choisissez un univers, ajoutez vos mots et créez une attention qui fera plaisir.</p>
   </div>
   <section class="catalogue" aria-label="Premières cartes COSMOVA">
     <article class="card">
@@ -184,14 +191,18 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
         <p>Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.</p>
       </div>
     </article>
+    <article class="card world-card kids-card"><div class="world-art art-kids"><span class="art-spark">✦</span><span class="art-emoji">🦄</span><span class="art-emoji second">🌈</span><span class="art-caption">UN MONDE DE JOIE</span></div><div class="card-copy"><div class="card-index">03 · COSMOVA Kids</div><h3>La fête des sourires.</h3><p>Des couleurs, des étoiles et une petite dose de magie pour faire plaisir aux enfants.</p><a class="card-action" href="#studio" data-card="kids">Créer une carte joyeuse</a></div></article>
+    <article class="card world-card birthday-card"><div class="world-art art-birthday"><span class="art-emoji">🎂</span><span class="art-emoji second">🎈</span><span class="art-caption">C’EST TON JOUR !</span><b>Joyeux anniversaire</b></div><div class="card-copy"><div class="card-index">04 · Anniversaire</div><h3>Un jour rien qu’à toi.</h3><p>Une carte pétillante pour célébrer une personne chère et lui souhaiter le meilleur.</p><a class="card-action" href="#studio" data-card="birthday">Créer une carte anniversaire</a></div></article>
+    <article class="card world-card africa-card"><div class="world-art art-africa"><span class="art-emoji">🌍</span><span class="art-caption">AFRIQUE · CULTURES · LIENS</span><b>Nos couleurs, nos histoires.</b><span class="pattern-dots">● ● ● ● ● ● ●</span></div><div class="card-copy"><div class="card-index">05 · COSMOVA Afrique</div><h3>La beauté de nos liens.</h3><p>Un univers inspiré par la chaleur des rencontres, les motifs et la richesse des cultures.</p><a class="card-action" href="#studio" data-card="africa">Créer une carte Afrique</a></div></article>
+    <article class="card world-card nature-card"><div class="world-art art-nature"><span class="art-emoji">🌿</span><span class="art-emoji second">🦋</span><span class="art-caption">DOUCEUR & NATURE</span><b>Une pensée fleurie.</b></div><div class="card-copy"><div class="card-index">06 · COSMOVA Nature</div><h3>Une pensée qui fleurit.</h3><p>Des cartes apaisantes pour dire merci, encourager, féliciter ou simplement faire coucou.</p><a class="card-action" href="#studio" data-card="nature">Créer une carte nature</a></div></article>
   </section>
 
 <section class="studio" id="studio" aria-labelledby="studio-title">
-  <div class="studio-head"><div class="eyebrow">Votre carte, vos mots</div><h2 id="studio-title">Personnalisez et partagez.</h2><p>Choisissez une création, ajoutez votre message et préparez une carte à envoyer à vos proches.</p></div>
+  <div class="studio-head"><div class="eyebrow">Votre carte, vos mots</div><h2 id="studio-title">Personnalisez et partagez.</h2><p>1. Choisissez un modèle. 2. Écrivez votre message. 3. Téléchargez ou partagez votre carte. Tout se prépare directement sur votre appareil.</p></div>
   <div class="studio-grid">
     <div class="studio-controls">
       <label for="card-choice">Votre création</label>
-      <select id="card-choice"><option value="noel">La Nativité · Noël</option><option value="2027">Bonne année 2027</option></select>
+      <select id="card-choice"><option value="noel">La Nativité · Noël</option><option value="2027">Bonne année 2027</option><option value="kids">COSMOVA Kids · Magie & joie</option><option value="birthday">Anniversaire · C’est ton jour</option><option value="africa">COSMOVA Afrique · Nos couleurs</option><option value="nature">COSMOVA Nature · Douceur</option></select>
       <label for="background-theme">Fond de la carte</label><select id="background-theme"><option value="original">Visuel original</option><option value="midnight">Bleu nuit étoilé</option><option value="snow">Hiver enneigé</option><option value="gold">Or et lumière</option></select>
       <label for="photo-upload">Votre propre image <span>(facultatif)</span></label>
       <input id="photo-upload" type="file" accept="image/*">
@@ -250,29 +261,30 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
  ctx.restore()}
  function drawLayers(){layers.forEach(paintLayer)}
 
- const defaults={noel:'Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.', '2027':'Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.'};
+ const defaults={noel:'Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.','2027':'Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.',kids:'Que ta journée soit remplie de rires, de surprises et de magie !',birthday:'Joyeux anniversaire ! Que cette nouvelle année de vie soit belle, lumineuse et pleine de surprises.',africa:'Que nos cultures nous rassemblent et que nos couleurs illuminent le monde.',nature:'Un petit mot pour te souhaiter douceur, bonheur et mille belles choses.'};
  function wrap(text,max){const words=text.split(/\s+/),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
  function draw(){
   const x=choice.value;ctx.clearRect(0,0,1080,1350);
   const theme=document.getElementById('background-theme').value;
   const background=uploadedImage||(theme==='original'&&x==='noel'&&nativity.complete&&nativity.naturalWidth?nativity:null);
+  const palettes={'2027':['#17264b','#536ba2'],'kids':['#ff9dc5','#7758c8'],birthday:['#ff9a79','#8b55b5'],africa:['#174b43','#d66d48'],nature:['#d8e8c8','#6b9b80']};
   if(background){const scale=Math.max(1080/background.width,1350/background.height)*Number(zoom.value||1),w=background.width*scale,h=background.height*scale;ctx.drawImage(background,(1080-w)/2,(1350-h)/2,w,h);ctx.fillStyle='rgba(8,14,25,.42)';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.28)';ctx.fillRect(0,760,1080,590)}
-  else {const g=ctx.createLinearGradient(0,0,1080,1350);
-   if(theme==='snow'){g.addColorStop(0,'#dce8f2');g.addColorStop(.55,'#7892aa');g.addColorStop(1,'#1b2c43')}
-   else if(theme==='gold'){g.addColorStop(0,'#59452c');g.addColorStop(.5,'#1e2430');g.addColorStop(1,'#080f1e')}
-   else if(theme==='midnight'){g.addColorStop(0,'#253653');g.addColorStop(.52,'#101c33');g.addColorStop(1,'#080f1e')}
-   else {g.addColorStop(0,'#253653');g.addColorStop(.52,'#101c33');g.addColorStop(1,'#080f1e')}
-   ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
-   if(theme==='snow'){ctx.fillStyle='rgba(255,255,255,.65)';for(let i=0;i<110;i++){const a=(i*137.5)%1080,b=(i*239.7)%1350;ctx.beginPath();ctx.arc(a,b,(i%3)+1,0,Math.PI*2);ctx.fill()}}
-   else {ctx.fillStyle='rgba(220,193,137,.20)';for(let i=0;i<85;i++){const a=(i*137.5)%1080,b=(i*239.7)%1350;ctx.beginPath();ctx.arc(a,b,(i%3)+1,0,Math.PI*2);ctx.fill()}}
+  else{
+   let p=palettes[x]||palettes['2027'];if(theme==='snow')p=['#dce8f2','#7892aa'];if(theme==='gold')p=['#59452c','#a77a43'];if(theme==='midnight')p=['#101a37','#334e7d'];
+   const g=ctx.createLinearGradient(0,0,900,1350);g.addColorStop(0,p[0]);g.addColorStop(.58,p[1]);g.addColorStop(1,'#11172b');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
+   for(let i=0;i<65;i++){const px=(i*173.7)%1080,py=(i*251.3)%1350;ctx.beginPath();ctx.fillStyle=i%3===0?'rgba(255,255,255,.38)':'rgba(255,226,160,.34)';ctx.arc(px,py,(i%4)+2,0,Math.PI*2);ctx.fill()}
+   const symbols=x==='kids'?['✦','★','🌈','🦄','✧']:x==='birthday'?['🎈','✦','🎉','🎂','★']:x==='nature'?['❀','✿','🦋','❋','🌿']:x==='africa'?['✦','❋','●','◆','✧']:[];
+   symbols.forEach((symbol,i)=>{ctx.save();ctx.globalAlpha=.86;ctx.font=(i===2?118:76)+'px system-ui';ctx.fillText(symbol,150+i*190,390+(i%2)*110);ctx.restore()});
+   if(x==='africa'){ctx.strokeStyle='rgba(255,225,160,.45)';ctx.lineWidth=12;for(let y=560;y<790;y+=42){ctx.beginPath();ctx.moveTo(120,y);ctx.lineTo(960,y);ctx.stroke()}}
   }
-  ctx.textAlign='center';ctx.fillStyle='#ead5a6';ctx.font='600 28px Arial';ctx.fillText('C O S M O V A',540,140);
-  if(x==='2027'){ctx.fillStyle='#e8d3a8';ctx.font='28px Arial';ctx.fillText('UNE NOUVELLE LUMIÈRE',540,380);ctx.fillStyle='#fff0cf';ctx.font='bold 190px Georgia';ctx.fillText('2027',540,620)}
-  else {ctx.fillStyle='#fff0d4';ctx.font='44px Georgia';ctx.fillText('La lumière est née',540,940)}
-  ctx.fillStyle=textColor.value;ctx.font='48px Georgia';const lines=wrap(message.value||defaults[x],900);let y=x==='2027'?760:1040;lines.slice(0,4).forEach(line=>{ctx.fillText(line,540,y);y+=64});
-  if(name.value.trim()){ctx.fillStyle='#e9d6ad';ctx.font='30px Arial';ctx.fillText('Avec affection, '+name.value.trim(),540,Math.min(1260,y+45))}
-  ctx.fillStyle='rgba(239,218,177,.82)';ctx.font='20px Arial';ctx.fillText('LE MONDE CÉLÈBRE. NOUS PARTAGEONS.',540,1310);
-  drawLayers();
+  ctx.textAlign='center';ctx.fillStyle=(x==='kids'||x==='birthday')?'#fff8ff':'#ffe5ad';ctx.font='700 30px Arial';ctx.fillText('C O S M O V A',540,145);
+  const titles={noel:'La lumière est née','2027':'2027',kids:'Place à la magie !',birthday:'Joyeux anniversaire',africa:'Nos couleurs, nos liens',nature:'Une pensée fleurie'};
+  ctx.fillStyle='#fff8ed';ctx.font=x==='2027'?'bold 190px Georgia':'bold 76px Georgia';
+  const title=titles[x];if(title.length>19){ctx.fillText(title.slice(0,Math.ceil(title.length/2)),540,750);ctx.fillText(title.slice(Math.ceil(title.length/2)),540,840)}else ctx.fillText(title,540,x==='noel'?900:760);
+  if(x==='2027'){ctx.font='28px Arial';ctx.fillStyle='#f4d99c';ctx.fillText('UNE NOUVELLE LUMIÈRE',540,390)}
+  ctx.fillStyle=textColor.value;ctx.font='46px Georgia';const lines=wrap(message.value||defaults[x],900);let y=x==='2027'?900:(x==='noel'?1040:1010);lines.slice(0,4).forEach(line=>{ctx.fillText(line,540,y);y+=62});
+  if(name.value.trim()){ctx.fillStyle='#f5dfb2';ctx.font='30px Arial';ctx.fillText('Avec affection, '+name.value.trim(),540,Math.min(1260,y+42))}
+  ctx.fillStyle='rgba(255,242,216,.86)';ctx.font='20px Arial';ctx.fillText('LE MONDE CÉLÈBRE. NOUS PARTAGEONS.',540,1310);drawLayers();
  }
 
  document.querySelectorAll('[data-element]').forEach(b=>b.addEventListener('click',()=>addLayer(b.dataset.element)));

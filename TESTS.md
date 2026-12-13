@@ -66,3 +66,12 @@ Le workflow GitHub Actions publie le contenu de la branche `main` sur GitHub Pag
 - Export PNG fiabilisé par Blob et URL temporaire, avec repli en data URL.
 - Cache PWA passé en v13 pour forcer la mise à jour.
 - Les essais réels sur Android et les téléchargements doivent encore être confirmés dans le navigateur.
+
+
+## Extension des collections — 13 décembre 2026
+
+- Six modèles synchronisés entre la vitrine et le studio : Noël, Nouvel An 2027, Kids, Anniversaire, Afrique et Nature.
+- Quatre univers visuels supplémentaires intégrés sans dépendance à des images distantes.
+- Messages par défaut adaptés à chaque modèle.
+- Cache PWA renouvelé en v14.
+- Essais réels Android/iOS, exports PNG, partage et animation à confirmer sur appareils.

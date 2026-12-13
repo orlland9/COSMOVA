@@ -56,3 +56,8 @@ COSMOVA est un studio web gratuit de création de cartes de vœux personnalisée
 Le site est actuellement un prototype statique publié avec GitHub Pages. Il n'a pas encore de serveur, de base de données ni d'espace utilisateur. Les changements de code sont publiés via le workflow GitHub Actions.
 
 Le fichier `TESTS.md` décrit les contrôles techniques et les essais appareil restant à faire.
+
+
+## Univers enrichis — décembre 2026
+
+La vitrine propose six modèles : Noël, Nouvel An, COSMOVA Kids, Anniversaire, COSMOVA Afrique et COSMOVA Nature. Les quatre nouveaux univers disposent de visuels originaux dessinés directement dans la page et dans le studio, sans images distantes obligatoires. Chaque modèle est personnalisable et exportable en PNG via le studio.
