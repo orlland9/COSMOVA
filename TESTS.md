@@ -8,11 +8,11 @@ Dernière mise à jour : 13 décembre 2026.
 - Workflow GitHub Pages présent : `.github/workflows/pages.yml`.
 - Interface FR/EN et trois modèles présents dans `index.html`.
 - Champs destinataire, expéditeur et message présents.
-- Export PNG via Canvas et `toBlob` présent.
+- Export PNG via `toBlob`, URL temporaire et solution de repli `toDataURL` présent.
 - Partage natif avec solution de repli présent.
 - Export WebM via `MediaRecorder` et `captureStream` présent lorsque pris en charge.
 - Lecture vocale via `speechSynthesis` présente.
-- Ambiance sonore Web Audio présente.
+- Arrangement musical Web Audio polyphonique : mélodie, clochettes, accords, basse, grosse caisse, claquements et shaker ; tempo et volume réglables.
 - Manifeste PWA ajouté : `manifest.webmanifest`.
 - Service worker ajouté : `sw.js`.
 - Page 404, `robots.txt` et `sitemap.xml` ajoutés.
@@ -56,3 +56,13 @@ Dernière mise à jour : 13 décembre 2026.
 ## Déploiement
 
 Le workflow GitHub Actions publie le contenu de la branche `main` sur GitHub Pages. Vérifier la dernière exécution dans l'onglet Actions avant d'annoncer une publication réussie. Les essais réels sur appareils doivent être confirmés séparément.
+
+
+## Refonte du studio — 13 décembre 2026
+
+- Hiérarchie visuelle renforcée, contrastes et couleurs plus vivantes.
+- Aperçu placé avant les commandes sur mobile ; aperçu fixe à côté des commandes sur grand écran.
+- Musique locale réarrangée en plusieurs couches avec tempo et volume réglables.
+- Export PNG fiabilisé par Blob et URL temporaire, avec repli en data URL.
+- Cache PWA passé en v13 pour forcer la mise à jour.
+- Les essais réels sur Android et les téléchargements doivent encore être confirmés dans le navigateur.

@@ -95,6 +95,51 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
 .asset-sheet{display:block;width:100%;height:auto;background:#101a2d;border:1px solid rgba(255,255,255,.08);margin:10px 0}
 .asset-gallery a{display:inline-block;color:#ead5a6;font-size:12px;margin:8px 0;text-decoration:underline}
 
+
+/* COSMOVA joyful studio refresh */
+:root{--gold:#f4d38b;--pink:#ff9fbd;--cyan:#83e7f0;--violet:#b9a2ff}
+body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparent 32%),radial-gradient(ellipse at 90% 38%,rgba(28,153,164,.12),transparent 30%),#0b1225}
+.hero{min-height:82svh;background-image:linear-gradient(180deg,rgba(7,12,25,.08),rgba(7,12,25,.22) 42%,#0b1225 100%),url("assets/cosmova-nativity-cover.webp")}
+.brand{display:inline-flex;padding:9px 15px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(12,20,40,.36);backdrop-filter:blur(8px)}
+.kicker{display:inline-block;padding:8px 13px;border-radius:999px;background:rgba(245,211,139,.15);border:1px solid rgba(245,211,139,.32)}
+.hero-copy{font-size:clamp(16px,2vw,19px);line-height:1.7}
+.hero-note{padding:10px 15px;border-radius:999px;background:rgba(131,231,240,.12);border:1px solid rgba(131,231,240,.25)}
+.catalogue{gap:24px}.card{border:1px solid rgba(255,255,255,.10);border-radius:22px;background:linear-gradient(145deg,rgba(35,49,78,.94),rgba(15,24,44,.98));box-shadow:0 16px 44px rgba(0,0,0,.20)}
+.card-image{aspect-ratio:4/4.6}.card-image img{filter:brightness(.95) saturate(1.08)}
+.card-copy{padding:24px 26px 28px}.card-index{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(244,211,139,.12);color:#ffe1a5}
+.card h3{font-size:clamp(27px,3.3vw,38px)}.card p{font-size:15px;line-height:1.7}
+.card-action{border-radius:999px;padding:12px 18px;background:linear-gradient(100deg,#ffe1a5,#f5b8c9);color:#19233b;box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.newyear-art{min-height:420px;background:radial-gradient(circle at 50% 43%,rgba(255,209,119,.25),transparent 34%),radial-gradient(ellipse at 15% 15%,rgba(119,225,245,.18),transparent 40%),linear-gradient(145deg,#354a80,#17294e 52%,#12172e)}
+.newyear-art:before{background:#fff2bd;box-shadow:70px 38px 0 1px #e9c77c,145px -14px 0 #fff0c6,230px 66px 0 1px #e9c77c,300px -4px 0 #fff0c6,-18px 170px 0 #e9c77c,260px 210px 0 1px #f8df9f,110px 260px 0 1px #ff9fc3,-120px 80px 0 1px #8be8ee}
+.year{color:#fff1ca;text-shadow:0 0 34px rgba(255,220,151,.35)}
+.studio-head{padding:25px 28px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(120deg,rgba(61,72,128,.28),rgba(18,37,61,.42))}
+.studio-grid{grid-template-columns:minmax(280px,.92fr) minmax(320px,1.08fr);gap:26px}
+.studio-controls{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(155deg,rgba(28,43,72,.94),rgba(14,23,43,.98));box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.studio-controls label{font-size:13px;font-weight:650;color:#f4dba9}
+.studio-controls input,.studio-controls textarea,.studio-controls select{border-radius:12px;background:#0d1930;border-color:rgba(255,255,255,.17);padding:14px}
+.studio-controls input[type=range]{padding:0;accent-color:#ffb6c9}
+.preview-wrap{position:sticky;top:14px;border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:16px;background:linear-gradient(145deg,#1b2a49,#101a30);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.preview-wrap canvas{border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.asset-library,.layer-tools,.animation-tools,.music-library,.asset-gallery{border-radius:15px;border-color:rgba(255,255,255,.14);background:rgba(9,17,34,.58);padding:15px}
+.library-title{font-size:12px;font-weight:800;letter-spacing:.1em;color:#ffe0a4}
+.asset-buttons button,.layer-buttons button{border-radius:10px;background:linear-gradient(145deg,#263d63,#1a2a48);padding:10px 12px}
+.studio-actions button,.animation-tools button,.music-actions button,.studio-controls>button{border-radius:999px;min-height:46px;padding:13px 18px}
+.primary-action{background:linear-gradient(100deg,#ffe0a4,#ffb6c8);color:#18213a;box-shadow:0 7px 20px rgba(0,0,0,.18)}
+.music-library{background:linear-gradient(145deg,rgba(53,54,106,.40),rgba(18,44,67,.48));border-color:rgba(185,162,255,.34)}
+.music-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.music-controls label{margin:0!important;font-size:11px!important}.music-controls input{margin-top:7px}
+#music-tempo,#music-volume{accent-color:#ffb6c8}#music-status{min-height:40px;color:#bdeff1}
+@media(max-width:700px){
+ .hero{min-height:78svh;background-position:52% center}.catalogue{gap:18px}.card{border-radius:18px}.card-copy{padding:20px}
+ .studio{padding-left:5vw;padding-right:5vw}.studio-head{padding:20px}
+ .studio-grid{display:flex;flex-direction:column;gap:16px}
+ .preview-wrap{position:relative;top:auto;order:0;width:100%;padding:11px}
+ .studio-controls{order:1;width:100%;padding:17px}
+ .studio-actions{display:grid;grid-template-columns:1fr 1fr}
+ .asset-buttons button,.layer-buttons button{flex:1 1 28%;min-height:42px}
+}
+@media(max-width:380px){.music-controls{grid-template-columns:1fr}.hero-inner{padding-left:6vw;padding-right:6vw}}
+
 </style>
 </head>
 <body>
@@ -165,7 +210,7 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
       <div class="music-library" id="cosmova-music"><div class="library-title">Studio musical intégré · sans quitter COSMOVA</div>
       <p>Écoutez directement ici des mélodies traditionnelles du domaine public, jouées par un arrangement synthétisé localement. Aucun fichier audio externe n’est chargé.</p>
       <label for="carol-choice">Choisir une mélodie</label><select id="carol-choice"><option value="silent">Douce nuit · mélodie traditionnelle</option><option value="joy">Joie au monde · mélodie traditionnelle</option><option value="adeste">Adeste Fideles · mélodie traditionnelle</option><option value="cosmova">Clochettes d’hiver · création originale COSMOVA</option></select>
-      <div class="music-actions"><button type="button" id="music-play" class="primary-action">▶ Écouter</button><button type="button" id="music-stop" class="secondary-action">■ Arrêter</button><label class="check-line"><input type="checkbox" id="music-loop"> Répéter</label></div>
+      <div class="music-actions"><button type="button" id="music-play" class="primary-action">▶ Écouter</button><button type="button" id="music-stop" class="secondary-action">■ Arrêter</button><label class="check-line"><input type="checkbox" id="music-loop"> Répéter</label></div><div class="music-controls"><label for="music-tempo">Rythme <span id="tempo-value">120 BPM</span><input id="music-tempo" type="range" min="90" max="145" value="120"></label><label for="music-volume">Volume <span id="volume-value">70 %</span><input id="music-volume" type="range" min="10" max="100" value="70" step="5"></label></div>
       <p class="studio-hint" id="music-status" aria-live="polite">Prêt à écouter. Le son est généré sur votre appareil.</p></div>
       <div class="asset-gallery"><div class="library-title">Bibliothèque graphique intégrée</div><p>Tous ces éléments sont déjà disponibles dans l’éditeur : ajoutez-les, puis déplacez-les directement sur la carte.</p>
       <img class="asset-sheet" src="assets/cosmova-studio-elements.svg" alt="Planche de décorations vectorielles COSMOVA : étoiles, flocons, cœurs, bougies, ornements, cadre et ruban" loading="lazy">
@@ -250,29 +295,47 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 7vw 34px;text-ali
  zoom.addEventListener('input',()=>{zoomValue.textContent=Math.round(Number(zoom.value)*100)+' %';draw()});
 
  document.getElementById('background-theme').addEventListener('change',()=>{if(document.getElementById('background-theme').value!=='original'&&uploadedImage){uploadedImage=null;upload.value=''}draw()});
- // Mélodies traditionnelles du domaine public : arrangement et rendu audio générés localement.
+
+ // Arrangement festif polyphonique : clochettes, marimba, basse, accords et percussions.
  const carols={
  silent:[[74,1],[74,1],[71,2],[67,2],[71,2],[69,2],[69,2],[67,3],[74,1],[74,1],[71,2],[67,2],[71,2],[69,2],[69,2],[67,3],[69,2],[69,2],[72,2],[69,2],[66,2],[67,2],[69,2],[67,2],[74,2],[71,2],[67,3]],
  joy:[[72,1],[71,1],[69,1],[67,1],[65,1],[64,1],[62,1],[60,2],[67,1],[69,1],[71,2],[71,1],[72,2],[72,2],[72,1],[72,1],[74,1],[76,2],[76,1],[77,1],[77,2],[76,1],[74,1],[74,1],[72,1],[71,1],[69,1],[67,2]],
  adeste:[[67,1],[72,1],[72,2],[74,1],[72,1],[71,2],[69,1],[67,1],[69,1],[71,1],[72,2],[67,1],[69,1],[67,1],[65,1],[64,2],[62,1],[64,1],[65,2],[67,2]],
  cosmova:[[72,1],[76,1],[79,2],[76,1],[72,1],[74,2],[77,1],[81,1],[79,2],[76,1],[74,1],[72,3],[67,1],[72,1],[76,2],[79,1],[76,1],[72,3]]
  };
- let audioContext=null,musicTimer=null,musicIndex=0,musicActive=false;
- function stopMusic(){musicActive=false;if(musicTimer){clearTimeout(musicTimer);musicTimer=null}musicIndex=0;document.getElementById('music-status').textContent='Lecture arrêtée.'}
- function noteTone(midi,when,duration,frequencyFactor=1,volume=.08,type='sine'){const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(midi-69)/12)*frequencyFactor;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(volume,when+.035);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(audioContext.destination);o.start(when);o.stop(when+duration+.03)}
- function playMusic(){stopMusic();const A=window.AudioContext||window.webkitAudioContext;if(!A){document.getElementById('music-status').textContent='Audio non pris en charge par ce navigateur.';return}try{audioContext=audioContext||new A();audioContext.resume();const key=document.getElementById('carol-choice').value,notes=carols[key];musicActive=true;document.getElementById('music-status').textContent='Lecture : '+document.getElementById('carol-choice').selectedOptions[0].text;const beat=60/96;
- const step=()=>{if(!musicActive)return;if(musicIndex>=notes.length){if(document.getElementById('music-loop').checked)musicIndex=0;else{musicActive=false;musicTimer=null;document.getElementById('music-status').textContent='Mélodie terminée.';return}}
- const [m,d]=notes[musicIndex++],now=audioContext.currentTime;noteTone(m,now,d*beat*.88,1,.075,'sine');if(m%12===0||musicIndex%4===0)noteTone(m-12,now,d*beat*.8,1,.025,'triangle');musicTimer=setTimeout(step,d*beat*1000)}
- musicIndex=0;step()}catch(e){document.getElementById('music-status').textContent='Lecture audio indisponible.'}}
+ let audioContext=null,musicTimer=null,musicIndex=0,musicActive=false,masterGain=null;
+ const activeAudioNodes=[],tempoControl=document.getElementById('music-tempo'),volumeControl=document.getElementById('music-volume');
+ tempoControl.addEventListener('input',()=>document.getElementById('tempo-value').textContent=tempoControl.value+' BPM');
+ volumeControl.addEventListener('input',()=>{document.getElementById('volume-value').textContent=volumeControl.value+' %';if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(Number(volumeControl.value)/100,audioContext.currentTime,.04)});
+ function trackNode(node){activeAudioNodes.push(node);node.onended=()=>{const i=activeAudioNodes.indexOf(node);if(i>=0)activeAudioNodes.splice(i,1)};return node}
+ function stopMusic(){musicActive=false;if(musicTimer){clearTimeout(musicTimer);musicTimer=null}if(audioContext)activeAudioNodes.splice(0).forEach(n=>{try{n.stop()}catch(e){}});musicIndex=0;document.getElementById('music-status').textContent='Musique arrêtée.'}
+ function tone(midi,when,duration,volume,type='sine',octave=0){const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(midi+octave-69)/12);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+.025);g.gain.exponentialRampToValueAtTime(.0001,when+Math.max(.08,duration));o.connect(g);g.connect(masterGain);trackNode(o);o.start(when);o.stop(when+duration+.04)}
+ function kick(when){const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(135,when);o.frequency.exponentialRampToValueAtTime(48,when+.16);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.22,when+.008);g.gain.exponentialRampToValueAtTime(.0001,when+.19);o.connect(g);g.connect(masterGain);trackNode(o);o.start(when);o.stop(when+.21)}
+ function noiseHit(when,duration,volume,frequency,type='highpass'){const length=Math.ceil(audioContext.sampleRate*duration),buffer=audioContext.createBuffer(1,length,audioContext.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<length;i++)data[i]=Math.random()*2-1;const src=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),g=audioContext.createGain();src.buffer=buffer;filter.type=type;filter.frequency.value=frequency;g.gain.setValueAtTime(volume,when);g.gain.exponentialRampToValueAtTime(.0001,when+duration);src.connect(filter);filter.connect(g);g.connect(masterGain);trackNode(src);src.start(when);src.stop(when+duration)}
+ async function playMusic(){stopMusic();const A=window.AudioContext||window.webkitAudioContext;if(!A){document.getElementById('music-status').textContent='Ce navigateur ne prend pas en charge la musique.';return}
+  try{audioContext=audioContext||new A();if(!masterGain){masterGain=audioContext.createGain();masterGain.connect(audioContext.destination)}masterGain.gain.setValueAtTime(Number(volumeControl.value)/100,audioContext.currentTime);await audioContext.resume();
+   const key=document.getElementById('carol-choice').value,notes=carols[key],beat=60/Number(tempoControl.value),roots=[48,53,55,50],chords=[[0,4,7],[0,3,7],[0,4,7],[0,4,7]];
+   musicActive=true;musicIndex=0;let nextTime=audioContext.currentTime+.08;document.getElementById('music-status').textContent='♪ '+document.getElementById('carol-choice').selectedOptions[0].text+' — clochettes, marimba, basse et percussions !';
+   function step(){if(!musicActive)return;if(musicIndex>=notes.length){if(document.getElementById('music-loop').checked)musicIndex=0;else{musicActive=false;musicTimer=null;document.getElementById('music-status').textContent='Bravo ! La mélodie est terminée.';return}}
+    const [m,d]=notes[musicIndex],bar=Math.floor(musicIndex/4)%4,beatInBar=musicIndex%4,root=roots[bar];
+    tone(m,nextTime,d*beat*.78,.13,'sine',12);tone(m,nextTime+.012,d*beat*.58,.065,'triangle');
+    if(beatInBar===0)chords[bar].forEach(interval=>tone(root+interval,nextTime,beat*3.5,.026,'sine',12));
+    tone(root+(beatInBar%2===0?0:7),nextTime,beat*.72,.075,'triangle');
+    if(beatInBar===0||beatInBar===2)kick(nextTime);
+    if(beatInBar===1||beatInBar===3)noiseHit(nextTime,.12,.075,1250,'bandpass');
+    noiseHit(nextTime,.045,.018,7200);
+    musicIndex++;nextTime+=d*beat;musicTimer=setTimeout(step,Math.max(15,(nextTime-audioContext.currentTime-.045)*1000))
+   }step()
+  }catch(e){musicActive=false;document.getElementById('music-status').textContent='La lecture audio n’a pas pu démarrer. Touchez à nouveau « Écouter ». '}
+ }
  document.getElementById('music-play').addEventListener('click',playMusic);
  document.getElementById('music-stop').addEventListener('click',stopMusic);
  document.getElementById('carol-choice').addEventListener('change',()=>{if(musicActive)playMusic()});
-
  upload.addEventListener('change',()=>{const file=upload.files&&upload.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Choisissez un fichier image valide.';upload.value='';return}if(file.size>12*1024*1024){status.textContent='Cette image dépasse 12 Mo. Choisissez une image plus légère.';upload.value='';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{uploadedImage=img;zoom.value='1';zoomValue.textContent='100 %';draw();status.textContent='Votre image est ajoutée. Ajustez son cadrage puis téléchargez votre carte.'};img.onerror=()=>{status.textContent='Impossible de lire cette image.'};img.src=reader.result};reader.onerror=()=>{status.textContent='La lecture de cette image a échoué.'};reader.readAsDataURL(file)});
  resetPhoto.addEventListener('click',()=>{uploadedImage=null;upload.value='';zoom.value='1';zoomValue.textContent='100 %';draw();status.textContent='Image personnelle retirée.'});
  document.querySelectorAll('[data-card]').forEach(a=>a.addEventListener('click',()=>{choice.value=a.dataset.card;message.value=defaults[choice.value];draw()}));
  nativity.onload=draw;draw();
- document.getElementById('download-card').addEventListener('click',()=>{const keep=selectedLayer;selectedLayer=-1;draw();const a=document.createElement('a');a.download='COSMOVA-carte-'+choice.value+'.png';a.href=canvas.toDataURL('image/png');selectedLayer=keep;draw();a.click();status.textContent='Votre carte PNG a été préparée.'});
+ document.getElementById('download-card').addEventListener('click',()=>{const keep=selectedLayer;selectedLayer=-1;draw();const restore=()=>{selectedLayer=keep;draw()};try{canvas.toBlob(blob=>{restore();if(!blob){try{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='COSMOVA-carte-'+choice.value+'.png';document.body.appendChild(a);a.click();a.remove();status.textContent='Téléchargement PNG lancé.'}catch(e){status.textContent='Le navigateur bloque le téléchargement. Essayez « Partager ».'}return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='COSMOVA-carte-'+choice.value+'.png';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Carte PNG prête. Vérifiez le dossier Téléchargements.'},'image/png')}catch(e){restore();status.textContent='Téléchargement indisponible. Essayez « Partager ».'}});
  document.getElementById('share-card').addEventListener('click',async()=>{const keep=selectedLayer;selectedLayer=-1;draw();canvas.toBlob(async blob=>{selectedLayer=keep;draw();if(!blob){status.textContent='Le partage n’est pas disponible sur cet appareil. Téléchargez la carte.';return}const file=new File([blob],'COSMOVA-carte-'+choice.value+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ma carte COSMOVA',text:'Un vœu à partager.'});status.textContent='Partage ouvert.'}else if(navigator.share){await navigator.share({title:'Ma carte COSMOVA',text:message.value+' — '+name.value})}else{status.textContent='Le partage direct n’est pas pris en charge. Téléchargez la carte PNG.'}}catch(e){if(e.name!=='AbortError')status.textContent='Partage indisponible. Vous pouvez télécharger la carte.'}},'image/png')});
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
