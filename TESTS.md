@@ -1,6 +1,6 @@
 # COSMOVA — état des contrôles
 
-Dernière mise à jour : 11 décembre 2026.
+Dernière mise à jour : 13 décembre 2026.
 
 ## Vérifications statiques effectuées
 
@@ -18,6 +18,13 @@ Dernière mise à jour : 11 décembre 2026.
 - Page 404, `robots.txt` et `sitemap.xml` ajoutés.
 - Enregistrement du service worker ajouté à la page.
 - Boutons de modèles avec état `aria-pressed` et type explicite.
+- Bibliothèque d'éléments vectoriels originaux ajoutée (`assets/cosmova-studio-elements.svg`).
+- Ajout de décorations et textes indépendants dans le canvas.
+- Déplacement tactile/souris, redimensionnement, rotation, mise au premier plan et suppression des éléments.
+- Animation d'aperçu et export WebM conditionnel via MediaRecorder.
+- Sonnerie synthétisée localement via Web Audio.
+- Liens de catalogues de chants et partitions ; licences individuelles à vérifier.
+- Cache hors ligne mis à jour en v10.
 - Langue HTML synchronisée avec le sélecteur FR/EN.
 - Annonce accessible des mises à jour du message et des retours audio.
 
@@ -41,6 +48,10 @@ Dernière mise à jour : 11 décembre 2026.
 8. Tester la lecture vocale et l'ambiance sonore séparément.
 9. Installer COSMOVA depuis le menu du navigateur, puis vérifier l'ouverture hors ligne après une première visite.
 10. Tester le site dans un navigateur iPhone si disponible.
+11. Importer une photo, ajouter plusieurs décorations et textes, les déplacer sur mobile et télécharger le PNG.
+12. Tester l'animation WebM sur Android Chrome et confirmer le comportement de MediaRecorder.
+13. Ouvrir le pack SVG dans un éditeur vectoriel et vérifier que les groupes restent modifiables.
+14. Vérifier la licence de chaque fichier audio avant toute intégration dans COSMOVA.
 
 ## Déploiement
 
