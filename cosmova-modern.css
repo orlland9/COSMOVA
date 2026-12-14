@@ -1,0 +1,51 @@
+/* COSMOVA — modern visual refresh, additive overrides only */
+:root{
+  --night:#080f1b;--panel:#101d2d;--cream:#fbf7ef;--gold:#dfc18a;
+  --muted:#b8c2d0;--serif:"Iowan Old Style",Baskerville,Georgia,serif;
+}
+html{scroll-padding-top:24px}
+body{background:radial-gradient(ellipse at 78% 4%,rgba(66,91,128,.2),transparent 38%),var(--night);letter-spacing:.005em}
+.hero{min-height:min(920px,94svh);background-position:center 38%;background-color:#101827}
+.hero:before{background:linear-gradient(90deg,rgba(4,9,17,.78),rgba(4,9,17,.16) 82%),linear-gradient(0deg,#080f1b 0%,rgba(8,15,27,.38) 40%,rgba(8,15,27,.08) 100%)}
+.hero-inner{padding-top:clamp(48px,8vw,100px);padding-bottom:clamp(54px,8vw,100px)}
+.brand{border-color:rgba(232,211,174,.42);background:rgba(7,14,24,.42);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.kicker{border-color:rgba(231,205,158,.28);background:rgba(12,22,36,.58);backdrop-filter:blur(12px);letter-spacing:.2em}
+h1{max-width:850px;text-shadow:0 8px 34px rgba(0,0,0,.25)}
+.hero-copy{max-width:620px;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.hero-note{border-color:rgba(221,204,170,.28);background:rgba(10,20,33,.52);backdrop-filter:blur(12px)}
+.hero-cta,.card-action{border-radius:999px;background:linear-gradient(135deg,#f0d9ac,#c9a66e);box-shadow:0 12px 32px rgba(0,0,0,.2);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.hero-cta:hover,.card-action:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(0,0,0,.28);filter:brightness(1.04)}
+.collection{padding-top:clamp(58px,8vw,100px)}
+.section-top{margin-bottom:38px}
+.seasonal-gallery{gap:clamp(16px,2.2vw,28px)}
+.seasonal-panel,.mini-card{position:relative;border:1px solid rgba(226,207,173,.13);border-radius:22px;overflow:hidden;background:linear-gradient(155deg,rgba(24,39,59,.94),rgba(12,21,35,.98));box-shadow:0 22px 65px rgba(0,0,0,.2);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.seasonal-panel:hover,.mini-card:hover{transform:translateY(-5px);border-color:rgba(226,207,173,.3);box-shadow:0 28px 75px rgba(0,0,0,.3)}
+.seasonal-panel img{aspect-ratio:5/4;filter:saturate(.9) brightness(.96);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.seasonal-panel:hover img,.mini-card:hover img{transform:scale(1.035);filter:saturate(1) brightness(1)}
+.seasonal-copy{position:relative;padding:clamp(20px,2.6vw,32px)}
+.seasonal-copy h3{letter-spacing:-.025em}
+.seasonal-copy p{max-width:58ch}
+.card-index,.eyebrow{letter-spacing:.2em}
+.more-collection{padding-top:clamp(54px,7vw,86px)}
+.more-grid{gap:16px}
+.mini-card img{aspect-ratio:4/4.4;filter:saturate(.88) brightness(.95);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.mini-copy{padding:18px}
+.mini-copy .card-action{width:auto;min-width:0;padding-inline:18px}
+.studio-head,.studio-controls,.preview-wrap,.asset-library,.layer-tools,.animation-tools,.music-library,.asset-gallery,.project-tools{border:1px solid rgba(226,207,173,.14);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+.studio-head{background:linear-gradient(145deg,#14243a,#101b2c)}
+.studio-controls{border-radius:18px}
+.studio-controls input,.studio-controls textarea,.studio-controls select{border-radius:10px}
+.studio-controls button,.project-actions button,.asset-buttons button,.layer-buttons button{border-radius:999px;transition:background .2s ease,transform .2s ease}
+.studio-controls button:hover,.project-actions button:hover,.asset-buttons button:hover,.layer-buttons button:hover{transform:translateY(-1px)}
+.preview-wrap{border-radius:20px}
+.preview-wrap canvas{border-radius:12px}
+@media(max-width:760px){
+ .hero{min-height:84svh;background-position:55% center}
+ .seasonal-gallery{gap:18px}
+ .seasonal-panel,.mini-card{border-radius:18px}
+ .seasonal-panel img{aspect-ratio:4/3}
+ .mini-copy .card-action{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .seasonal-panel,.mini-card,.seasonal-panel img,.mini-card img,.hero-cta,.card-action{transition:none!important}
+}
