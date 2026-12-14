@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+<title id="title">La Nativité — COSMOVA</title><desc id="desc">Une scène paisible de la Nativité, Marie, Joseph et l'enfant Jésus dans une étable de pierre, éclairée par une lumière douce et naturelle.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182638"/><stop offset=".55" stop-color="#53606a"/><stop offset="1" stop-color="#b69a78"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f7e3b9" stop-opacity=".9"/><stop offset=".42" stop-color="#e9c99a" stop-opacity=".32"/><stop offset="1" stop-color="#e9c99a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#766c60"/><stop offset="1" stop-color="#302f30"/></linearGradient>
+ <linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#b7b3a3"/><stop offset="1" stop-color="#656d70"/></linearGradient>
+ <linearGradient id="robe" x2="1" y2="1"><stop stop-color="#9a806a"/><stop offset="1" stop-color="#4e4d4b"/></linearGradient>
+</defs>
+<rect width="1600" height="1100" fill="url(#sky)"/>
+<circle cx="800" cy="420" r="500" fill="url(#glow)"/>
+<g fill="#f4e7cb" opacity=".55"><circle cx="180" cy="150" r="3"/><circle cx="340" cy="230" r="2"/><circle cx="1240" cy="170" r="3"/><circle cx="1420" cy="300" r="2"/><circle cx="980" cy="110" r="2"/></g>
+<path d="M0 0H1600V230Q1320 160 1120 240Q800 110 480 240Q220 150 0 270Z" fill="#111c2a" opacity=".42"/>
+<path d="M0 280Q220 120 510 230Q800 70 1090 225Q1370 115 1600 270V1100H0Z" fill="url(#stone)"/>
+<path d="M0 320Q300 210 520 310Q800 150 1080 310Q1330 205 1600 330V1100H0Z" fill="#3c3b39"/>
+<path d="M0 780Q360 690 650 760Q1040 680 1600 770V1100H0Z" fill="#252a2c"/>
+<path d="M170 1100Q250 760 480 610Q620 510 800 505Q980 510 1120 620Q1370 800 1450 1100Z" fill="#171f25" opacity=".72"/>
+<g opacity=".45" fill="#b49b7a"><path d="M90 430l180-120 110 100-130 150z"/><path d="M1320 350l190 110-80 130-190-100z"/><path d="M80 790l230-80 90 110-250 90z"/></g>
+<!-- Joseph -->
+<g transform="translate(1030 430)">
+ <path d="M-115 650Q-135 310 -35 170Q35 90 145 175Q230 290 215 650Z" fill="url(#robe)"/>
+ <path d="M-105 260Q-30 100 115 135Q210 180 220 330Q125 260 35 300Q-35 330 -105 390Z" fill="#8a765f"/>
+ <ellipse cx="55" cy="195" rx="76" ry="95" fill="#9a7359"/>
+ <path d="M-22 195Q-35 80 80 70Q180 90 150 205Q125 150 70 145Q15 160 -22 195Z" fill="#53483e"/>
+ <path d="M-8 255Q60 310 130 250Q105 365 48 355Q4 332 -8 255Z" fill="#4b4039"/>
+ <path d="M-140 410Q-80 330 0 350L110 460Q10 515 -120 510Z" fill="#786451"/>
+</g>
+<!-- Mary -->
+<g transform="translate(560 510)">
+ <path d="M-160 560Q-180 250 -55 100Q55 30 165 145Q225 290 170 560Z" fill="#777c7c"/>
+ <path d="M-145 170Q-170 -20 15 -40Q185 -35 190 160Q115 100 15 125Q-65 115 -145 170Z" fill="#c1b8a5"/>
+ <ellipse cx="18" cy="145" rx="72" ry="90" fill="#a77f65"/>
+ <path d="M-50 150Q-65 45 28 50Q112 55 95 155Q50 105 -5 112Z" fill="#51483f"/>
+ <path d="M-165 315Q-60 250 30 320Q100 375 165 310L195 570H-170Z" fill="url(#cloth)"/>
+ <path d="M-40 320Q20 370 100 315" fill="none" stroke="#d7c9b2" stroke-width="14" opacity=".5"/>
+</g>
+<!-- manger and child -->
+<ellipse cx="800" cy="865" rx="330" ry="65" fill="#151b1e" opacity=".7"/>
+<path d="M590 850L1010 850L950 1000L650 1000Z" fill="#735b45"/>
+<path d="M625 835L975 835L930 880L670 880Z" fill="#ad8b62"/>
+<path d="M650 820Q800 760 950 820L920 865Q800 825 680 865Z" fill="#d6bd91"/>
+<ellipse cx="800" cy="800" rx="115" ry="65" fill="#ead9b8"/>
+<path d="M705 805Q800 690 895 805Q860 870 800 870Q740 870 705 805Z" fill="#c5aa85"/>
+<circle cx="800" cy="770" r="45" fill="#b9896a"/>
+<path d="M760 765Q765 705 820 725Q850 735 845 775Q820 745 790 752Z" fill="#6b5143"/>
+<path d="M690 825Q800 775 910 825L930 860Q800 905 670 860Z" fill="#f0e5d2"/>
+<!-- small sheep silhouettes -->
+<g fill="#d0c5b2" opacity=".75"><ellipse cx="300" cy="900" rx="82" ry="42"/><circle cx="370" cy="882" r="28"/><ellipse cx="1280" cy="920" rx="75" ry="38"/><circle cx="1220" cy="900" r="25"/></g>
+<g fill="#d6bd91" opacity=".65"><circle cx="280" cy="880" r="13"/><circle cx="320" cy="875" r="13"/><circle cx="1280" cy="900" r="12"/></g>
+<path d="M0 1030Q400 980 800 1030T1600 1015V1100H0Z" fill="#141c21"/>
+<text x="800" y="1065" text-anchor="middle" fill="#e7d7bc" font-family="Georgia,serif" font-size="23" letter-spacing="8">PAIX · ESPÉRANCE · JOIE · PEACE · HOPE · JOY</text>
+</svg>
