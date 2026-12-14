@@ -155,16 +155,16 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
 @media(max-width:700px){.hero{min-height:76svh}.catalogue{grid-template-columns:1fr;gap:18px}.world-art{min-height:300px!important}.world-art .art-emoji{font-size:76px}.card-copy{min-height:0}.hero-cta{min-height:48px}.studio-controls{gap:12px}}
 @media(prefers-reduced-motion:reduce){.art-emoji{animation:none!important}}
 
-</style>
+\n/* Vitrine saisonnière COSMOVA : visuels larges, sans anciennes cartes */\n.seasonal-gallery{display:grid;gap:34px}.seasonal-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:center;background:linear-gradient(145deg,#142039,#0e1729);border:1px solid rgba(232,199,127,.16);overflow:hidden}.seasonal-panel img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover}.seasonal-copy{padding:clamp(24px,4vw,52px)}.seasonal-copy h3{font:500 clamp(27px,3.5vw,42px)/1.1 var(--serif);margin:14px 0}.seasonal-copy p{color:#c6cbd3;line-height:1.75}.english-copy{color:#aeb8c8!important;font-style:italic}.hero-english{display:block;margin-top:10px;color:#d9d2c5;font-style:italic;font-size:.92em}.seasonal-panel .card-action{border-radius:2px;box-shadow:none;background:#e8c77f;color:#142039}@media(max-width:700px){.seasonal-panel{grid-template-columns:1fr}.seasonal-panel img{min-height:230px;max-height:290px}.seasonal-copy{padding:24px}}\n</style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-inner">
     <div class="brand">COSMOVA</div>
-    <div class="kicker">Des cartes pour toutes les belles occasions</div>
+    <div class="kicker">Noël & Nouvel An 2027 · Christmas & New Year</div>
     <h1>Fais briller les petits et les grands moments.</h1>
-    <p class="hero-copy">Des cartes lumineuses, des couleurs joyeuses et des créations à personnaliser en quelques instants. Pour les enfants, la famille et tous ceux qui comptent.</p>
-    <span class="hero-note">GRATUIT · CRÉATION SUR PLACE · À PARTAGER</span>
+    <p class="hero-copy">Des vœux sincères pour Noël et 2027, à personnaliser et à partager avec ceux qui comptent.\n    <span class="hero-english">Warm wishes for Christmas and 2027, made to share with the people who matter.</span></p>
+    <span class="hero-note">GRATUIT · FREE · PERSONNALISEZ · PARTAGEZ</span>
   </div>
 </header>
 <main class="collection">
@@ -172,37 +172,15 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
     <div><div class="eyebrow">Le plaisir d’offrir</div><h2>Une carte pour chaque émotion.</h2></div>
     <p class="section-note">Choisissez un univers, ajoutez vos mots et créez une attention qui fera plaisir.</p>
   </div>
-  <section class="catalogue" aria-label="Premières cartes COSMOVA">
-    <article class="card">
-      <div class="card-image">
-        <img src="assets/cosmova-nativity-cover.webp" alt="Marie et Joseph veillent sur l’enfant Jésus dans la lumière de la Nativité" loading="eager">
-      </div>
-      <div class="card-copy">
-        <div class="card-index">01 · Noël</div>
-        <h3>La lumière est née.</h3><a class="card-action" href="#studio" data-card="noel">Personnaliser cette carte</a>
-        <p>Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.</p>
-      </div>
+  <section class="seasonal-gallery" aria-label="Les fêtes COSMOVA">
+    <article class="seasonal-panel christmas-panel">
+      <img src="assets/cosmova-christmas-scene.svg" alt="Sapin décoré et maison chaleureuse sous le ciel de Noël" loading="eager">
+      <div class="seasonal-copy"><span class="card-index">NOËL · CHRISTMAS</span><h3>La paix, la joie et la lumière.</h3><p>Que la magie de Noël rassemble les familles et illumine chaque foyer.</p><p class="english-copy">May Christmas bring peace, joy and light to every home.</p><a class="card-action" href="#studio" data-card="noel">Créer une carte de Noël</a></div>
     </article>
-    <article class="card">
-      <div class="card-image">
-        <div class="newyear-art" role="img" aria-label="Affiche élégante bleu nuit et or pour souhaiter une bonne année 2027">
-          <div class="year-small">Une nouvelle lumière</div>
-          <div class="year">2027</div>
-          <div class="year-message">Bonne et heureuse année</div>
-          <div class="year-rule"></div>
-          <div class="year-sub">Paix · Joie · Espérance</div>
-        </div>
-      </div>
-      <div class="card-copy">
-        <div class="card-index">02 · Nouvel An</div>
-        <h3>Une année à faire briller.</h3><a class="card-action" href="#studio" data-card="2027">Personnaliser cette carte</a>
-        <p>Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.</p>
-      </div>
+    <article class="seasonal-panel newyear-panel">
+      <img src="assets/cosmova-newyear-2027.svg" alt="Bonne et heureuse année 2027, Happy New Year" loading="lazy">
+      <div class="seasonal-copy"><span class="card-index">NOUVEL AN · NEW YEAR</span><h3>Une nouvelle année, mille espérances.</h3><p>Que 2027 vous apporte santé, paix, joie et de beaux projets.</p><p class="english-copy">May 2027 bring you health, peace, joy and new possibilities.</p><a class="card-action" href="#studio" data-card="2027">Créer une carte 2027</a></div>
     </article>
-    <article class="card world-card kids-card"><div class="world-art art-kids"><span class="art-spark">✦</span><span class="art-emoji">🦄</span><span class="art-emoji second">🌈</span><span class="art-caption">UN MONDE DE JOIE</span></div><div class="card-copy"><div class="card-index">03 · COSMOVA Kids</div><h3>La fête des sourires.</h3><p>Des couleurs, des étoiles et une petite dose de magie pour faire plaisir aux enfants.</p><a class="card-action" href="#studio" data-card="kids">Créer une carte joyeuse</a></div></article>
-    <article class="card world-card birthday-card"><div class="world-art art-birthday"><span class="art-emoji">🎂</span><span class="art-emoji second">🎈</span><span class="art-caption">C’EST TON JOUR !</span><b>Joyeux anniversaire</b></div><div class="card-copy"><div class="card-index">04 · Anniversaire</div><h3>Un jour rien qu’à toi.</h3><p>Une carte pétillante pour célébrer une personne chère et lui souhaiter le meilleur.</p><a class="card-action" href="#studio" data-card="birthday">Créer une carte anniversaire</a></div></article>
-    <article class="card world-card africa-card"><div class="world-art art-africa"><span class="art-emoji">🌍</span><span class="art-caption">AFRIQUE · CULTURES · LIENS</span><b>Nos couleurs, nos histoires.</b><span class="pattern-dots">● ● ● ● ● ● ●</span></div><div class="card-copy"><div class="card-index">05 · COSMOVA Afrique</div><h3>La beauté de nos liens.</h3><p>Un univers inspiré par la chaleur des rencontres, les motifs et la richesse des cultures.</p><a class="card-action" href="#studio" data-card="africa">Créer une carte Afrique</a></div></article>
-    <article class="card world-card nature-card"><div class="world-art art-nature"><span class="art-emoji">🌿</span><span class="art-emoji second">🦋</span><span class="art-caption">DOUCEUR & NATURE</span><b>Une pensée fleurie.</b></div><div class="card-copy"><div class="card-index">06 · COSMOVA Nature</div><h3>Une pensée qui fleurit.</h3><p>Des cartes apaisantes pour dire merci, encourager, féliciter ou simplement faire coucou.</p><a class="card-action" href="#studio" data-card="nature">Créer une carte nature</a></div></article>
   </section>
 
 <section class="studio" id="studio" aria-labelledby="studio-title">
