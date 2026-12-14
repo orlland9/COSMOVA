@@ -155,7 +155,62 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
 @media(max-width:700px){.hero{min-height:76svh}.catalogue{grid-template-columns:1fr;gap:18px}.world-art{min-height:300px!important}.world-art .art-emoji{font-size:76px}.card-copy{min-height:0}.hero-cta{min-height:48px}.studio-controls{gap:12px}}
 @media(prefers-reduced-motion:reduce){.art-emoji{animation:none!important}}
 
-\n/* Vitrine saisonnière COSMOVA : visuels larges, sans anciennes cartes */\n.seasonal-gallery{display:grid;gap:34px}.seasonal-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:center;background:linear-gradient(145deg,#142039,#0e1729);border:1px solid rgba(232,199,127,.16);overflow:hidden}.seasonal-panel img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover}.seasonal-copy{padding:clamp(24px,4vw,52px)}.seasonal-copy h3{font:500 clamp(27px,3.5vw,42px)/1.1 var(--serif);margin:14px 0}.seasonal-copy p{color:#c6cbd3;line-height:1.75}.english-copy{color:#aeb8c8!important;font-style:italic}.hero-english{display:block;margin-top:10px;color:#d9d2c5;font-style:italic;font-size:.92em}.seasonal-panel .card-action{border-radius:2px;box-shadow:none;background:#e8c77f;color:#142039}@media(max-width:700px){.seasonal-panel{grid-template-columns:1fr}.seasonal-panel img{min-height:230px;max-height:290px}.seasonal-copy{padding:24px}}\n</style>
+\n/* Vitrine saisonnière COSMOVA : visuels larges, sans anciennes cartes */\n.seasonal-gallery{display:grid;gap:34px}.seasonal-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:center;background:linear-gradient(145deg,#142039,#0e1729);border:1px solid rgba(232,199,127,.16);overflow:hidden}.seasonal-panel img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover}.seasonal-copy{padding:clamp(24px,4vw,52px)}.seasonal-copy h3{font:500 clamp(27px,3.5vw,42px)/1.1 var(--serif);margin:14px 0}.seasonal-copy p{color:#c6cbd3;line-height:1.75}.english-copy{color:#aeb8c8!important;font-style:italic}.hero-english{display:block;margin-top:10px;color:#d9d2c5;font-style:italic;font-size:.92em}.seasonal-panel .card-action{border-radius:2px;box-shadow:none;background:#e8c77f;color:#142039}@media(max-width:700px){.seasonal-panel{grid-template-columns:1fr}.seasonal-panel img{min-height:230px;max-height:290px}.seasonal-copy{padding:24px}}\n
+/* COSMOVA — refonte saisonnière sobre et mobile */
+[hidden]{display:none!important}
+:root{--ink:#0b1220;--cream:#f8f3e9;--gold:#d9bd83;--muted:#c3c7cf}
+body{background:#0b1220;color:#f8f3e9}
+.hero{min-height:82svh;background-image:linear-gradient(180deg,rgba(7,12,23,.18),rgba(7,12,23,.42) 48%,#0b1220 100%),url("assets/cosmova-nativity-cover.webp");background-position:center 43%;background-size:cover}
+.hero:after{background:linear-gradient(90deg,rgba(5,9,18,.42),rgba(5,9,18,.04) 78%),linear-gradient(0deg,rgba(7,12,23,.18),transparent 58%)}
+.hero:before{background:radial-gradient(ellipse at 22% 38%,rgba(236,205,145,.08),transparent 28%);animation:none}
+.hero-inner{max-width:1080px;padding-top:58px;padding-bottom:62px}
+.brand{letter-spacing:.42em;color:#f0d8a7}
+.kicker{color:#e8d4ac}
+h1{max-width:760px;font-size:clamp(42px,7vw,82px);line-height:1.02}
+.hero-copy{max-width:520px;color:#eee7db;line-height:1.75}
+.hero-cta{display:inline-flex;align-items:center;min-height:48px;margin-top:26px;padding:13px 20px;border:1px solid rgba(232,207,158,.6);background:rgba(12,20,35,.62);color:#f5e5c5;text-decoration:none;font-size:12px;letter-spacing:.08em}
+.collection{max-width:1160px;padding-top:68px;padding-bottom:78px}
+.section-top{margin-bottom:34px}
+.section-note{line-height:1.7}
+.seasonal-gallery{gap:26px}
+.seasonal-panel{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);background:#111c2d;border:1px solid rgba(225,202,158,.14);border-radius:3px}
+.seasonal-panel img{width:100%;height:auto;min-height:0;aspect-ratio:16/9;object-fit:cover;filter:saturate(.78) brightness(.91)}
+.seasonal-copy{padding:clamp(22px,4vw,46px)}
+.seasonal-copy h3{font-size:clamp(27px,3.4vw,40px);line-height:1.12}
+.seasonal-copy p{font-size:14px;line-height:1.8;color:#d0d2d5}
+.english-copy{color:#aeb8c8!important}
+.seasonal-panel .card-action{display:inline-flex;align-items:center;min-height:46px;padding:12px 17px;background:#dfc795;color:#142039;text-decoration:none;border-radius:0;font-size:12px;letter-spacing:.03em}
+.studio{padding-top:12px}
+.studio-head{max-width:760px}
+.studio-head p{line-height:1.8}
+.studio-controls{border:1px solid rgba(225,202,158,.16);border-radius:3px;background:#101a2b;box-shadow:none}
+.studio-controls input,.studio-controls textarea,.studio-controls select{border-radius:2px;background:#0b1424;border-color:rgba(255,255,255,.16)}
+.preview-wrap{border:1px solid rgba(225,202,158,.16);border-radius:3px;background:#101a2b;box-shadow:none}
+.preview-wrap canvas{border-radius:0;box-shadow:none}
+.asset-library,.layer-tools,.animation-tools,.music-library,.asset-gallery,.project-tools{border-radius:2px;background:#0c1627;border-color:rgba(225,202,158,.16)}
+.asset-buttons button,.layer-buttons button{border-radius:2px;background:#1a2940}
+.studio-actions button,.animation-tools button,.music-actions button,.studio-controls>button{border-radius:2px}
+.primary-action{background:#dfc795;color:#152036;box-shadow:none}
+.music-library{background:#0e1a2d}
+footer{letter-spacing:.12em}
+@media(max-width:700px){
+ .hero{min-height:76svh;background-position:54% center}
+ .hero-inner{padding:48px 6vw 44px}
+ .collection{padding:52px 6vw 64px}
+ .seasonal-panel{grid-template-columns:1fr}
+ .seasonal-panel img{aspect-ratio:16/9;min-height:0;max-height:none}
+ .seasonal-copy{padding:23px}
+ .studio{padding-left:6vw;padding-right:6vw}
+ .studio-grid{display:flex;flex-direction:column;gap:16px}
+ .preview-wrap{position:relative;top:auto;order:0;width:100%}
+ .studio-controls{order:1;width:100%}
+ .hero-cta{width:max-content;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:before,.hero-inner,.card-image img,.newyear-art:before,.newyear-art:after,.art-emoji{animation:none!important}
+ .card{transition:none!important}
+}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -165,9 +220,10 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
     <h1>Fais briller les petits et les grands moments.</h1>
     <p class="hero-copy">Des vœux sincères pour Noël et 2027, à personnaliser et à partager avec ceux qui comptent.\n    <span class="hero-english">Warm wishes for Christmas and 2027, made to share with the people who matter.</span></p>
     <span class="hero-note">GRATUIT · FREE · PERSONNALISEZ · PARTAGEZ</span>
+    <a class="hero-cta" href="#collection">Découvrir les cartes · Explore the cards</a>
   </div>
 </header>
-<main class="collection">
+<main class="collection" id="collection">
   <div class="section-top">
     <div><div class="eyebrow">Le plaisir d’offrir</div><h2>Une carte pour chaque émotion.</h2></div>
     <p class="section-note">Deux univers de saison, en français et en anglais, prêts à personnaliser et à partager.</p>
@@ -183,12 +239,12 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
     </article>
   </section>
 
-<section class="studio" id="studio" aria-labelledby="studio-title">
+<section class="studio" id="studio" hidden aria-labelledby="studio-title">
   <div class="studio-head"><div class="eyebrow">Votre carte, vos mots</div><h2 id="studio-title">Personnalisez et partagez.</h2><p>1. Choisissez un modèle. 2. Écrivez votre message. 3. Téléchargez ou partagez votre carte. Tout se prépare directement sur votre appareil.</p></div>
   <div class="studio-grid">
     <div class="studio-controls">
       <label for="card-choice">Votre création</label>
-      <select id="card-choice"><option value="noel">La Nativité · Noël</option><option value="2027">Bonne année 2027</option><option value="kids">COSMOVA Kids · Magie & joie</option><option value="birthday">Anniversaire · C’est ton jour</option><option value="africa">COSMOVA Afrique · Nos couleurs</option><option value="nature">COSMOVA Nature · Douceur</option></select>
+      <select id="card-choice"><option value="noel">La Nativité · Noël</option><option value="2027">Bonne année 2027</option></select>
       <label for="background-theme">Fond de la carte</label><select id="background-theme"><option value="original">Visuel original</option><option value="midnight">Bleu nuit étoilé</option><option value="snow">Hiver enneigé</option><option value="gold">Or et lumière</option></select>
       <label for="photo-upload">Votre propre image <span>(facultatif)</span></label>
       <input id="photo-upload" type="file" accept="image/*">
@@ -275,7 +331,7 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
  ctx.restore()}
  function drawLayers(){layers.forEach(paintLayer)}
 
- const defaults={noel:'Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille.','2027':'Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer.',kids:'Que ta journée soit remplie de rires, de surprises et de magie !',birthday:'Joyeux anniversaire ! Que cette nouvelle année de vie soit belle, lumineuse et pleine de surprises.',africa:'Que nos cultures nous rassemblent et que nos couleurs illuminent le monde.',nature:'Un petit mot pour te souhaiter douceur, bonheur et mille belles choses.'};
+ const defaults={noel:'Que la paix, l’espérance et la joie de Noël habitent votre maison et votre famille. May the peace, hope and joy of Christmas fill your home.','2027':'Que 2027 vous apporte de belles rencontres, des projets féconds et mille raisons d’espérer. May 2027 bring you joy, peace and new hope.',kids:'Que ta journée soit remplie de rires, de surprises et de magie !',birthday:'Joyeux anniversaire ! Que cette nouvelle année de vie soit belle, lumineuse et pleine de surprises.',africa:'Que nos cultures nous rassemblent et que nos couleurs illuminent le monde.',nature:'Un petit mot pour te souhaiter douceur, bonheur et mille belles choses.'};
  function wrap(text,max){const words=text.split(/\s+/),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
  function draw(){
   const x=choice.value;ctx.clearRect(0,0,1080,1350);
@@ -359,7 +415,7 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
  document.getElementById('carol-choice').addEventListener('change',()=>{if(musicActive)playMusic()});
  upload.addEventListener('change',()=>{const file=upload.files&&upload.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Choisissez un fichier image valide.';upload.value='';return}if(file.size>12*1024*1024){status.textContent='Cette image dépasse 12 Mo. Choisissez une image plus légère.';upload.value='';return}const reader=new FileReader();reader.onload=()=>{rememberEdit();const img=new Image();img.onload=()=>{uploadedImage=img;zoom.value='1';zoomValue.textContent='100 %';draw();rememberEdit();status.textContent='Votre image est ajoutée. Ajustez son cadrage puis téléchargez votre carte.'};img.onerror=()=>{status.textContent='Impossible de lire cette image.'};img.src=reader.result};reader.onerror=()=>{status.textContent='La lecture de cette image a échoué.'};reader.readAsDataURL(file)});
  resetPhoto.addEventListener('click',()=>{rememberEdit();uploadedImage=null;upload.value='';zoom.value='1';zoomValue.textContent='100 %';draw();rememberEdit();status.textContent='Image personnelle retirée.'});
- document.querySelectorAll('[data-card]').forEach(a=>a.addEventListener('click',()=>{rememberEdit();choice.value=a.dataset.card;message.value=defaults[choice.value];draw();rememberEdit()}));
+ document.querySelectorAll('[data-card]').forEach(a=>a.addEventListener('click',()=>{rememberEdit();document.getElementById('studio').hidden=false;choice.value=a.dataset.card;message.value=defaults[choice.value];draw();rememberEdit()}));
  nativity.onload=draw;draw();rememberEdit();try{const saved=localStorage.getItem(projectKey);if(saved){const parsed=JSON.parse(saved);if(parsed&&parsed.version===1){restoreProject(parsed);status.textContent='Votre dernière sauvegarde locale a été restaurée.'}}}catch(e){status.textContent='Le projet local précédent n’a pas pu être restauré.'}
  document.getElementById('download-card').addEventListener('click',()=>{const keep=selectedLayer;selectedLayer=-1;draw();const restore=()=>{selectedLayer=keep;draw()};try{canvas.toBlob(blob=>{restore();if(!blob){try{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='COSMOVA-carte-'+choice.value+'.png';document.body.appendChild(a);a.click();a.remove();status.textContent='Téléchargement PNG lancé.'}catch(e){status.textContent='Le navigateur bloque le téléchargement. Essayez « Partager ».'}return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='COSMOVA-carte-'+choice.value+'.png';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Carte PNG prête. Vérifiez le dossier Téléchargements.'},'image/png')}catch(e){restore();status.textContent='Téléchargement indisponible. Essayez « Partager ».'}});
  document.getElementById('share-card').addEventListener('click',async()=>{const keep=selectedLayer;selectedLayer=-1;draw();canvas.toBlob(async blob=>{selectedLayer=keep;draw();if(!blob){status.textContent='Le partage n’est pas disponible sur cet appareil. Téléchargez la carte.';return}const file=new File([blob],'COSMOVA-carte-'+choice.value+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ma carte COSMOVA',text:'Un vœu à partager.'});status.textContent='Partage ouvert.'}else if(navigator.share){await navigator.share({title:'Ma carte COSMOVA',text:message.value+' — '+name.value})}else{status.textContent='Le partage direct n’est pas pris en charge. Téléchargez la carte PNG.'}}catch(e){if(e.name!=='AbortError')status.textContent='Partage indisponible. Vous pouvez télécharger la carte.'}},'image/png')});
