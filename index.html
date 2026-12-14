@@ -243,6 +243,9 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
  const upload=document.getElementById('photo-upload'), zoom=document.getElementById('photo-zoom'), zoomValue=document.getElementById('zoom-value'), textColor=document.getElementById('text-color'), resetPhoto=document.getElementById('reset-photo');
  if(!ctx)return;
  const nativity=new Image();nativity.src='assets/cosmova-nativity-cover.webp';
+ const cardArt={noel:nativity,'2027':new Image(),kids:new Image(),birthday:new Image(),africa:new Image(),nature:new Image()};
+ cardArt['2027'].src='assets/cosmova-2027-card.svg';cardArt.kids.src='assets/cosmova-kids-card.svg';cardArt.birthday.src='assets/cosmova-birthday-card.svg';cardArt.africa.src='assets/cosmova-africa-card.svg';cardArt.nature.src='assets/cosmova-nature-card.svg';
+ Object.values(cardArt).forEach(img=>img.addEventListener('load',draw));
  let uploadedImage=null;
  const layers=[];let selectedLayer=-1,previewAnimated=false,animationFrame=0,rafId=0,dragLayer=null;
  const layerStatus=document.getElementById('layer-status');
@@ -277,7 +280,7 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
  function draw(){
   const x=choice.value;ctx.clearRect(0,0,1080,1350);
   const theme=document.getElementById('background-theme').value;
-  const background=uploadedImage||(theme==='original'&&x==='noel'&&nativity.complete&&nativity.naturalWidth?nativity:null);
+  const background=uploadedImage||(theme==='original'&&cardArt[x]&&cardArt[x].complete&&cardArt[x].naturalWidth?cardArt[x]:null);
   const palettes={'2027':['#17264b','#536ba2'],'kids':['#ff9dc5','#7758c8'],birthday:['#ff9a79','#8b55b5'],africa:['#174b43','#d66d48'],nature:['#d8e8c8','#6b9b80']};
   if(background){const scale=Math.max(1080/background.width,1350/background.height)*Number(zoom.value||1),w=background.width*scale,h=background.height*scale;ctx.drawImage(background,(1080-w)/2,(1350-h)/2,w,h);ctx.fillStyle='rgba(8,14,25,.42)';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='rgba(8,14,25,.28)';ctx.fillRect(0,760,1080,590)}
   else{
@@ -289,11 +292,11 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(81,89,181,.18),transparen
    if(x==='africa'){ctx.strokeStyle='rgba(255,225,160,.45)';ctx.lineWidth=12;for(let y=560;y<790;y+=42){ctx.beginPath();ctx.moveTo(120,y);ctx.lineTo(960,y);ctx.stroke()}}
   }
   ctx.textAlign='center';ctx.fillStyle=(x==='kids'||x==='birthday')?'#fff8ff':'#ffe5ad';ctx.font='700 30px Arial';ctx.fillText('C O S M O V A',540,145);
-  const titles={noel:'La lumière est née','2027':'2027',kids:'Place à la magie !',birthday:'Joyeux anniversaire',africa:'Nos couleurs, nos liens',nature:'Une pensée fleurie'};
-  ctx.fillStyle='#fff8ed';ctx.font=x==='2027'?'bold 190px Georgia':'bold 76px Georgia';
+  const titles={noel:'La lumière de Noël','2027':'Bonne année 2027',kids:'Place à la magie !',birthday:'Joyeux anniversaire',africa:'Nos couleurs, nos liens',nature:'Une pensée fleurie'};
+  ctx.fillStyle='#fff8ed';ctx.font=x==='2027'?'bold 106px Georgia':'bold 76px Georgia';
   const title=titles[x];if(title.length>19){ctx.fillText(title.slice(0,Math.ceil(title.length/2)),540,750);ctx.fillText(title.slice(Math.ceil(title.length/2)),540,840)}else ctx.fillText(title,540,x==='noel'?900:760);
   if(x==='2027'){ctx.font='28px Arial';ctx.fillStyle='#f4d99c';ctx.fillText('UNE NOUVELLE LUMIÈRE',540,390)}
-  ctx.fillStyle=textColor.value;ctx.font='46px Georgia';const lines=wrap(message.value||defaults[x],900);let y=x==='2027'?900:(x==='noel'?1040:1010);lines.slice(0,4).forEach(line=>{ctx.fillText(line,540,y);y+=62});
+  ctx.fillStyle=textColor.value;ctx.font='46px Georgia';const lines=wrap(message.value||defaults[x],900);let y=x==='2027'?1060:(x==='noel'?1040:1010);lines.slice(0,4).forEach(line=>{ctx.fillText(line,540,y);y+=62});
   if(name.value.trim()){ctx.fillStyle='#f5dfb2';ctx.font='30px Arial';ctx.fillText('Avec affection, '+name.value.trim(),540,Math.min(1260,y+42))}
   ctx.fillStyle='rgba(255,242,216,.86)';ctx.font='20px Arial';ctx.fillText('LE MONDE CÉLÈBRE. NOUS PARTAGEONS.',540,1310);drawLayers();
  }
