@@ -13,7 +13,9 @@ main{max-width:1100px;margin:auto;padding:18px 20px 60px}
 .card{overflow:hidden;border:1px solid #ffffff22;border-radius:17px;background:var(--panel);box-shadow:0 14px 35px #0004}
 .card button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
 .card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .7s ease,filter .7s ease}
-.card button:hover img{transform:scale(1.035);filter:brightness(1.06)}
+.card button:hover img{filter:brightness(1.07)}
+.card img{animation:cardDrift 28s ease-in-out infinite alternate;will-change:transform}.card:nth-child(2) img{animation-delay:-7s}.card:nth-child(3) img{animation-delay:-13s}.card:nth-child(4) img{animation-delay:-4s}.card:nth-child(5) img{animation-delay:-17s}.card:nth-child(6) img{animation-delay:-10s}
+@keyframes cardDrift{from{transform:scale(1)}to{transform:scale(1.045)}}
 .card div{padding:12px 14px 15px}.card b{display:block;font:500 20px Georgia,serif}.card span{color:var(--gold);font-size:11px;letter-spacing:.12em}
 #editor{display:none;margin:24px auto 0;padding:18px;border:1px solid #e2c28b55;border-radius:18px;background:#101d2f}
 .editorgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:18px;align-items:start}
@@ -70,7 +72,7 @@ if(mode==='lights'){lightPoints.forEach(p=>{const a=.25+.75*(.5+.5*Math.sin(t*p.
 fxFrame=requestAnimationFrame(paintScene)}
 function setScene(){cancelAnimationFrame(fxFrame);fxStart=performance.now();const activeFx=['star','snow','nativity','lights'].includes(activeScene);if(!reducedMotion&&activeFx)fxFrame=requestAnimationFrame(paintScene);else fx.clearRect(0,0,fxW,fxH)}
 if(motionQuery.addEventListener)motionQuery.addEventListener('change',e=>{reducedMotion=e.matches;setScene()});else if(motionQuery.addListener)motionQuery.addListener(e=>{reducedMotion=e.matches;setScene()});
-function draw(){document.querySelector('.preview').dataset.scene=activeScene;text.textContent=greeting.value+(sender.value?'\\n— '+sender.value:'');text.style.color=color.value;const backdrops={shade:'linear-gradient(180deg,rgba(5,10,18,0),rgba(5,10,18,.74))',night:'linear-gradient(135deg,rgba(10,25,43,.88),rgba(10,25,43,.56))',warm:'linear-gradient(135deg,rgba(54,37,22,.78),rgba(54,37,22,.48))',clear:'linear-gradient(180deg,rgba(5,10,18,0),rgba(5,10,18,.16))'};text.style.background=backdrops[textBackdrop.value];text.style.padding='12px 14px';text.style.borderRadius='12px';text.style.backdropFilter=textBackdrop.value==='clear'?'none':'blur(3px)';const labels={nativity:'étoile de Bethléem et neige délicate',lights:'guirlandes scintillantes',slow:'mouvement cinématographique lent',star:'éclat lumineux du Nouvel An',snow:'neige légère'};document.getElementById('animationStatus').textContent='Animation intégrée : '+(labels[activeScene]||'mouvement cinématographique')+'.';img.style.animation='slowZoom 30s ease-in-out infinite alternate';setScene()}
+function draw(){document.querySelector('.preview').dataset.scene=activeScene;text.textContent=greeting.value+(sender.value?'\n— '+sender.value:'');text.style.color=color.value;const backdrops={shade:'linear-gradient(180deg,rgba(5,10,18,0),rgba(5,10,18,.74))',night:'linear-gradient(135deg,rgba(10,25,43,.88),rgba(10,25,43,.56))',warm:'linear-gradient(135deg,rgba(54,37,22,.78),rgba(54,37,22,.48))',clear:'linear-gradient(180deg,rgba(5,10,18,0),rgba(5,10,18,.16))'};text.style.background=backdrops[textBackdrop.value];text.style.padding='12px 14px';text.style.borderRadius='12px';text.style.backdropFilter=textBackdrop.value==='clear'?'none':'blur(3px)';const labels={nativity:'étoile de Bethléem et neige délicate',lights:'guirlandes scintillantes',slow:'mouvement cinématographique lent',star:'éclat lumineux du Nouvel An',snow:'neige légère'};document.getElementById('animationStatus').textContent='Animation intégrée : '+(labels[activeScene]||'mouvement cinématographique')+'.';img.style.animation='slowZoom 30s ease-in-out infinite alternate';setScene()}
 document.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>{active=Number(b.dataset.card);activeScene=sceneByCard[active];img.src=cards[active][1];document.getElementById('editTitle').textContent=cards[active][0];greeting.value=active===3?'Que 2027 vous apporte paix, joie et espérance.':active===4?'Wishing you peace, joy and hope in 2027.':active===2?'May the wonder of Christmas fill your heart.':'Que la paix et la joie de Noël illuminent votre maison.';editor.style.display='block';draw();editor.scrollIntoView({behavior:'smooth',block:'start'})}));
 [greeting,sender,color,textBackdrop].forEach(el=>el.addEventListener('input',draw));textBackdrop.addEventListener('change',draw);
 document.getElementById('close').onclick=()=>editor.style.display='none';
@@ -81,7 +83,7 @@ async function makeCardBlob(){
  ctx.drawImage(source,0,0,c.width,c.height);
  const scale=c.width/900,pad=c.width*.075,baseY=c.height*.78;
  const lines=[];ctx.font='600 '+Math.max(25,c.width*.044)+'px Georgia';
- const words=greeting.value.trim().split(/\\s+/);let line='';
+ const words=greeting.value.trim().split(/\s+/);let line='';
  for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>c.width*.84&&line){lines.push(line);line=word}else line=test}
  if(line)lines.push(line);
  const lineHeight=Math.max(34,c.width*.056),signature=sender.value.trim()?('— '+sender.value.trim()):'';
