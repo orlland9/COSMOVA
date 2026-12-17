@@ -88,7 +88,7 @@ async function makeCardBlob(){
  if(line)lines.push(line);
  const lineHeight=Math.max(34,c.width*.056),signature=sender.value.trim()?('— '+sender.value.trim()):'';
  const total=(lines.length+(signature?1:0))*lineHeight+pad;
- const grad=ctx.createLinearGradient(0,c.height-total-pad,0,c.height);grad.addColorStop(0,'rgba(4,9,16,0)');grad.addColorStop(.35,'rgba(4,9,16,.68)');grad.addColorStop(1,'rgba(4,9,16,.88)');
+ const grad=ctx.createLinearGradient(0,c.height-total-pad,0,c.height);const tones={shade:['rgba(4,9,16,0)','rgba(4,9,16,.68)','rgba(4,9,16,.88)'],night:['rgba(10,25,43,0)','rgba(10,25,43,.76)','rgba(10,25,43,.94)'],warm:['rgba(54,37,22,0)','rgba(54,37,22,.72)','rgba(54,37,22,.9)'],clear:['rgba(4,9,16,0)','rgba(4,9,16,.12)','rgba(4,9,16,.28)']};const tone=tones[textBackdrop.value]||tones.shade;grad.addColorStop(0,tone[0]);grad.addColorStop(.35,tone[1]);grad.addColorStop(1,tone[2]);
  ctx.fillStyle=grad;ctx.fillRect(0,c.height-total-pad,c.width,total+pad);
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color.value;ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=10*scale;ctx.shadowOffsetY=2*scale;
  let y=baseY-(lines.length-1)*lineHeight/2-(signature?lineHeight*.55:0);
