@@ -24,15 +24,23 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Generate six cinematic MP4 scenes
+      - name: Generate six visibly animated MP4 scenes
         run: |
           mkdir -p videos
           for n in 1 2 3 4 5 6; do
             printf -v id "%02d" "$n"
+            case "$n" in
+              1) zoom=1.095; panx="iw/2-(iw/zoom/2)+sin(on/38)*5"; pany="ih/2-(ih/zoom/2)+cos(on/47)*4" ;;
+              2) zoom=1.135; panx="iw/2-(iw/zoom/2)+sin(on/31)*15"; pany="ih/2-(ih/zoom/2)+cos(on/43)*8" ;;
+              3) zoom=1.135; panx="iw/2-(iw/zoom/2)-sin(on/34)*15"; pany="ih/2-(ih/zoom/2)+cos(on/41)*8" ;;
+              4) zoom=1.125; panx="iw/2-(iw/zoom/2)+sin(on/37)*13"; pany="ih/2-(ih/zoom/2)-cos(on/45)*10" ;;
+              5) zoom=1.135; panx="iw/2-(iw/zoom/2)-sin(on/32)*14"; pany="ih/2-(ih/zoom/2)-cos(on/39)*9" ;;
+              6) zoom=1.12; panx="iw/2-(iw/zoom/2)+sin(on/40)*12"; pany="ih/2-(ih/zoom/2)+cos(on/36)*8" ;;
+            esac
             ffmpeg -y -hide_banner -loglevel error \
               -loop 1 -framerate 24 -i "assets/cosmova-image-$n.png" \
-              -vf "scale=900:900:force_original_aspect_ratio=increase,crop=900:900,zoompan=z='min(zoom+0.00032,1.045)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=144:s=720x720:fps=24,format=yuv420p" \
-              -t 6 -an -c:v libx264 -preset veryfast -crf 24 \
+              -vf "scale=1000:1000:force_original_aspect_ratio=increase,crop=1000:1000,zoompan=z='min(1+($zoom-1)*on/191,$zoom)':x='$panx':y='$pany':d=192:s=720x720:fps=24,format=yuv420p" \
+              -t 8 -an -c:v libx264 -preset veryfast -crf 22 \
               -movflags +faststart "videos/cosmova-$id.mp4"
           done
       - name: Configure Pages
