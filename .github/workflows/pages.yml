@@ -20,6 +20,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Generate six cinematic MP4 scenes
+        run: |
+          mkdir -p videos
+          for n in 1 2 3 4 5 6; do
+            printf -v id "%02d" "$n"
+            ffmpeg -y -hide_banner -loglevel error \
+              -loop 1 -framerate 24 -i "assets/cosmova-image-$n.png" \
+              -vf "scale=900:900:force_original_aspect_ratio=increase,crop=900:900,zoompan=z='min(zoom+0.00032,1.045)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=144:s=720x720:fps=24,format=yuv420p" \
+              -t 6 -an -c:v libx264 -preset veryfast -crf 24 \
+              -movflags +faststart "videos/cosmova-$id.mp4"
+          done
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
