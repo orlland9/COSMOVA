@@ -1,0 +1,11 @@
+/* COSMOVA — cinematic motion refinement, no external credits or dependencies */
+.preview{overflow:hidden;isolation:isolate;background:#080e18}
+.preview img{transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
+.preview[data-scene="nativity"]{box-shadow:0 0 44px rgba(239,203,133,.20),inset 0 0 42px rgba(255,222,160,.07)}
+.preview[data-scene="nativity"] img{animation:slowZoom 30s cubic-bezier(.42,0,.58,1) infinite alternate!important}
+.preview[data-scene="lights"] img{animation:slowZoom 26s cubic-bezier(.42,0,.58,1) infinite alternate!important}
+.preview[data-scene="star"] img{animation:slowZoom 22s cubic-bezier(.42,0,.58,1) infinite alternate!important}
+.preview[data-scene="snow"] img,.preview[data-scene="slow"] img{animation:slowZoom 32s cubic-bezier(.42,0,.58,1) infinite alternate!important}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.026)}}
+.card img{backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){.preview img,.card img{animation:none!important;transform:none!important}}
