@@ -12,9 +12,9 @@ main{max-width:1100px;margin:auto;padding:18px 20px 60px}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{overflow:hidden;border:1px solid #ffffff22;border-radius:17px;background:var(--panel);box-shadow:0 14px 35px #0004}
 .card button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
-.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .7s ease,filter .7s ease}
-.card button:hover img{filter:brightness(1.07)}
-.card img{animation:cardDrift 28s ease-in-out infinite alternate;will-change:transform}.card:nth-child(2) img{animation-delay:-7s}.card:nth-child(3) img{animation-delay:-13s}.card:nth-child(4) img{animation-delay:-4s}.card:nth-child(5) img{animation-delay:-17s}.card:nth-child(6) img{animation-delay:-10s}
+.card img,.card-video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .7s ease,filter .7s ease;background:#091323}
+.card button:hover img,.card button:hover .card-video{filter:brightness(1.035)}
+.card img,.card-video{animation:cardDrift 28s ease-in-out infinite alternate;will-change:transform}.card:nth-child(2) img,.card:nth-child(2) .card-video{animation-delay:-7s}.card:nth-child(3) img,.card:nth-child(3) .card-video{animation-delay:-13s}.card:nth-child(4) img,.card:nth-child(4) .card-video{animation-delay:-4s}.card:nth-child(5) img,.card:nth-child(5) .card-video{animation-delay:-17s}.card:nth-child(6) img,.card:nth-child(6) .card-video{animation-delay:-10s}
 @keyframes cardDrift{from{transform:scale(1)}to{transform:scale(1.045)}}
 .card div{padding:12px 14px 15px}.card b{display:block;font:500 20px Georgia,serif}.card span{color:var(--gold);font-size:11px;letter-spacing:.12em}
 #editor{display:none;margin:24px auto 0;padding:18px;border:1px solid #e2c28b55;border-radius:18px;background:#101d2f}
@@ -36,12 +36,12 @@ footer{text-align:center;color:#99a6b7;font-size:12px;padding:20px}
 <header><small>C O S M O V A</small><h1>La magie de Noël, à partager.</h1><p>Six créations. Vos mots. Vos souvenirs. Noël 2026 · Nouvel An 2027.</p><nav class="mainnav" aria-label="Navigation principale"><a href="#cartes">Cartes</a><a href="#animations">Animations</a><a href="#chants">Chants</a></nav></header>
 <main>
 <section id="cartes" class="gallery" aria-label="Les six cartes COSMOVA">
-<article class="card"><button data-card="0"><img src="assets/cosmova-image-1.png" alt="La Nativité" loading="eager"><div><span>01 · NATIVITÉ</span><b>La lumière de Noël</b></div></button></article>
-<article class="card"><button data-card="1"><img src="assets/cosmova-image-2.png" alt="Noël en français" loading="lazy"><div><span>02 · FRANÇAIS</span><b>Joyeux Noël</b></div></button></article>
-<article class="card"><button data-card="2"><img src="assets/cosmova-image-3.png" alt="Christmas in English" loading="lazy"><div><span>03 · ENGLISH</span><b>Merry Christmas</b></div></button></article>
-<article class="card"><button data-card="3"><img src="assets/cosmova-image-4.png" alt="Bonne année 2027" loading="lazy"><div><span>04 · FRANÇAIS</span><b>Bonne année 2027</b></div></button></article>
-<article class="card"><button data-card="4"><img src="assets/cosmova-image-5.png" alt="Happy New Year 2027" loading="lazy"><div><span>05 · ENGLISH</span><b>Happy New Year 2027</b></div></button></article>
-<article class="card"><button data-card="5"><img src="assets/cosmova-image-6.png" alt="La magie de Noël" loading="lazy"><div><span>06 · COLLECTION</span><b>La magie de Noël</b></div></button></article>
+<article class="card"><button data-card="0"><video class="card-video" autoplay muted loop playsinline preload="metadata" poster="assets/cosmova-image-1.png"><source src="videos/cosmova-01.mp4" type="video/mp4"></video><div><span>01 · NATIVITÉ</span><b>La lumière de Noël</b></div></button></article>
+<article class="card"><button data-card="1"><video class="card-video" autoplay muted loop playsinline preload="metadata" poster="assets/cosmova-image-2.png"><source src="videos/cosmova-02.mp4" type="video/mp4"></video><div><span>02 · FRANÇAIS</span><b>Joyeux Noël</b></div></button></article>
+<article class="card"><button data-card="2"><video class="card-video" autoplay muted loop playsinline preload="metadata" poster="assets/cosmova-image-3.png"><source src="videos/cosmova-03.mp4" type="video/mp4"></video><div><span>03 · ENGLISH</span><b>Merry Christmas</b></div></button></article>
+<article class="card"><button data-card="3"><video class="card-video" autoplay muted loop playsinline preload="metadata" poster="assets/cosmova-image-4.png"><source src="videos/cosmova-04.mp4" type="video/mp4"></video><div><span>04 · FRANÇAIS</span><b>Bonne année 2027</b></div></button></article>
+<article class="card"><button data-card="4"><video class="card-video" autoplay muted loop playsinline preload="metadata" poster="assets/cosmova-image-5.png"><source src="videos/cosmova-05.mp4" type="video/mp4"></video><div><span>05 · ENGLISH</span><b>Happy New Year 2027</b></div></button></article>
+<article class="card"><button data-card="5"><video class="card-video" autoplay muted loop playsinline preload="metadata" poster="assets/cosmova-image-6.png"><source src="videos/cosmova-06.mp4" type="video/mp4"></video><div><span>06 · COLLECTION</span><b>La magie de Noël</b></div></button></article>
 </section>
 <section id="editor" aria-live="polite"><h2 id="editTitle" style="font:500 28px Georgia;margin:0 0 14px">Personnaliser la carte</h2><div class="editorgrid">
 <div class="preview"><canvas class="scene-effects" id="sceneEffects" aria-hidden="true"></canvas><img id="previewImg" src="assets/cosmova-image-1.png" alt="Aperçu de la carte"><strong id="previewText"></strong></div>
