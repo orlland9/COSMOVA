@@ -43,7 +43,26 @@ button.secondary{background:#293b54;color:#fff}
 footer{text-align:center;color:#99a6b7;font-size:12px;padding:20px}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{border-radius:13px}.card div{padding:10px}.card b{font-size:17px}header{padding-top:25px}#editor{padding:10px!important}.editorgrid{grid-template-columns:1fr;gap:12px}.preview{height:57vh;min-height:280px}.controls{padding:12px}}
 @media(max-width:360px){.gallery{grid-template-columns:1fr}}
-</style>
+
+.musichead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em}
+.musichead h2,.mini-studio h2{margin:5px 0;font:500 27px Georgia,serif}
+.musichead p,.mini-studio p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.studiojump,.song a{display:inline-block;text-decoration:none;color:#172235;background:var(--gold);padding:9px 13px;border-radius:99px;font-weight:700;font-size:12px;white-space:nowrap}
+.songgroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.songgroup{padding:14px;border:1px solid #ffffff1c;border-radius:12px;background:#101d2f}
+.songgroup h3{font:500 19px Georgia,serif;color:var(--gold);margin:0 0 10px}
+.songlist{display:grid;gap:8px}
+.song{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:9px;background:#091323}
+.song b{display:block;font-size:14px;font-weight:600}
+.song small{display:block;color:var(--muted);font-size:11px}
+.song a{padding:7px 10px;font-size:11px}
+.mini-studio{margin-top:18px;padding:18px;border:1px solid #d9bd8a55;border-radius:13px;background:linear-gradient(135deg,#18283d,#0c1727)}
+.mini-studio label{display:block;margin:12px 0 6px}
+.mini-studio audio{width:100%;margin-top:12px}
+.audiostatus{font-size:12px!important;margin-top:8px!important}
+@media(max-width:680px){.songgroups{grid-template-columns:1fr}.musichead h2,.mini-studio h2{font-size:24px}.songgroup{padding:11px}.song{padding:9px}.song b{font-size:13px}}
+\n</style>
 </head>
 <body>
 <header><small>C O S M O V A</small><h1>La magie de Noël, à partager.</h1><p>Choisissez une carte, écrivez vos propres vœux et signez votre création. Noël 2026 · Nouvel An 2027.</p></header>
@@ -73,7 +92,35 @@ footer{text-align:center;color:#99a6b7;font-size:12px;padding:20px}
 <p id="studioStatus" aria-live="polite"></p>
 </div></div>
 </section>
-<section id="chants" class="music"><h2>Chants de Noël</h2><p>Ajoutez un enregistrement audio que vous êtes autorisé à utiliser pour l’écouter dans ce studio.</p><label for="audioFile">Ajouter un chant audio (MP3, M4A ou WAV)</label><input id="audioFile" type="file" accept="audio/*"><audio id="player" controls style="width:100%;margin-top:10px"></audio><p style="margin-top:12px">Répertoire retenu : <i>Minuit, chrétiens</i> · <i>Il est né le divin Enfant</i> · <i>O Holy Night</i> · <i>Hark! The Herald Angels Sing</i> · <i>Adeste Fideles</i>. Les enregistrements seront ajoutés après vérification de leurs licences.</p></section>
+<section id="chants" class="music">
+<div class="musichead"><div><span class="eyebrow">LA BANDE-SON DES FÊTES</span><h2>Galerie des chants</h2><p>Une sélection de classiques de Noël et du Nouvel An. Le bouton ouvre l’écoute sur YouTube.</p></div><a class="studiojump" href="#mini-studio">Ouvrir le mini-studio ↓</a></div>
+<div class="songgroups">
+<div class="songgroup"><h3>Chants de Noël · Français</h3><div class="songlist">
+<div class="song"><div><b>Minuit, chrétiens</b><small>Solennel · Nativité</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Minuit+Chretiens+interpretation+officielle">Écouter ↗</a></div>
+<div class="song"><div><b>Douce nuit, sainte nuit</b><small>Paix · Recueillement</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Douce+nuit+sainte+nuit+chant+de+Noel">Écouter ↗</a></div>
+<div class="song"><div><b>Il est né le divin Enfant</b><small>Joyeux · Traditionnel</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Il+est+ne+le+divin+enfant+chorale">Écouter ↗</a></div>
+<div class="song"><div><b>Les anges dans nos campagnes</b><small>Choral · Célébration</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Les+anges+dans+nos+campagnes+chant">Écouter ↗</a></div>
+<div class="song"><div><b>Peuple fidèle (Adeste Fideles)</b><small>Grand chœur · Tradition</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Peuple+fidele+Adeste+Fideles+chant">Écouter ↗</a></div>
+<div class="song"><div><b>Vive le vent</b><small>Familial · Festif</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Vive+le+vent+chanson+Noel">Écouter ↗</a></div>
+</div></div>
+<div class="songgroup"><h3>Christmas carols · English</h3><div class="songlist">
+<div class="song"><div><b>O Holy Night</b><small>Grand classique · Hymne</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=O+Holy+Night+official+performance">Listen ↗</a></div>
+<div class="song"><div><b>Silent Night</b><small>Peaceful · Traditional</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Silent+Night+Christmas+carol+choir">Listen ↗</a></div>
+<div class="song"><div><b>Hark! The Herald Angels Sing</b><small>Choir · Celebration</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Hark+the+Herald+Angels+Sing+choir">Listen ↗</a></div>
+<div class="song"><div><b>Joy to the World</b><small>Joyful · Traditional</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Joy+to+the+World+Christmas+carol">Listen ↗</a></div>
+<div class="song"><div><b>The First Noel</b><small>Gentle · Carol</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=The+First+Noel+traditional+carol">Listen ↗</a></div>
+<div class="song"><div><b>Jingle Bells</b><small>Festive · Family</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Jingle+Bells+Christmas+song">Listen ↗</a></div>
+</div></div>
+<div class="songgroup"><h3>Nouvel An · New Year</h3><div class="songlist">
+<div class="song"><div><b>Auld Lang Syne</b><small>Tradition · Nouveaux départs</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Auld+Lang+Syne+New+Year+song">Écouter ↗</a></div>
+<div class="song"><div><b>Happy New Year</b><small>Pop · Célébration</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=ABBA+Happy+New+Year+official">Écouter ↗</a></div>
+<div class="song"><div><b>What a Wonderful World</b><small>Espoir · Douceur</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=What+a+Wonderful+World+Louis+Armstrong+official">Écouter ↗</a></div>
+<div class="song"><div><b>Celebration</b><small>Énergie · Fête</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Kool+and+the+Gang+Celebration+official">Écouter ↗</a></div>
+</div></div>
+</div>
+<div id="mini-studio" class="mini-studio"><div><span class="eyebrow">ESPACE CRÉATIF COSMOVA</span><h2>Mini-studio musical</h2><p>Écoutez ici vos fichiers audio et les futurs chants originaux COSMOVA générés par IA. Les créations prêtes à publier pourront être ajoutées à cette bibliothèque.</p></div>
+<label for="audioFile">Importer un morceau audio (MP3, M4A ou WAV)</label><input id="audioFile" type="file" accept="audio/*"><audio id="player" controls preload="none"></audio><p id="audioStatus" class="audiostatus" aria-live="polite">Aucun morceau chargé pour le moment.</p></div>
+</section>
 </main>
 <footer>COSMOVA · Le monde célèbre. Nous partageons.</footer>
 <script>
@@ -157,7 +204,7 @@ document.getElementById("share").addEventListener("click",async()=>{
  try{const blob=await makeCardBlob();if(!blob)throw new Error("PNG indisponible");const file=new File([blob],"COSMOVA-carte-"+(active+1)+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Ma carte COSMOVA",text:greeting.value});status.textContent="Votre partage est prêt.";}else if(navigator.share){await navigator.share({title:"Ma carte COSMOVA",text:greeting.value+(sender.value?" — "+sender.value:"")});status.textContent="Partage du message ouvert. Vous pouvez aussi télécharger l’image.";}else{status.textContent="Le partage direct n’est pas disponible sur cet appareil. Utilisez le téléchargement.";}}
  catch(error){if(error.name!=="AbortError")status.textContent="Le partage n’a pas abouti. Vous pouvez télécharger votre carte.";}
 });
-document.getElementById("audioFile").addEventListener("change",event=>{const file=event.target.files[0];if(file){const player=document.getElementById("player");player.src=URL.createObjectURL(file);player.play().catch(()=>{});}});
+let currentAudioUrl="";document.getElementById("audioFile").addEventListener("change",event=>{const file=event.target.files[0];if(file){const player=document.getElementById("player");if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=URL.createObjectURL(file);player.src=currentAudioUrl;document.getElementById("audioStatus").textContent="Morceau chargé : "+file.name;player.play().catch(()=>{});}});
 })();
 </script>
 </body>
