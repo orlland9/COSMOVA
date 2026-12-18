@@ -30,6 +30,7 @@ main{max-width:1100px;margin:auto;padding:18px 20px 60px}
 #editor .controls{padding:14px;border:1px solid #ffffff1c;border-radius:14px;background:#101d2f}
 #editor .cinema-actions{max-width:1200px;margin:12px auto;display:flex;gap:10px;flex-wrap:wrap}
 #editor .cinema-actions button{padding:10px 16px;border:1px solid #e2c28b66;border-radius:99px;background:#17263a;color:#fff;cursor:pointer}
+.preview.replay:before{animation:cinemaCurtain 3.2s ease-out forwards}
 @media(max-width:760px){#editor{padding:10px}#editor .editorgrid{grid-template-columns:1fr;gap:12px}#editor .preview{height:58vh;min-height:300px}#editor .preview img{height:58vh}#editor .controls{padding:12px} }button.action{padding:11px 15px;border:0;border-radius:99px;background:var(--gold);color:#172235;font-weight:700;cursor:pointer}button.secondary{background:#293b54;color:#fff}
 .mainnav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px auto 0}.mainnav a{color:var(--gold);text-decoration:none;border:1px solid #e2c28b55;border-radius:99px;padding:8px 16px;font-size:14px}.mainnav a:hover{background:#e2c28b18}.animation-options{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.animation-options button[aria-pressed="true"]{background:var(--gold);color:#172235}.music{margin-top:20px;padding:16px;border-radius:14px;background:#0c1829;border:1px solid #ffffff20}.music h2{font:500 24px Georgia;margin:0 0 5px}.music p{margin:0 0 12px;color:var(--muted);font-size:13px}
 footer{text-align:center;color:#99a6b7;font-size:12px;padding:20px}
@@ -52,13 +53,12 @@ footer{text-align:center;color:#99a6b7;font-size:12px;padding:20px}
 </section>
 <section id="editor" aria-live="polite"><h2 id="editTitle" style="font:500 28px Georgia;margin:0 0 14px">Personnaliser la carte</h2><div class="editorgrid">
 <div class="preview"><canvas class="scene-effects" id="sceneEffects" aria-hidden="true"></canvas><img id="previewImg" src="assets/cosmova-image-1.png" alt="Aperçu animé de la carte"><strong id="previewText"></strong></div>
-<div class="cinema-actions"><button type="button" id="replayScene">↻ Revoir l’animation</button><button type="button" id="closeTop">Fermer la carte</button></div>
 <div class="controls"><label for="greeting">Message personnel (facultatif)</label><textarea id="greeting" maxlength="180" placeholder="Ajoutez votre propre message si vous le souhaitez…"></textarea>
 <label for="sender">Signature (facultatif)</label><input id="sender" maxlength="40" placeholder="Avec affection…">
 <label for="textColor">Couleur du texte</label><select id="textColor"><option value="#fff8ec">Ivoire</option><option value="#f2d49c">Or doux</option><option value="#ffffff">Blanc</option></select>
 <label for="textBackdrop">Fond du message</label><select id="textBackdrop"><option value="shade">Ombre douce</option><option value="night">Bleu nuit élégant</option><option value="warm">Ivoire chaleureux</option><option value="clear">Discret et transparent</option></select>
 <div class="actions"><button class="action" id="download">Télécharger la carte</button><button class="action secondary" id="share">Partager la carte</button><button class="action secondary" id="close">Fermer</button></div><p id="studioStatus" aria-live="polite" style="margin:0;color:var(--muted);font-size:12px"></p>
-</div></div></section>
+</div></div><div class="cinema-actions"><button type="button" id="replayScene">↻ Revoir l’animation</button><button type="button" id="closeTop">Fermer la carte</button></div></section>
 <section id="animations" class="music animation-menu"><h2>Un Noël qui prend vie</h2><p>Chaque création possède sa propre mise en mouvement, intégrée au décor : lumière de Bethléem, flocons délicats, scintillement des guirlandes et éclat du Nouvel An. Les animations sont conçues par COSMOVA et restent fixes. Le visiteur personnalise uniquement ses mots, leur couleur et leur fond, jamais les mouvements de la scène.</p><p id="animationStatus" aria-live="polite">Sélectionnez une carte pour découvrir son animation cinématographique.</p></section><section id="chants" class="music"><h2>Chants de Noël</h2><p>Une sélection à écouter : chants choraux en français, anglais et latin, avec quelques instrumentaux. Ajoutez un enregistrement audio que vous êtes autorisé à utiliser pour l’écouter dans ce studio.</p>
 <label for="audioFile">Ajouter un chant audio (MP3, M4A ou WAV)</label><input id="audioFile" type="file" accept="audio/*">
 <audio id="player" controls style="width:100%;margin-top:10px"></audio>
@@ -85,7 +85,7 @@ document.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',(
 document.getElementById('closeTop').onclick=()=>{editor.classList.remove('open');document.body.style.overflow='';};
 document.getElementById('replayScene').onclick=()=>{const p=document.querySelector('.preview');p.classList.remove('replay');void p.offsetWidth;p.classList.add('replay');img.style.animation='none';void img.offsetWidth;img.style.animation='cinemaReveal 5.6s cubic-bezier(.2,.7,.2,1) .2s forwards';setScene();};
 [greeting,sender,color,textBackdrop].forEach(el=>el.addEventListener('input',draw));textBackdrop.addEventListener('change',draw);
-document.getElementById('close').onclick=()=>editor.style.display='none';
+document.getElementById('close').onclick=()=>{editor.classList.remove('open');document.body.style.overflow=''};
 async function makeCardBlob(){
  const source=new Image();source.src=cards[active][1];
  await new Promise((resolve,reject)=>{source.onload=resolve;source.onerror=reject});
