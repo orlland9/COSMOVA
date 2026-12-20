@@ -90,7 +90,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
 .section-heading p{max-width:720px;color:var(--muted);margin:0}
 .card-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .greeting-card{overflow:hidden;border:1px solid #ffffff20;border-radius:15px;background:#111e2d;box-shadow:0 16px 38px #0004}
-.greeting-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#101b2b}
+.greeting-card img{display:block;width:100%;height:auto;min-height:220px;aspect-ratio:4/3;object-fit:cover;background:#101b2b;color:#f7f0e4}
 .greeting-card-copy{padding:18px}
 .greeting-card-copy>span,.chant span{color:var(--gold);font-size:10px;letter-spacing:.17em}
 .greeting-card-copy h3{font-size:25px;margin:6px 0 16px}
@@ -103,7 +103,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
 .chant>a{flex:none;text-decoration:none;padding:10px 16px;border-radius:30px;background:linear-gradient(135deg,#ead8b4,#c6a36d);color:#182234;font-size:12px;font-weight:700}
 .source-note{margin:18px 0 0;color:#aeb8c5;font-size:12px}
 .source-note a{color:var(--gold)}
-@media(max-width:760px){.nav a{display:inline-block}.compact-intro{padding:108px 22px 42px}.cards-section,.music-section{padding:42px 18px 54px}.card-gallery{grid-template-columns:1fr;gap:14px}.greeting-card{display:grid;grid-template-columns:42% 58%;align-items:stretch}.greeting-card img{height:100%;min-height:175px;aspect-ratio:auto}.greeting-card-copy{padding:13px}.greeting-card-copy h3{font-size:20px;margin:5px 0 12px}.greeting-card-copy .cta{font-size:11px;padding:9px 11px}.chant{padding:13px;gap:10px}.chant h3{font-size:18px}.chant p{font-size:12px}.chant>a{padding:9px 12px;font-size:11px}}
+@media(max-width:760px){.nav a{display:inline-block}.compact-intro{padding:108px 22px 42px}.cards-section,.music-section{padding:42px 18px 54px}.card-gallery{grid-template-columns:1fr;gap:14px}.greeting-card{display:grid;grid-template-columns:42% 58%;align-items:stretch}.greeting-card img{height:100%;min-height:190px;aspect-ratio:auto}.greeting-card-copy{padding:13px}.greeting-card-copy h3{font-size:20px;margin:5px 0 12px}.greeting-card-copy .cta{font-size:11px;padding:9px 11px}.chant{padding:13px;gap:10px}.chant h3{font-size:18px}.chant p{font-size:12px}.chant>a{padding:9px 12px;font-size:11px}}
 @media(max-width:390px){.brand{letter-spacing:.2em}.nav{gap:14px}.nav a{font-size:11px}.greeting-card{grid-template-columns:38% 62%}}
 
 </style>
@@ -117,6 +117,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
  </nav>
 </header>
 <main id="top">
+<section class="hero" aria-label="Accueil COSMOVA" style="background-image:linear-gradient(90deg,rgba(5,11,19,.74),rgba(5,11,19,.20)),url('/COSMOVA/assets/cosmova-image-1.png?v=20261220');background-position:center;background-size:cover"><div class="hero-content"><span class="eyebrow">COSMOVA · NOËL 2026</span><h1>Des cartes et des chants à partager.</h1><p>Choisissez une carte, personnalisez vos vœux et partagez la joie de Noël et du Nouvel An.</p><div class="actions"><a class="cta" href="#cartes">Découvrir les cartes</a><a class="cta ghost" href="#chants">Écouter les chants</a></div></div></section>
 <section class="intro compact-intro">
  <span class="eyebrow">COSMOVA · NOËL 2026</span>
  <h1>Des cartes et des chants à partager.</h1>
@@ -125,12 +126,12 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
 <section id="cartes" class="cards-section">
  <div class="section-heading"><div><span class="eyebrow">VOS MESSAGES PERSONNELS</span><h2>Galerie de cartes</h2><p>Choisissez un modèle pour modifier le texte, ajouter votre signature et partager votre carte.</p></div></div>
  <div class="card-gallery">
-  <article class="greeting-card"><img src="assets/cosmova-image-1.png" alt="La Nativité"><div class="greeting-card-copy"><span>01 · NATIVITÉ</span><h3>La lumière de Noël</h3><button class="cta" type="button" data-open="card1">Personnaliser la carte</button></div></article>
-  <article class="greeting-card"><img src="assets/cosmova-image-2.png" alt="Joyeux Noël en français"><div class="greeting-card-copy"><span>02 · FRANÇAIS</span><h3>Joyeux Noël</h3><button class="cta" type="button" data-open="card2">Personnaliser la carte</button></div></article>
-  <article class="greeting-card"><img src="assets/cosmova-image-3.png" alt="Merry Christmas"><div class="greeting-card-copy"><span>03 · ENGLISH</span><h3>Merry Christmas</h3><button class="cta" type="button" data-open="card3">Personalize card</button></div></article>
-  <article class="greeting-card"><img src="assets/cosmova-image-4.png" alt="Bonne année 2027"><div class="greeting-card-copy"><span>04 · FRANÇAIS</span><h3>Bonne année 2027</h3><button class="cta" type="button" data-open="card4">Personnaliser la carte</button></div></article>
-  <article class="greeting-card"><img src="assets/cosmova-image-5.png" alt="Happy New Year 2027"><div class="greeting-card-copy"><span>05 · ENGLISH</span><h3>Happy New Year 2027</h3><button class="cta" type="button" data-open="card5">Personalize card</button></div></article>
-  <article class="greeting-card"><img src="assets/cosmova-image-6.png" alt="Collection de Noël COSMOVA"><div class="greeting-card-copy"><span>06 · COLLECTION</span><h3>La magie de Noël</h3><button class="cta" type="button" data-open="card6">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="/COSMOVA/assets/cosmova-image-1.png?v=20261220" alt="La Nativité"><div class="greeting-card-copy"><span>01 · NATIVITÉ</span><h3>La lumière de Noël</h3><button class="cta" type="button" data-open="card1">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="/COSMOVA/assets/cosmova-image-2.png?v=20261220" alt="Joyeux Noël en français"><div class="greeting-card-copy"><span>02 · FRANÇAIS</span><h3>Joyeux Noël</h3><button class="cta" type="button" data-open="card2">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="/COSMOVA/assets/cosmova-image-3.png?v=20261220" alt="Merry Christmas"><div class="greeting-card-copy"><span>03 · ENGLISH</span><h3>Merry Christmas</h3><button class="cta" type="button" data-open="card3">Personalize card</button></div></article>
+  <article class="greeting-card"><img src="/COSMOVA/assets/cosmova-image-4.png?v=20261220" alt="Bonne année 2027"><div class="greeting-card-copy"><span>04 · FRANÇAIS</span><h3>Bonne année 2027</h3><button class="cta" type="button" data-open="card4">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="/COSMOVA/assets/cosmova-image-5.png?v=20261220" alt="Happy New Year 2027"><div class="greeting-card-copy"><span>05 · ENGLISH</span><h3>Happy New Year 2027</h3><button class="cta" type="button" data-open="card5">Personalize card</button></div></article>
+  <article class="greeting-card"><img src="/COSMOVA/assets/cosmova-image-6.png?v=20261220" alt="Collection de Noël COSMOVA"><div class="greeting-card-copy"><span>06 · COLLECTION</span><h3>La magie de Noël</h3><button class="cta" type="button" data-open="card6">Personnaliser la carte</button></div></article>
  </div>
 </section>
 <section id="chants" class="music-section">
@@ -169,12 +170,12 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
 <script>
 (()=>{
  const scenes={
-  card1:{title:{fr:"La lumière de Noël",en:"The light of Christmas"},image:"assets/cosmova-image-1.png",alt:"La Nativité",message:{fr:"Que la lumière de Noël illumine votre foyer et remplisse vos cœurs de paix et d’espérance.",en:"May the light of Christmas fill your home with peace and hope."}},
-  card2:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"assets/cosmova-image-2.png",alt:"Joyeux Noël",message:{fr:"Joyeux Noël ! Que cette fête vous apporte joie, paix et de beaux moments avec ceux que vous aimez.",en:"Merry Christmas! May this season bring you joy, peace and beautiful moments with the people you love."}},
-  card3:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"assets/cosmova-image-3.png",alt:"Merry Christmas",message:{fr:"Joyeux Noël ! Que la paix et la joie accompagnent votre famille.",en:"Merry Christmas! May peace and joy be with your family."}},
-  card4:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"assets/cosmova-image-4.png",alt:"Bonne année 2027",message:{fr:"Bonne et heureuse année 2027 ! Que cette nouvelle année soit remplie de paix, de santé, de joie et de réussite.",en:"Happy New Year 2027! Wishing you a year filled with peace, health, joy and success."}},
-  card5:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"assets/cosmova-image-5.png",alt:"Happy New Year 2027",message:{fr:"Bonne année 2027 ! Que cette année vous apporte de belles réussites.",en:"Happy New Year 2027! May this year bring you happiness and success."}},
-  card6:{title:{fr:"La magie de Noël",en:"The magic of Christmas"},image:"assets/cosmova-image-6.png",alt:"Collection de Noël COSMOVA",message:{fr:"Que la magie de Noël demeure dans vos cœurs tout au long de l’année.",en:"May the magic of Christmas remain in your hearts throughout the year."}}
+  card1:{title:{fr:"La lumière de Noël",en:"The light of Christmas"},image:"/COSMOVA/assets/cosmova-image-1.png?v=20261220",alt:"La Nativité",message:{fr:"Que la lumière de Noël illumine votre foyer et remplisse vos cœurs de paix et d’espérance.",en:"May the light of Christmas fill your home with peace and hope."}},
+  card2:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"/COSMOVA/assets/cosmova-image-2.png?v=20261220",alt:"Joyeux Noël",message:{fr:"Joyeux Noël ! Que cette fête vous apporte joie, paix et de beaux moments avec ceux que vous aimez.",en:"Merry Christmas! May this season bring you joy, peace and beautiful moments with the people you love."}},
+  card3:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"/COSMOVA/assets/cosmova-image-3.png?v=20261220",alt:"Merry Christmas",message:{fr:"Joyeux Noël ! Que la paix et la joie accompagnent votre famille.",en:"Merry Christmas! May peace and joy be with your family."}},
+  card4:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"/COSMOVA/assets/cosmova-image-4.png?v=20261220",alt:"Bonne année 2027",message:{fr:"Bonne et heureuse année 2027 ! Que cette nouvelle année soit remplie de paix, de santé, de joie et de réussite.",en:"Happy New Year 2027! Wishing you a year filled with peace, health, joy and success."}},
+  card5:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"/COSMOVA/assets/cosmova-image-5.png?v=20261220",alt:"Happy New Year 2027",message:{fr:"Bonne année 2027 ! Que cette année vous apporte de belles réussites.",en:"Happy New Year 2027! May this year bring you happiness and success."}},
+  card6:{title:{fr:"La magie de Noël",en:"The magic of Christmas"},image:"/COSMOVA/assets/cosmova-image-6.png?v=20261220",alt:"Collection de Noël COSMOVA",message:{fr:"Que la magie de Noël demeure dans vos cœurs tout au long de l’année.",en:"May the magic of Christmas remain in your hearts throughout the year."}}
  };
  let language="fr",active="card1";
  const editor=document.getElementById("editor"),image=document.getElementById("previewImage"),message=document.getElementById("greeting"),sender=document.getElementById("sender"),color=document.getElementById("textColor"),previewText=document.getElementById("previewText"),status=document.getElementById("status");
