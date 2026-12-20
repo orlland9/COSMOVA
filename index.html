@@ -197,7 +197,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
   updatePreview();editor.classList.add("open");document.body.style.overflow="hidden";
   document.getElementById("close").focus();
  }
- function closeEditor(){editor.classList.remove("open");document.body.style.overflow="";document.querySelector('[data-open="nativity"]').focus()}
+ function closeEditor(){editor.classList.remove("open");document.body.style.overflow="";document.querySelector('[data-open="card1"]').focus()}
  document.querySelectorAll("[data-open]").forEach(btn=>btn.addEventListener("click",()=>openEditor(btn.dataset.open)));
 
  document.getElementById("close").addEventListener("click",closeEditor);document.getElementById("back").addEventListener("click",closeEditor);
