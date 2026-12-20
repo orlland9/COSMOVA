@@ -9,6 +9,7 @@
   "orientation": "portrait-primary",
   "background_color": "#f8f5ee",
   "theme_color": "#101b35",
+  "icons": [{"src":"./logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}],
   "categories": [
     "lifestyle",
     "social"
