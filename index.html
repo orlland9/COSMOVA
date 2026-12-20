@@ -75,55 +75,69 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
  #editor{padding:12px}.editor-grid{grid-template-columns:1fr}.preview{min-height:260px}.editor-head h2{font-size:23px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* COSMOVA — interface volontairement réduite à deux rubriques */
+.nav{gap:clamp(18px,4vw,42px)}
+.nav a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#f2e9db}
+.nav a:hover{color:var(--gold)}
+.compact-intro{padding:120px 24px 58px}
+.compact-intro h1{font-size:clamp(36px,5vw,58px);margin:12px auto;max-width:850px}
+.compact-intro p{max-width:700px}
+.cards-section,.music-section{padding:62px clamp(20px,5vw,72px) 76px;max-width:1300px;margin:auto}
+.section-heading{margin:0 auto 26px}
+.section-heading h2{font-size:clamp(32px,4vw,48px);margin:8px 0}
+.section-heading p{max-width:720px;color:var(--muted);margin:0}
+.card-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.greeting-card{overflow:hidden;border:1px solid #ffffff20;border-radius:15px;background:#111e2d;box-shadow:0 16px 38px #0004}
+.greeting-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#101b2b}
+.greeting-card-copy{padding:18px}
+.greeting-card-copy>span,.chant span{color:var(--gold);font-size:10px;letter-spacing:.17em}
+.greeting-card-copy h3{font-size:25px;margin:6px 0 16px}
+.greeting-card-copy .cta{min-height:42px;padding:10px 16px;font-size:13px}
+.music-section{border-top:1px solid #ffffff18;background:linear-gradient(180deg,#0d1928,#091321)}
+.chant-list{display:grid;gap:12px}
+.chant{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 19px;border:1px solid #ffffff20;border-radius:12px;background:#111e2d}
+.chant h3{font-size:22px;margin:3px 0}
+.chant p{margin:0;color:var(--muted);font-size:13px}
+.chant>a{flex:none;text-decoration:none;padding:10px 16px;border-radius:30px;background:linear-gradient(135deg,#ead8b4,#c6a36d);color:#182234;font-size:12px;font-weight:700}
+.source-note{margin:18px 0 0;color:#aeb8c5;font-size:12px}
+.source-note a{color:var(--gold)}
+@media(max-width:760px){.compact-intro{padding:108px 22px 42px}.cards-section,.music-section{padding:42px 18px 54px}.card-gallery{grid-template-columns:1fr;gap:14px}.greeting-card{display:grid;grid-template-columns:42% 58%;align-items:stretch}.greeting-card img{height:100%;min-height:175px;aspect-ratio:auto}.greeting-card-copy{padding:13px}.greeting-card-copy h3{font-size:20px;margin:5px 0 12px}.greeting-card-copy .cta{font-size:11px;padding:9px 11px}.chant{padding:13px;gap:10px}.chant h3{font-size:18px}.chant p{font-size:12px}.chant>a{padding:9px 12px;font-size:11px}}
+@media(max-width:390px){.brand{letter-spacing:.2em}.nav{gap:14px}.nav a{font-size:11px}.greeting-card{grid-template-columns:38% 62%}}
+
 </style>
 </head>
 <body>
 <header class="site-header">
  <a class="brand" href="#top">C O S M O V A</a>
  <nav class="nav" aria-label="Navigation principale">
-  <a href="#noel" data-fr="Noël" data-en="Christmas">Noël</a>
-  <a href="#nouvel-an" data-fr="Nouvel An" data-en="New Year">Nouvel An</a>
-  <button class="lang" id="language" type="button" aria-label="Switch language">EN</button>
+  <a href="#cartes">Cartes</a>
+  <a href="#chants">Chants</a>
  </nav>
 </header>
 <main id="top">
-<section class="hero" aria-labelledby="hero-title">
- <div class="hero-content">
-  <span class="eyebrow" data-fr="Noël 2026 · Un message à partager" data-en="Christmas 2026 · A message to share">Noël 2026 · Un message à partager</span>
-  <h1 id="hero-title" data-fr="La lumière de Noël, tout simplement." data-en="The light of Christmas, simply.">La lumière de Noël, tout simplement.</h1>
-  <p data-fr="Une saison de paix, de tendresse et d’espérance. Prenez un instant pour créer un message personnel et l’offrir à ceux qui comptent." data-en="A season of peace, kindness and hope. Take a moment to create a personal message and share it with the people who matter.">Une saison de paix, de tendresse et d’espérance. Prenez un instant pour créer un message personnel et l’offrir à ceux qui comptent.</p>
-  <div class="actions">
-   <button class="cta" type="button" data-open="nativity" data-fr="Créer mes vœux" data-en="Create my greeting">Créer mes vœux</button>
-   <a class="cta ghost" href="#noel" data-fr="Découvrir COSMOVA" data-en="Discover COSMOVA">Découvrir COSMOVA</a>
-  </div>
+<section class="intro compact-intro">
+ <span class="eyebrow">COSMOVA · NOËL 2026</span>
+ <h1>Des cartes et des chants à partager.</h1>
+ <p>Choisissez une carte, personnalisez votre message, ou prenez un moment pour écouter les chants traditionnels de Noël.</p>
+</section>
+<section id="cartes" class="cards-section">
+ <div class="section-heading"><div><span class="eyebrow">VOS MESSAGES PERSONNELS</span><h2>Galerie de cartes</h2><p>Choisissez un modèle pour modifier le texte, ajouter votre signature et partager votre carte.</p></div></div>
+ <div class="card-gallery">
+  <article class="greeting-card"><img src="assets/cosmova-nativity-cover.svg" alt="La Nativité"><div class="greeting-card-copy"><span>01 · NATIVITÉ</span><h3>La lumière de Noël</h3><button class="cta" type="button" data-open="nativity">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-christmas-scene.svg" alt="Sapin et décorations de Noël"><div class="greeting-card-copy"><span>02 · NOËL</span><h3>Joyeux Noël</h3><button class="cta" type="button" data-open="christmas">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-newyear-2027.svg" alt="Nouvel An 2027"><div class="greeting-card-copy"><span>03 · NOUVEL AN</span><h3>Bonne année 2027</h3><button class="cta" type="button" data-open="newyear">Personnaliser la carte</button></div></article>
  </div>
 </section>
-<section class="intro">
- <span class="eyebrow" data-fr="Le monde célèbre. Nous partageons." data-en="The world celebrates. We share.">Le monde célèbre. Nous partageons.</span>
- <h2 data-fr="Les plus beaux messages sont ceux que l’on partage." data-en="The most beautiful messages are the ones we share.">Les plus beaux messages sont ceux que l’on partage.</h2>
- <p data-fr="COSMOVA vous accompagne dans les fêtes de fin d’année avec des images, des mots et des créations à transmettre librement." data-en="COSMOVA accompanies your year-end celebrations with images, words and creations to share freely.">COSMOVA vous accompagne dans les fêtes de fin d’année avec des images, des mots et des créations à transmettre librement.</p>
-</section>
-<section class="scene" id="noel">
- <div class="scene-image" role="img" aria-label="Sapin de Noël illuminé et maison chaleureuse" style="background-image:url('assets/cosmova-christmas-scene.svg')"></div>
- <div class="scene-copy">
-  <span class="eyebrow" data-fr="Noël · 2026" data-en="Christmas · 2026">Noël · 2026</span>
-  <h2 data-fr="Un peu de lumière, beaucoup de chaleur." data-en="A little light, a lot of warmth.">Un peu de lumière, beaucoup de chaleur.</h2>
-  <p data-fr="Que cette fête apporte la paix dans les foyers, la joie dans les cœurs et de beaux moments à partager. Créez un message qui vous ressemble." data-en="May this celebration bring peace to homes, joy to hearts and beautiful moments to share. Create a message that feels like you.">Que cette fête apporte la paix dans les foyers, la joie dans les cœurs et de beaux moments à partager. Créez un message qui vous ressemble.</p>
-  <button class="cta" type="button" data-open="christmas" data-fr="Composer un message de Noël" data-en="Create a Christmas message">Composer un message de Noël</button>
+<section id="chants" class="music-section">
+ <div class="section-heading"><div><span class="eyebrow">RÉPERTOIRE CATHOLIQUE</span><h2>Chants de Noël</h2><p>Quatre chants traditionnels retenus à partir des propositions du Service national de la pastorale liturgique et sacramentelle (SNPLS).</p></div></div>
+ <div class="chant-list">
+  <article class="chant"><div><span>01 · CHANT D’ENTRÉE</span><h3>Adeste Fideles · Peuple fidèle</h3><p>Cantique traditionnel proposé pour le temps de Noël.</p></div><a href="https://www.youtube.com/results?search_query=Adeste+Fideles+Peuple+fid%C3%A8le+chant+catholique" target="_blank" rel="noopener">Écouter ↗</a></article>
+  <article class="chant"><div><span>02 · CHANT DE NOËL</span><h3>Il est né le divin Enfant</h3><p>Un cantique traditionnel de la Nativité.</p></div><a href="https://www.youtube.com/results?search_query=Il+est+n%C3%A9+le+divin+Enfant+chant+catholique" target="_blank" rel="noopener">Écouter ↗</a></article>
+  <article class="chant"><div><span>03 · CHANT DE LOUANGE</span><h3>Les anges dans nos campagnes</h3><p>Un chant de Noël traditionnel autour de l’annonce des anges.</p></div><a href="https://www.youtube.com/results?search_query=Les+anges+dans+nos+campagnes+chant+catholique" target="_blank" rel="noopener">Écouter ↗</a></article>
+  <article class="chant"><div><span>04 · VEILLÉE DE NOËL</span><h3>Douce nuit</h3><p>Un chant traditionnel adapté au recueillement de la veillée.</p></div><a href="https://www.youtube.com/results?search_query=Douce+nuit+chant+catholique+chorale" target="_blank" rel="noopener">Écouter ↗</a></article>
  </div>
-</section>
-<section class="newyear" id="nouvel-an">
- <div class="newyear-content">
-  <span class="eyebrow" data-fr="En route vers 2027" data-en="On the way to 2027">En route vers 2027</span>
-  <h2 data-fr="Bonne et heureuse année 2027" data-en="Happy New Year 2027">Bonne et heureuse année 2027</h2>
-  <p data-fr="Que la nouvelle année ouvre un chemin de paix, de santé, de joie et d’espérance." data-en="May the new year open a path of peace, health, joy and hope.">Que la nouvelle année ouvre un chemin de paix, de santé, de joie et d’espérance.</p>
-  <button class="cta" type="button" data-open="newyear" data-fr="Créer mes vœux pour 2027" data-en="Create my 2027 wishes">Créer mes vœux pour 2027</button>
- </div>
-</section>
-<section class="closing">
- <h2 data-fr="Un message peut illuminer une journée." data-en="A message can brighten someone's day.">Un message peut illuminer une journée.</h2>
- <p data-fr="Choisissez vos mots, ajoutez votre signature et partagez votre création avec vos proches." data-en="Choose your words, add your signature and share your creation with loved ones.">Choisissez vos mots, ajoutez votre signature et partagez votre création avec loved ones.</p>
- <div class="actions" style="justify-content:center"><button class="cta" type="button" data-open="nativity" data-fr="Créer une carte personnalisée" data-en="Create a personal greeting">Créer une carte personnalisée</button></div>
+ <p class="source-note">Répertoire inspiré des propositions officielles pour le temps de Noël : <a href="https://liturgie.catholique.fr/celebrer-dans-le-temps/de-lavent-au-temps-de-noel/le-temps-de-noel/5226-choisir-chants-adaptes-temps-de-noel/" target="_blank" rel="noopener">Liturgie &amp; Sacrements — Église catholique en France</a>.</p>
 </section>
 </main>
 <footer>COSMOVA · LE MONDE CÉLÈBRE. NOUS PARTAGEONS.</footer>
@@ -179,7 +193,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
  }
  function closeEditor(){editor.classList.remove("open");document.body.style.overflow="";document.querySelector('[data-open="nativity"]').focus()}
  document.querySelectorAll("[data-open]").forEach(btn=>btn.addEventListener("click",()=>openEditor(btn.dataset.open)));
- document.getElementById("language").addEventListener("click",()=>setLanguage(language==="fr"?"en":"fr"));
+
  document.getElementById("close").addEventListener("click",closeEditor);document.getElementById("back").addEventListener("click",closeEditor);
  [message,sender,color].forEach(el=>el.addEventListener("input",updatePreview));
  async function makeBlob(){
@@ -199,7 +213,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
  document.getElementById("download").addEventListener("click",async()=>{try{status.textContent=tr("Préparation de votre image…","Preparing your image…");const blob=await makeBlob();if(!blob)throw Error();const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="COSMOVA-"+active+"-"+(active==="newyear"?"2027":"Noel")+".png";a.click();URL.revokeObjectURL(url);status.textContent=tr("Votre image est prête.","Your image is ready.")}catch(e){status.textContent=tr("Le téléchargement a échoué. Réessayez.","Download failed. Please try again.")}});
  document.getElementById("share").addEventListener("click",async()=>{try{const blob=await makeBlob();if(!blob)throw Error();const file=new File([blob],"COSMOVA-"+active+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"COSMOVA",text:message.value});status.textContent=tr("Partage ouvert.","Share sheet opened.")}else if(navigator.share){await navigator.share({title:"COSMOVA",text:message.value+(sender.value?" — "+sender.value:"")});status.textContent=tr("Partage du message ouvert.","Message sharing opened.")}else{status.textContent=tr("Le partage n’est pas disponible sur cet appareil.","Sharing is not available on this device.")}}catch(e){if(e.name!=="AbortError")status.textContent=tr("Le partage n’a pas abouti.","Sharing could not be completed.")}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&editor.classList.contains("open"))closeEditor()});
- setLanguage("fr");
+ message.value=scenes[active].message.fr;
  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();
 </script>
