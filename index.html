@@ -3,208 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>COSMOVA — Cartes de Noël & Nouvel An 2027</title>
+<meta name="theme-color" content="#0b1420">
+<meta name="description" content="COSMOVA — partagez la magie de Noël 2026 et vos vœux pour 2027.">
+<title>COSMOVA — Noël 2026 · Nouvel An 2027</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--bg:#0b1422;--panel:#142238;--gold:#e2c28b;--cream:#fff8ec;--muted:#c2c8d0}
+:root{--night:#091321;--cream:#f7f0e4;--gold:#d8bd8d;--muted:#d2c8b7;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#263b55 0,transparent 55%),var(--bg);color:var(--cream);font:16px/1.55 system-ui,sans-serif}
-header{max-width:1100px;margin:auto;padding:32px 20px 18px;text-align:center}
-header small{letter-spacing:.32em;color:var(--gold)}
-h1{font:500 clamp(32px,6vw,58px)/1.08 Georgia,serif;margin:12px 0}
-header p{color:var(--muted);margin:0}
-main{max-width:1100px;margin:auto;padding:18px 20px 60px}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{overflow:hidden;border:1px solid #ffffff22;border-radius:17px;background:var(--panel);box-shadow:0 14px 35px #0004}
-.card button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
-.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#091323}
-.card button:hover img{filter:brightness(1.06)}
-.card div{padding:12px 14px 15px}
-.card b{display:block;font:500 20px Georgia,serif}
-.card span{color:var(--gold);font-size:11px;letter-spacing:.12em}
-#editor{display:none}
-#editor.open{display:block;position:fixed;inset:0;z-index:1000;overflow-y:auto;margin:0;padding:clamp(12px,3vw,28px);background:#050a12}
-#editor h2{max-width:1200px;margin:0 auto 14px;font:500 28px Georgia,serif}
-.editorgrid{max-width:1200px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:18px;align-items:start}
-.preview{position:relative;width:100%;height:min(76vh,850px);min-height:320px;overflow:hidden;border-radius:12px;background:#000;display:flex;align-items:center;justify-content:center}
-.preview img{display:block;width:100%;height:100%;object-fit:contain}
-#previewText{position:absolute;left:6%;right:6%;bottom:7%;padding:12px 14px;border-radius:12px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;font:500 clamp(17px,2.6vw,32px)/1.35 Georgia,serif;text-shadow:0 2px 12px #000;background:linear-gradient(180deg,transparent,rgba(5,10,18,.76));pointer-events:none}
-.controls{display:grid;gap:10px;padding:16px;border:1px solid #ffffff1c;border-radius:14px;background:#101d2f}
-label{font-size:13px;color:var(--gold)}
-input,textarea,select{width:100%;padding:11px;border:1px solid #ffffff30;border-radius:9px;background:#091323;color:white;font:inherit}
-textarea{min-height:110px;resize:vertical}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-button.action{padding:11px 15px;border:0;border-radius:99px;background:var(--gold);color:#172235;font-weight:700;cursor:pointer}
-button.secondary{background:#293b54;color:#fff}
-#studioStatus{margin:0;color:var(--muted);font-size:12px}
-.music{margin-top:20px;padding:16px;border-radius:14px;background:#0c1829;border:1px solid #ffffff20}
-.music h2{font:500 24px Georgia;margin:0 0 5px}
-.music p{margin:0 0 12px;color:var(--muted);font-size:13px}
-footer{text-align:center;color:#99a6b7;font-size:12px;padding:20px}
-@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{border-radius:13px}.card div{padding:10px}.card b{font-size:17px}header{padding-top:25px}#editor{padding:10px!important}.editorgrid{grid-template-columns:1fr;gap:12px}.preview{height:57vh;min-height:280px}.controls{padding:12px}}
-@media(max-width:360px){.gallery{grid-template-columns:1fr}}
-
-.musichead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em}
-.musichead h2,.mini-studio h2{margin:5px 0;font:500 27px Georgia,serif}
-.musichead p,.mini-studio p{margin:0 0 14px;color:var(--muted);font-size:13px}
-.studiojump,.song a{display:inline-block;text-decoration:none;color:#172235;background:var(--gold);padding:9px 13px;border-radius:99px;font-weight:700;font-size:12px;white-space:nowrap}
-.songgroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
-.songgroup{padding:14px;border:1px solid #ffffff1c;border-radius:12px;background:#101d2f}
-.songgroup h3{font:500 19px Georgia,serif;color:var(--gold);margin:0 0 10px}
-.songlist{display:grid;gap:8px}
-.song{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:9px;background:#091323}
-.song b{display:block;font-size:14px;font-weight:600}
-.song small{display:block;color:var(--muted);font-size:11px}
-.song a{padding:7px 10px;font-size:11px}
-.mini-studio{margin-top:18px;padding:18px;border:1px solid #d9bd8a55;border-radius:13px;background:linear-gradient(135deg,#18283d,#0c1727)}
-.mini-studio label{display:block;margin:12px 0 6px}
-.mini-studio audio{width:100%;margin-top:12px}
-.audiostatus{font-size:12px!important;margin-top:8px!important}
-@media(max-width:680px){.songgroups{grid-template-columns:1fr}.musichead h2,.mini-studio h2{font-size:24px}.songgroup{padding:11px}.song{padding:9px}.song b{font-size:13px}}
-\n</style>
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--night);color:var(--cream);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button{font:inherit}
+.site-header{position:absolute;z-index:10;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(20px,5vw,76px);background:linear-gradient(180deg,rgba(5,12,21,.7),transparent)}
+.brand{font:600 17px/1 Georgia,serif;letter-spacing:.34em;text-decoration:none;color:#f5e8d1}
+.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px)}
+.nav a,.lang{font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#f2e9db;background:none;border:0;cursor:pointer}
+.nav a:hover,.lang:hover{color:var(--gold)}
+.lang{border:1px solid #f5e8d166;border-radius:30px;padding:8px 12px}
+.hero{min-height:min(900px,100svh);display:flex;align-items:center;position:relative;isolation:isolate;background:#111c2b url("assets/cosmova-nativity-cover.svg") center 43%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,11,19,.82),rgba(5,11,19,.42) 48%,rgba(5,11,19,.12)),linear-gradient(0deg,#091321 0%,transparent 34%,rgba(5,11,19,.2))}
+.hero-content{width:min(760px,90%);padding:150px 0 120px;margin-left:clamp(24px,9vw,140px)}
+.eyebrow{display:block;color:var(--gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(42px,7vw,88px);line-height:1.02;letter-spacing:-.035em;margin:22px 0}
+.hero p{max-width:570px;color:#f0e8dc;font-size:clamp(16px,1.8vw,20px);line-height:1.75}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border-radius:40px;background:linear-gradient(135deg,#ead8b4,#c6a36d);color:#182234;font-weight:700;text-decoration:none;border:1px solid #f5e6c8;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px #0005}
+.cta.ghost{background:rgba(9,19,33,.34);color:#f7f0e4;border-color:#e6d5b077;backdrop-filter:blur(10px)}
+.intro{padding:clamp(60px,9vw,120px) 24px;text-align:center;background:linear-gradient(180deg,#091321,#101d2a)}
+.intro h2{font-size:clamp(32px,4.5vw,54px);margin:12px auto;max-width:800px}
+.intro p{max-width:720px;margin:14px auto 0;color:var(--muted);font-size:17px}
+.scene{display:grid;grid-template-columns:1fr 1fr;min-height:590px;background:#101d2b}
+.scene.reverse .scene-image{order:2}
+.scene-image{min-height:420px;background-position:center;background-size:cover}
+.scene-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(34px,7vw,100px);background:linear-gradient(145deg,#142235,#0b1625)}
+.scene-copy h2{font-size:clamp(34px,4vw,58px);line-height:1.08;margin:14px 0}
+.scene-copy p{max-width:520px;color:var(--muted);font-size:16px}
+.scene-copy .cta{margin-top:18px}
+.newyear{position:relative;min-height:660px;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 24px;background:#0a1629 url("assets/cosmova-newyear-2027.svg") center/cover no-repeat}
+.newyear:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,23,.52),rgba(5,12,23,.08),rgba(5,12,23,.32))}
+.newyear-content{position:relative;max-width:760px}
+.newyear h2{font-size:clamp(42px,7vw,82px);margin:14px 0}
+.newyear p{color:#f3e7d4;font-size:18px}
+.closing{padding:75px 24px;text-align:center;background:#0b1522}
+.closing h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px}
+.closing p{color:var(--muted);max-width:620px;margin:0 auto}
+footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacing:.08em;background:#070e18}
+#editor{display:none;position:fixed;z-index:50;inset:0;overflow:auto;background:rgba(3,8,14,.97);padding:24px}
+#editor.open{display:block}
+.editor-head{max-width:1120px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.editor-head h2{font-size:30px;margin:0}
+.editor-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:20px;align-items:start}
+.preview{position:relative;min-height:420px;aspect-ratio:16/11;overflow:hidden;border-radius:14px;background:#121e2b;box-shadow:0 20px 65px #0008}
+.preview img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.preview-text{position:absolute;inset:auto 5% 7%;padding:24px 18px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;font:500 clamp(18px,2.4vw,32px)/1.35 var(--serif);text-shadow:0 2px 14px #000;background:linear-gradient(180deg,transparent,rgba(5,10,18,.76));pointer-events:none}
+.controls{display:grid;gap:10px;padding:20px;border:1px solid #ffffff20;border-radius:14px;background:#111e2d}
+.controls label{font-size:12px;color:var(--gold);letter-spacing:.1em}
+.controls input,.controls textarea,.controls select{width:100%;padding:11px;border:1px solid #ffffff30;border-radius:8px;background:#091321;color:#fff;font:inherit}
+.controls textarea{min-height:110px;resize:vertical}
+.control-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.control-actions button{padding:10px 14px;border:0;border-radius:30px;background:var(--gold);color:#152033;font-weight:700;cursor:pointer}
+.control-actions .secondary{background:#304158;color:#fff}
+#status{color:#d6c9b3;font-size:12px;min-height:20px}
+@media(max-width:760px){
+ .site-header{padding:17px 18px}.nav{gap:10px}.nav a{display:none}.brand{font-size:15px}
+ .hero{min-height:88svh;background-position:54% center}.hero:before{background:linear-gradient(90deg,rgba(5,11,19,.8),rgba(5,11,19,.35)),linear-gradient(0deg,#091321 0%,transparent 45%)}
+ .hero-content{padding:130px 0 95px;margin-left:24px}.hero p{font-size:16px}
+ .scene{grid-template-columns:1fr;min-height:0}.scene.reverse .scene-image{order:0}.scene-image{min-height:300px;aspect-ratio:16/10}
+ .scene-copy{padding:42px 26px 54px}.newyear{min-height:520px;background-position:center}
+ #editor{padding:12px}.editor-grid{grid-template-columns:1fr}.preview{min-height:260px}.editor-head h2{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<header><small>C O S M O V A</small><h1>La magie de Noël, à partager.</h1><p>Choisissez une carte, écrivez vos propres vœux et signez votre création. Noël 2026 · Nouvel An 2027.</p></header>
-<main>
-<section id="cartes" class="gallery" aria-label="Les six cartes COSMOVA">
-<article class="card"><button type="button" data-card="0"><img src="assets/cosmova-image-1.png" alt="La Nativité"><div><span>01 · NATIVITÉ</span><b>La lumière de Noël</b></div></button></article>
-<article class="card"><button type="button" data-card="1"><img src="assets/cosmova-image-2.png" alt="Joyeux Noël"><div><span>02 · FRANÇAIS</span><b>Joyeux Noël</b></div></button></article>
-<article class="card"><button type="button" data-card="2"><img src="assets/cosmova-image-3.png" alt="Merry Christmas"><div><span>03 · ENGLISH</span><b>Merry Christmas</b></div></button></article>
-<article class="card"><button type="button" data-card="3"><img src="assets/cosmova-image-4.png" alt="Bonne année 2027"><div><span>04 · FRANÇAIS</span><b>Bonne année 2027</b></div></button></article>
-<article class="card"><button type="button" data-card="4"><img src="assets/cosmova-image-5.png" alt="Happy New Year 2027"><div><span>05 · ENGLISH</span><b>Happy New Year 2027</b></div></button></article>
-<article class="card"><button type="button" data-card="5"><img src="assets/cosmova-image-6.png" alt="La magie de Noël"><div><span>06 · COLLECTION</span><b>La magie de Noël</b></div></button></article>
+<header class="site-header">
+ <a class="brand" href="#top">C O S M O V A</a>
+ <nav class="nav" aria-label="Navigation principale">
+  <a href="#noel" data-fr="Noël" data-en="Christmas">Noël</a>
+  <a href="#nouvel-an" data-fr="Nouvel An" data-en="New Year">Nouvel An</a>
+  <button class="lang" id="language" type="button" aria-label="Switch language">EN</button>
+ </nav>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+ <div class="hero-content">
+  <span class="eyebrow" data-fr="Noël 2026 · Un message à partager" data-en="Christmas 2026 · A message to share">Noël 2026 · Un message à partager</span>
+  <h1 id="hero-title" data-fr="La lumière de Noël, tout simplement." data-en="The light of Christmas, simply.">La lumière de Noël, tout simplement.</h1>
+  <p data-fr="Une saison de paix, de tendresse et d’espérance. Prenez un instant pour créer un message personnel et l’offrir à ceux qui comptent." data-en="A season of peace, kindness and hope. Take a moment to create a personal message and share it with the people who matter.">Une saison de paix, de tendresse et d’espérance. Prenez un instant pour créer un message personnel et l’offrir à ceux qui comptent.</p>
+  <div class="actions">
+   <button class="cta" type="button" data-open="nativity" data-fr="Créer mes vœux" data-en="Create my greeting">Créer mes vœux</button>
+   <a class="cta ghost" href="#noel" data-fr="Découvrir COSMOVA" data-en="Discover COSMOVA">Découvrir COSMOVA</a>
+  </div>
+ </div>
 </section>
-<section id="editor" aria-live="polite">
-<h2 id="editTitle">Personnaliser votre carte</h2>
-<div class="editorgrid">
-<div class="preview"><img id="previewImg" src="assets/cosmova-image-1.png" alt="Carte sélectionnée"><div id="previewText"></div></div>
-<div class="controls">
-<label for="greeting">Votre texte de vœux</label>
-<textarea id="greeting" maxlength="260" placeholder="Écrivez ici votre message personnel…"></textarea>
-<label for="sender">Votre signature</label>
-<input id="sender" maxlength="60" placeholder="Votre prénom ou votre nom">
-<label for="textColor">Couleur du texte</label>
-<select id="textColor"><option value="#fff8ec">Ivoire</option><option value="#f2d49c">Or doux</option><option value="#ffffff">Blanc</option><option value="#172235">Bleu nuit</option></select>
-<label for="textBackdrop">Style du fond derrière le texte</label>
-<select id="textBackdrop"><option value="shade">Ombre douce</option><option value="night">Bleu nuit élégant</option><option value="warm">Ivoire chaleureux</option><option value="clear">Transparent</option></select>
-<div class="actions"><button class="action" type="button" id="download">Télécharger ma carte</button><button class="action secondary" type="button" id="share">Partager</button><button class="action secondary" type="button" id="close">Retour à la galerie</button></div>
-<p id="studioStatus" aria-live="polite"></p>
-</div></div>
+<section class="intro">
+ <span class="eyebrow" data-fr="Le monde célèbre. Nous partageons." data-en="The world celebrates. We share.">Le monde célèbre. Nous partageons.</span>
+ <h2 data-fr="Les plus beaux messages sont ceux que l’on partage." data-en="The most beautiful messages are the ones we share.">Les plus beaux messages sont ceux que l’on partage.</h2>
+ <p data-fr="COSMOVA vous accompagne dans les fêtes de fin d’année avec des images, des mots et des créations à transmettre librement." data-en="COSMOVA accompanies your year-end celebrations with images, words and creations to share freely.">COSMOVA vous accompagne dans les fêtes de fin d’année avec des images, des mots et des créations à transmettre librement.</p>
 </section>
-<section id="chants" class="music">
-<div class="musichead"><div><span class="eyebrow">LA BANDE-SON DES FÊTES</span><h2>Galerie des chants</h2><p>Une sélection de classiques de Noël et du Nouvel An. Le bouton ouvre l’écoute sur YouTube.</p></div><a class="studiojump" href="#mini-studio">Ouvrir le mini-studio ↓</a></div>
-<div class="songgroups">
-<div class="songgroup"><h3>Chants de Noël · Français</h3><div class="songlist">
-<div class="song"><div><b>Minuit, chrétiens</b><small>Solennel · Nativité</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Minuit+Chretiens+interpretation+officielle">Écouter ↗</a></div>
-<div class="song"><div><b>Douce nuit, sainte nuit</b><small>Paix · Recueillement</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Douce+nuit+sainte+nuit+chant+de+Noel">Écouter ↗</a></div>
-<div class="song"><div><b>Il est né le divin Enfant</b><small>Joyeux · Traditionnel</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Il+est+ne+le+divin+enfant+chorale">Écouter ↗</a></div>
-<div class="song"><div><b>Les anges dans nos campagnes</b><small>Choral · Célébration</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Les+anges+dans+nos+campagnes+chant">Écouter ↗</a></div>
-<div class="song"><div><b>Peuple fidèle (Adeste Fideles)</b><small>Grand chœur · Tradition</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Peuple+fidele+Adeste+Fideles+chant">Écouter ↗</a></div>
-<div class="song"><div><b>Vive le vent</b><small>Familial · Festif</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Vive+le+vent+chanson+Noel">Écouter ↗</a></div>
-</div></div>
-<div class="songgroup"><h3>Christmas carols · English</h3><div class="songlist">
-<div class="song"><div><b>O Holy Night</b><small>Grand classique · Hymne</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=O+Holy+Night+official+performance">Listen ↗</a></div>
-<div class="song"><div><b>Silent Night</b><small>Peaceful · Traditional</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Silent+Night+Christmas+carol+choir">Listen ↗</a></div>
-<div class="song"><div><b>Hark! The Herald Angels Sing</b><small>Choir · Celebration</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Hark+the+Herald+Angels+Sing+choir">Listen ↗</a></div>
-<div class="song"><div><b>Joy to the World</b><small>Joyful · Traditional</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Joy+to+the+World+Christmas+carol">Listen ↗</a></div>
-<div class="song"><div><b>The First Noel</b><small>Gentle · Carol</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=The+First+Noel+traditional+carol">Listen ↗</a></div>
-<div class="song"><div><b>Jingle Bells</b><small>Festive · Family</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Jingle+Bells+Christmas+song">Listen ↗</a></div>
-</div></div>
-<div class="songgroup"><h3>Nouvel An · New Year</h3><div class="songlist">
-<div class="song"><div><b>Auld Lang Syne</b><small>Tradition · Nouveaux départs</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Auld+Lang+Syne+New+Year+song">Écouter ↗</a></div>
-<div class="song"><div><b>Happy New Year</b><small>Pop · Célébration</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=ABBA+Happy+New+Year+official">Écouter ↗</a></div>
-<div class="song"><div><b>What a Wonderful World</b><small>Espoir · Douceur</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=What+a+Wonderful+World+Louis+Armstrong+official">Écouter ↗</a></div>
-<div class="song"><div><b>Celebration</b><small>Énergie · Fête</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Kool+and+the+Gang+Celebration+official">Écouter ↗</a></div>
-</div></div>
-</div>
-<div id="mini-studio" class="mini-studio"><div><span class="eyebrow">ESPACE CRÉATIF COSMOVA</span><h2>Mini-studio musical</h2><p>Écoutez ici vos fichiers audio et les futurs chants originaux COSMOVA générés par IA. Les créations prêtes à publier pourront être ajoutées à cette bibliothèque.</p></div>
-<label for="audioFile">Importer un morceau audio (MP3, M4A ou WAV)</label><input id="audioFile" type="file" accept="audio/*"><audio id="player" controls preload="none"></audio><p id="audioStatus" class="audiostatus" aria-live="polite">Aucun morceau chargé pour le moment.</p></div>
+<section class="scene" id="noel">
+ <div class="scene-image" role="img" aria-label="Sapin de Noël illuminé et maison chaleureuse" style="background-image:url('assets/cosmova-christmas-scene.svg')"></div>
+ <div class="scene-copy">
+  <span class="eyebrow" data-fr="Noël · 2026" data-en="Christmas · 2026">Noël · 2026</span>
+  <h2 data-fr="Un peu de lumière, beaucoup de chaleur." data-en="A little light, a lot of warmth.">Un peu de lumière, beaucoup de chaleur.</h2>
+  <p data-fr="Que cette fête apporte la paix dans les foyers, la joie dans les cœurs et de beaux moments à partager. Créez un message qui vous ressemble." data-en="May this celebration bring peace to homes, joy to hearts and beautiful moments to share. Create a message that feels like you.">Que cette fête apporte la paix dans les foyers, la joie dans les cœurs et de beaux moments à partager. Créez un message qui vous ressemble.</p>
+  <button class="cta" type="button" data-open="christmas" data-fr="Composer un message de Noël" data-en="Create a Christmas message">Composer un message de Noël</button>
+ </div>
+</section>
+<section class="newyear" id="nouvel-an">
+ <div class="newyear-content">
+  <span class="eyebrow" data-fr="En route vers 2027" data-en="On the way to 2027">En route vers 2027</span>
+  <h2 data-fr="Bonne et heureuse année 2027" data-en="Happy New Year 2027">Bonne et heureuse année 2027</h2>
+  <p data-fr="Que la nouvelle année ouvre un chemin de paix, de santé, de joie et d’espérance." data-en="May the new year open a path of peace, health, joy and hope.">Que la nouvelle année ouvre un chemin de paix, de santé, de joie et d’espérance.</p>
+  <button class="cta" type="button" data-open="newyear" data-fr="Créer mes vœux pour 2027" data-en="Create my 2027 wishes">Créer mes vœux pour 2027</button>
+ </div>
+</section>
+<section class="closing">
+ <h2 data-fr="Un message peut illuminer une journée." data-en="A message can brighten someone's day.">Un message peut illuminer une journée.</h2>
+ <p data-fr="Choisissez vos mots, ajoutez votre signature et partagez votre création avec vos proches." data-en="Choose your words, add your signature and share your creation with loved ones.">Choisissez vos mots, ajoutez votre signature et partagez votre création avec loved ones.</p>
+ <div class="actions" style="justify-content:center"><button class="cta" type="button" data-open="nativity" data-fr="Créer une carte personnalisée" data-en="Create a personal greeting">Créer une carte personnalisée</button></div>
 </section>
 </main>
-<footer>COSMOVA · Le monde célèbre. Nous partageons.</footer>
+<footer>COSMOVA · LE MONDE CÉLÈBRE. NOUS PARTAGEONS.</footer>
+
+<section id="editor" aria-modal="true" role="dialog" aria-labelledby="editTitle">
+ <div class="editor-head"><h2 id="editTitle">Personnaliser votre message</h2><button class="lang" id="close" type="button" data-fr="Fermer ×" data-en="Close ×">Fermer ×</button></div>
+ <div class="editor-grid">
+  <div class="preview"><img id="previewImage" src="assets/cosmova-nativity-cover.svg" alt="Scène de la Nativité"><div class="preview-text" id="previewText"></div></div>
+  <div class="controls">
+   <label for="greeting" data-fr="Votre message" data-en="Your message">Votre message</label>
+   <textarea id="greeting" maxlength="260"></textarea>
+   <label for="sender" data-fr="Votre signature" data-en="Your signature">Votre signature</label>
+   <input id="sender" maxlength="60" placeholder="Votre prénom ou votre nom">
+   <label for="textColor" data-fr="Couleur du texte" data-en="Text color">Couleur du texte</label>
+   <select id="textColor"><option value="#fff8ec">Ivoire</option><option value="#f2d49c">Or doux</option><option value="#ffffff">Blanc</option></select>
+   <div class="control-actions">
+    <button id="download" type="button" data-fr="Télécharger l’image" data-en="Download image">Télécharger l’image</button>
+    <button id="share" type="button" class="secondary" data-fr="Partager" data-en="Share">Partager</button>
+    <button id="back" type="button" class="secondary" data-fr="Retour" data-en="Back">Retour</button>
+   </div>
+   <p id="status" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
 <script>
 (()=>{
-const cards=[
-{title:"La lumière de Noël",image:"assets/cosmova-image-1.png",message:"Que la lumière de Noël illumine votre foyer et remplisse vos cœurs de paix."},
-{title:"Joyeux Noël",image:"assets/cosmova-image-2.png",message:"Joyeux Noël ! Que cette fête vous apporte joie, paix et espérance."},
-{title:"Merry Christmas",image:"assets/cosmova-image-3.png",message:"Merry Christmas! May your home be filled with peace, joy and love."},
-{title:"Bonne année 2027",image:"assets/cosmova-image-4.png",message:"Bonne et heureuse année 2027 ! Que cette nouvelle année soit belle et lumineuse."},
-{title:"Happy New Year 2027",image:"assets/cosmova-image-5.png",message:"Happy New Year 2027! Wishing you peace, happiness and success."},
-{title:"La magie de Noël",image:"assets/cosmova-image-6.png",message:"Que la magie de Noël vous accompagne aujourd’hui et tout au long de l’année."}
-];
-let active=0;
-const editor=document.getElementById("editor"),img=document.getElementById("previewImg"),previewText=document.getElementById("previewText");
-const greeting=document.getElementById("greeting"),sender=document.getElementById("sender"),color=document.getElementById("textColor"),backdrop=document.getElementById("textBackdrop");
-const status=document.getElementById("studioStatus");
-function updatePreview(){
- const message=greeting.value.trim();
- const signature=sender.value.trim();
- previewText.textContent=[message,signature?"— "+signature:""].filter(Boolean).join("\n");
- previewText.style.color=color.value;
- const backgrounds={shade:"linear-gradient(180deg,transparent,rgba(5,10,18,.78))",night:"rgba(10,25,43,.82)",warm:"rgba(54,37,22,.78)",clear:"rgba(5,10,18,.12)"};
- previewText.style.background=backgrounds[backdrop.value];
-}
-function openCard(index){
- active=index;
- const card=cards[index];
- document.getElementById("editTitle").textContent=card.title+" — personnalisation";
- img.src=card.image;
- img.alt=card.title;
- greeting.value=card.message;
- sender.value="";
- color.value="#fff8ec";
- backdrop.value="shade";
- updatePreview();
- editor.classList.add("open");
- document.body.style.overflow="hidden";
- greeting.focus();
-}
-document.querySelectorAll("[data-card]").forEach(button=>button.addEventListener("click",()=>openCard(Number(button.dataset.card))));
-[greeting,sender,color,backdrop].forEach(control=>control.addEventListener("input",updatePreview));
-backdrop.addEventListener("change",updatePreview);
-document.getElementById("close").addEventListener("click",()=>{editor.classList.remove("open");document.body.style.overflow="";});
-async function makeCardBlob(){
- const source=new Image();
- source.src=cards[active].image;
- await new Promise((resolve,reject)=>{source.onload=resolve;source.onerror=reject;});
- const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
- canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;
- ctx.drawImage(source,0,0,canvas.width,canvas.height);
- const message=greeting.value.trim(),signature=sender.value.trim();
- if(!message&&!signature)return await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
- const width=canvas.width,lineHeight=Math.max(34,width*.055),fontSize=Math.max(24,width*.043);
- ctx.font="600 "+fontSize+"px Georgia";
- const words=message.split(/\s+/),lines=[];
- let line="";
- for(const word of words){
-  const candidate=line?line+" "+word:word;
-  if(ctx.measureText(candidate).width>width*.84&&line){lines.push(line);line=word;}else line=candidate;
+ const scenes={
+  nativity:{title:{fr:"La lumière de Noël",en:"The light of Christmas"},image:"assets/cosmova-nativity-cover.svg",alt:"Scène paisible de la Nativité",message:{fr:"Que la lumière de Noël illumine votre foyer et remplisse vos cœurs de paix et d’espérance.",en:"May the light of Christmas fill your home with peace and hope."}},
+  christmas:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"assets/cosmova-christmas-scene.svg",alt:"Sapin de Noël et maison illuminée",message:{fr:"Joyeux Noël ! Que cette fête vous apporte joie, paix et de beaux moments avec ceux que vous aimez.",en:"Merry Christmas! May this season bring you joy, peace and beautiful moments with the people you love."}},
+  newyear:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"assets/cosmova-newyear-2027.svg",alt:"Vœux pour la nouvelle année 2027",message:{fr:"Bonne et heureuse année 2027 ! Que cette nouvelle année soit remplie de paix, de santé, de joie et de réussite.",en:"Happy New Year 2027! Wishing you a year filled with peace, health, joy and success."}}
+ };
+ let language="fr",active="nativity";
+ const editor=document.getElementById("editor"),image=document.getElementById("previewImage"),message=document.getElementById("greeting"),sender=document.getElementById("sender"),color=document.getElementById("textColor"),previewText=document.getElementById("previewText"),status=document.getElementById("status");
+ const tr=(fr,en)=>language==="fr"?fr:en;
+ function setLanguage(next){
+  language=next;document.documentElement.lang=next;
+  document.querySelectorAll("[data-fr][data-en]").forEach(el=>{el.textContent=el.dataset[next]});
+  document.getElementById("language").textContent=next==="fr"?"EN":"FR";
+  document.getElementById("sender").placeholder=tr("Votre prénom ou votre nom","Your name");
+  document.getElementById("editTitle").textContent=tr("Personnaliser votre message","Customize your message");
+  document.getElementById("textColor").options[0].text=tr("Ivoire","Ivory");
+  document.getElementById("textColor").options[1].text=tr("Or doux","Soft gold");
+  document.getElementById("textColor").options[2].text=tr("Blanc","White");
+  if(editor.classList.contains("open")){message.value=scenes[active].message[language];updatePreview()}
  }
- if(line)lines.push(line);
- const signatureText=signature?"— "+signature:"";
- const total=(lines.length+(signatureText?1:0))*lineHeight+width*.07;
- const top=canvas.height-total;
- const gradients={shade:["rgba(4,9,16,0)","rgba(4,9,16,.78)"],night:["rgba(10,25,43,.15)","rgba(10,25,43,.9)"],warm:["rgba(54,37,22,.12)","rgba(54,37,22,.88)"],clear:["rgba(4,9,16,0)","rgba(4,9,16,.18)"]};
- const tones=gradients[backdrop.value]||gradients.shade;
- const gradient=ctx.createLinearGradient(0,top,0,canvas.height);
- gradient.addColorStop(0,tones[0]);gradient.addColorStop(1,tones[1]);
- ctx.fillStyle=gradient;ctx.fillRect(0,top,width,total);
- ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color.value;ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=10;
- let y=canvas.height-total+lineHeight*.8;
- lines.forEach(text=>{ctx.font="600 "+fontSize+"px Georgia";ctx.fillText(text,width/2,y,width*.86);y+=lineHeight;});
- if(signatureText){ctx.font="italic "+Math.max(19,width*.027)+"px Georgia";ctx.fillText(signatureText,width/2,y,width*.84);}
- return await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
-}
-document.getElementById("download").addEventListener("click",async()=>{
- try{status.textContent="Préparation de votre carte…";const blob=await makeCardBlob();if(!blob)throw new Error("PNG indisponible");const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="COSMOVA-carte-"+(active+1)+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent="Votre carte personnalisée a été téléchargée.";}
- catch(error){status.textContent="Le téléchargement a échoué. Réessayez.";}
-});
-document.getElementById("share").addEventListener("click",async()=>{
- try{const blob=await makeCardBlob();if(!blob)throw new Error("PNG indisponible");const file=new File([blob],"COSMOVA-carte-"+(active+1)+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Ma carte COSMOVA",text:greeting.value});status.textContent="Votre partage est prêt.";}else if(navigator.share){await navigator.share({title:"Ma carte COSMOVA",text:greeting.value+(sender.value?" — "+sender.value:"")});status.textContent="Partage du message ouvert. Vous pouvez aussi télécharger l’image.";}else{status.textContent="Le partage direct n’est pas disponible sur cet appareil. Utilisez le téléchargement.";}}
- catch(error){if(error.name!=="AbortError")status.textContent="Le partage n’a pas abouti. Vous pouvez télécharger votre carte.";}
-});
-let currentAudioUrl="";document.getElementById("audioFile").addEventListener("change",event=>{const file=event.target.files[0];if(file){const player=document.getElementById("player");if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=URL.createObjectURL(file);player.src=currentAudioUrl;document.getElementById("audioStatus").textContent="Morceau chargé : "+file.name;player.play().catch(()=>{});}});
+ function updatePreview(){previewText.textContent=[message.value.trim(),sender.value.trim()?"— "+sender.value.trim():""].filter(Boolean).join("\n");previewText.style.color=color.value}
+ function openEditor(key){
+  active=key;const scene=scenes[key];image.src=scene.image;image.alt=scene.alt;
+  document.getElementById("editTitle").textContent=scene.title[language];
+  message.value=scene.message[language];sender.value="";color.value="#fff8ec";status.textContent="";
+  updatePreview();editor.classList.add("open");document.body.style.overflow="hidden";
+  document.getElementById("close").focus();
+ }
+ function closeEditor(){editor.classList.remove("open");document.body.style.overflow="";document.querySelector('[data-open="nativity"]').focus()}
+ document.querySelectorAll("[data-open]").forEach(btn=>btn.addEventListener("click",()=>openEditor(btn.dataset.open)));
+ document.getElementById("language").addEventListener("click",()=>setLanguage(language==="fr"?"en":"fr"));
+ document.getElementById("close").addEventListener("click",closeEditor);document.getElementById("back").addEventListener("click",closeEditor);
+ [message,sender,color].forEach(el=>el.addEventListener("input",updatePreview));
+ async function makeBlob(){
+  const img=new Image();img.src=scenes[active].image;
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  canvas.width=img.naturalWidth||1600;canvas.height=img.naturalHeight||1100;ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const text=message.value.trim(),sign=sender.value.trim(),width=canvas.width,lineHeight=canvas.width*.052,fontSize=canvas.width*.039,lines=[];ctx.font="600 "+fontSize+"px Georgia";
+  let line="";for(const word of text.split(/\s+/)){const candidate=line?line+" "+word:word;if(ctx.measureText(candidate).width>width*.84&&line){lines.push(line);line=word}else line=candidate}if(line)lines.push(line);
+  const total=(lines.length+(sign?1:0))*lineHeight+width*.06,top=canvas.height-total;
+  const grad=ctx.createLinearGradient(0,top,0,canvas.height);grad.addColorStop(0,"rgba(5,10,18,0)");grad.addColorStop(1,"rgba(5,10,18,.82)");ctx.fillStyle=grad;ctx.fillRect(0,top,width,total);
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color.value;ctx.shadowColor="#000";ctx.shadowBlur=10;let y=top+lineHeight*.8;
+  for(const item of lines){ctx.font="600 "+fontSize+"px Georgia";ctx.fillText(item,width/2,y,width*.86);y+=lineHeight}
+  if(sign){ctx.font="italic "+(width*.026)+"px Georgia";ctx.fillText("— "+sign,width/2,y,width*.84)}
+  return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+ }
+ document.getElementById("download").addEventListener("click",async()=>{try{status.textContent=tr("Préparation de votre image…","Preparing your image…");const blob=await makeBlob();if(!blob)throw Error();const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="COSMOVA-"+active+"-"+(active==="newyear"?"2027":"Noel")+".png";a.click();URL.revokeObjectURL(url);status.textContent=tr("Votre image est prête.","Your image is ready.")}catch(e){status.textContent=tr("Le téléchargement a échoué. Réessayez.","Download failed. Please try again.")}});
+ document.getElementById("share").addEventListener("click",async()=>{try{const blob=await makeBlob();if(!blob)throw Error();const file=new File([blob],"COSMOVA-"+active+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"COSMOVA",text:message.value});status.textContent=tr("Partage ouvert.","Share sheet opened.")}else if(navigator.share){await navigator.share({title:"COSMOVA",text:message.value+(sender.value?" — "+sender.value:"")});status.textContent=tr("Partage du message ouvert.","Message sharing opened.")}else{status.textContent=tr("Le partage n’est pas disponible sur cet appareil.","Sharing is not available on this device.")}}catch(e){if(e.name!=="AbortError")status.textContent=tr("Le partage n’a pas abouti.","Sharing could not be completed.")}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&editor.classList.contains("open"))closeEditor()});
+ setLanguage("fr");
+ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();
 </script>
 </body>
