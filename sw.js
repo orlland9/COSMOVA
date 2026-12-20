@@ -1,4 +1,4 @@
-const CACHE_NAME = "cosmova-shell-v21";
+const CACHE_NAME = "cosmova-shell-v22";
 const CORE_ASSETS = ["./","./index.html","./logo.svg","./manifest.webmanifest","./assets/cosmova-nativity-cover.svg","./assets/cosmova-nativity-card.svg","./assets/cosmova-nativity-cover.webp","./assets/cosmova-studio-elements.svg","./assets/cosmova-christmas-scene.svg","./assets/cosmova-newyear-2027.svg","./assets/cosmova-2027-card.svg","./assets/cosmova-kids-card.svg","./assets/cosmova-birthday-card.svg","./assets/cosmova-africa-card.svg","./assets/cosmova-nature-card.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE_ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
