@@ -80,6 +80,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
 .nav{gap:clamp(18px,4vw,42px)}
 .nav a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#f2e9db}
 .nav a:hover{color:var(--gold)}
+#installApp[hidden]{display:none}#installApp{font-size:11px;white-space:nowrap}
 .compact-intro{padding:120px 24px 58px}
 .compact-intro h1{font-size:clamp(36px,5vw,58px);margin:12px auto;max-width:850px}
 .compact-intro p{max-width:700px}
@@ -112,7 +113,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
  <a class="brand" href="#top">C O S M O V A</a>
  <nav class="nav" aria-label="Navigation principale">
   <a href="#cartes">Cartes</a>
-  <a href="#chants">Chants</a>
+  <a href="#chants">Chants</a><button class="lang" id="installApp" type="button" hidden>Installer</button>
  </nav>
 </header>
 <main id="top">
@@ -175,7 +176,7 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
   card5:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"assets/cosmova-image-5.png",alt:"Happy New Year 2027",message:{fr:"Bonne année 2027 ! Que cette année vous apporte de belles réussites.",en:"Happy New Year 2027! May this year bring you happiness and success."}},
   card6:{title:{fr:"La magie de Noël",en:"The magic of Christmas"},image:"assets/cosmova-image-6.png",alt:"Collection de Noël COSMOVA",message:{fr:"Que la magie de Noël demeure dans vos cœurs tout au long de l’année.",en:"May the magic of Christmas remain in your hearts throughout the year."}}
  };
- let language="fr",active="nativity";
+ let language="fr",active="card1";
  const editor=document.getElementById("editor"),image=document.getElementById("previewImage"),message=document.getElementById("greeting"),sender=document.getElementById("sender"),color=document.getElementById("textColor"),previewText=document.getElementById("previewText"),status=document.getElementById("status");
  const tr=(fr,en)=>language==="fr"?fr:en;
  function setLanguage(next){
@@ -219,6 +220,10 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
  document.getElementById("download").addEventListener("click",async()=>{try{status.textContent=tr("Préparation de votre image…","Preparing your image…");const blob=await makeBlob();if(!blob)throw Error();const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="COSMOVA-"+active+"-"+(active==="newyear"?"2027":"Noel")+".png";a.click();URL.revokeObjectURL(url);status.textContent=tr("Votre image est prête.","Your image is ready.")}catch(e){status.textContent=tr("Le téléchargement a échoué. Réessayez.","Download failed. Please try again.")}});
  document.getElementById("share").addEventListener("click",async()=>{try{const blob=await makeBlob();if(!blob)throw Error();const file=new File([blob],"COSMOVA-"+active+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"COSMOVA",text:message.value});status.textContent=tr("Partage ouvert.","Share sheet opened.")}else if(navigator.share){await navigator.share({title:"COSMOVA",text:message.value+(sender.value?" — "+sender.value:"")});status.textContent=tr("Partage du message ouvert.","Message sharing opened.")}else{status.textContent=tr("Le partage n’est pas disponible sur cet appareil.","Sharing is not available on this device.")}}catch(e){if(e.name!=="AbortError")status.textContent=tr("Le partage n’a pas abouti.","Sharing could not be completed.")}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&editor.classList.contains("open"))closeEditor()});
+ let installPrompt=null;const installButton=document.getElementById("installApp");
+ window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;installButton.textContent=tr("Installer l’application","Install app")});
+ installButton.addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true}else{status.textContent=tr("Sur Android : menu ⋮ du navigateur, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».","On Android: browser menu ⋮, then “Install app” or “Add to Home screen”.");}});
+ window.addEventListener("appinstalled",()=>{installButton.hidden=true});
  message.value=scenes[active].message.fr;
  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();
