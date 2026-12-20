@@ -124,9 +124,12 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
 <section id="cartes" class="cards-section">
  <div class="section-heading"><div><span class="eyebrow">VOS MESSAGES PERSONNELS</span><h2>Galerie de cartes</h2><p>Choisissez un modèle pour modifier le texte, ajouter votre signature et partager votre carte.</p></div></div>
  <div class="card-gallery">
-  <article class="greeting-card"><img src="assets/cosmova-nativity-cover.svg" alt="La Nativité"><div class="greeting-card-copy"><span>01 · NATIVITÉ</span><h3>La lumière de Noël</h3><button class="cta" type="button" data-open="nativity">Personnaliser la carte</button></div></article>
-  <article class="greeting-card"><img src="assets/cosmova-christmas-scene.svg" alt="Sapin et décorations de Noël"><div class="greeting-card-copy"><span>02 · NOËL</span><h3>Joyeux Noël</h3><button class="cta" type="button" data-open="christmas">Personnaliser la carte</button></div></article>
-  <article class="greeting-card"><img src="assets/cosmova-newyear-2027.svg" alt="Nouvel An 2027"><div class="greeting-card-copy"><span>03 · NOUVEL AN</span><h3>Bonne année 2027</h3><button class="cta" type="button" data-open="newyear">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-image-1.png" alt="La Nativité"><div class="greeting-card-copy"><span>01 · NATIVITÉ</span><h3>La lumière de Noël</h3><button class="cta" type="button" data-open="card1">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-image-2.png" alt="Joyeux Noël en français"><div class="greeting-card-copy"><span>02 · FRANÇAIS</span><h3>Joyeux Noël</h3><button class="cta" type="button" data-open="card2">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-image-3.png" alt="Merry Christmas"><div class="greeting-card-copy"><span>03 · ENGLISH</span><h3>Merry Christmas</h3><button class="cta" type="button" data-open="card3">Personalize card</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-image-4.png" alt="Bonne année 2027"><div class="greeting-card-copy"><span>04 · FRANÇAIS</span><h3>Bonne année 2027</h3><button class="cta" type="button" data-open="card4">Personnaliser la carte</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-image-5.png" alt="Happy New Year 2027"><div class="greeting-card-copy"><span>05 · ENGLISH</span><h3>Happy New Year 2027</h3><button class="cta" type="button" data-open="card5">Personalize card</button></div></article>
+  <article class="greeting-card"><img src="assets/cosmova-image-6.png" alt="Collection de Noël COSMOVA"><div class="greeting-card-copy"><span>06 · COLLECTION</span><h3>La magie de Noël</h3><button class="cta" type="button" data-open="card6">Personnaliser la carte</button></div></article>
  </div>
 </section>
 <section id="chants" class="music-section">
@@ -165,9 +168,12 @@ footer{padding:24px;text-align:center;color:#a9a18f;font-size:12px;letter-spacin
 <script>
 (()=>{
  const scenes={
-  nativity:{title:{fr:"La lumière de Noël",en:"The light of Christmas"},image:"assets/cosmova-nativity-cover.svg",alt:"Scène paisible de la Nativité",message:{fr:"Que la lumière de Noël illumine votre foyer et remplisse vos cœurs de paix et d’espérance.",en:"May the light of Christmas fill your home with peace and hope."}},
-  christmas:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"assets/cosmova-christmas-scene.svg",alt:"Sapin de Noël et maison illuminée",message:{fr:"Joyeux Noël ! Que cette fête vous apporte joie, paix et de beaux moments avec ceux que vous aimez.",en:"Merry Christmas! May this season bring you joy, peace and beautiful moments with the people you love."}},
-  newyear:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"assets/cosmova-newyear-2027.svg",alt:"Vœux pour la nouvelle année 2027",message:{fr:"Bonne et heureuse année 2027 ! Que cette nouvelle année soit remplie de paix, de santé, de joie et de réussite.",en:"Happy New Year 2027! Wishing you a year filled with peace, health, joy and success."}}
+  card1:{title:{fr:"La lumière de Noël",en:"The light of Christmas"},image:"assets/cosmova-image-1.png",alt:"La Nativité",message:{fr:"Que la lumière de Noël illumine votre foyer et remplisse vos cœurs de paix et d’espérance.",en:"May the light of Christmas fill your home with peace and hope."}},
+  card2:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"assets/cosmova-image-2.png",alt:"Joyeux Noël",message:{fr:"Joyeux Noël ! Que cette fête vous apporte joie, paix et de beaux moments avec ceux que vous aimez.",en:"Merry Christmas! May this season bring you joy, peace and beautiful moments with the people you love."}},
+  card3:{title:{fr:"Joyeux Noël",en:"Merry Christmas"},image:"assets/cosmova-image-3.png",alt:"Merry Christmas",message:{fr:"Joyeux Noël ! Que la paix et la joie accompagnent votre famille.",en:"Merry Christmas! May peace and joy be with your family."}},
+  card4:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"assets/cosmova-image-4.png",alt:"Bonne année 2027",message:{fr:"Bonne et heureuse année 2027 ! Que cette nouvelle année soit remplie de paix, de santé, de joie et de réussite.",en:"Happy New Year 2027! Wishing you a year filled with peace, health, joy and success."}},
+  card5:{title:{fr:"Bonne année 2027",en:"Happy New Year 2027"},image:"assets/cosmova-image-5.png",alt:"Happy New Year 2027",message:{fr:"Bonne année 2027 ! Que cette année vous apporte de belles réussites.",en:"Happy New Year 2027! May this year bring you happiness and success."}},
+  card6:{title:{fr:"La magie de Noël",en:"The magic of Christmas"},image:"assets/cosmova-image-6.png",alt:"Collection de Noël COSMOVA",message:{fr:"Que la magie de Noël demeure dans vos cœurs tout au long de l’année.",en:"May the magic of Christmas remain in your hearts throughout the year."}}
  };
  let language="fr",active="nativity";
  const editor=document.getElementById("editor"),image=document.getElementById("previewImage"),message=document.getElementById("greeting"),sender=document.getElementById("sender"),color=document.getElementById("textColor"),previewText=document.getElementById("previewText"),status=document.getElementById("status");
